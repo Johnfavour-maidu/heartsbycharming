@@ -4,6 +4,7 @@ import { mentorshipSteps, site } from "@/content/site";
 import { mentorshipTopics } from "@/content/involve";
 import { Arrow, HeartMark } from "@/components/Icons";
 import { Button, CtaBand, Eyebrow, PageHero } from "@/components/site/ui";
+import { MentorshipForm } from "@/components/forms/SiteForms";
 
 export const metadata: Metadata = {
   title: "Mentorship",
@@ -67,21 +68,18 @@ export default function MentorshipPage() {
       </section>
 
       <section id="book" className="mx-auto max-w-7xl scroll-mt-28 px-5 py-24 sm:px-8">
-        <div className="grid overflow-hidden rounded-[2.5rem] bg-gold lg:grid-cols-[1.1fr_0.9fr]">
-          <div className="p-8 sm:p-12">
-            <Eyebrow className="text-brown-ink">Book a session</Eyebrow>
-            <h2 className="mt-3 font-display text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">Online booking opens soon.</h2>
-            <p className="mt-4 max-w-lg text-lg font-medium text-brown-ink/80">
-              Until then, request a session by WhatsApp or email. Tell us your first name, age, the topic you&rsquo;d like to talk
-              about, and your parent or guardian&rsquo;s name and phone number.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button href={site.contact.whatsappHref} variant="dark">Request on WhatsApp <Arrow /></Button>
-              <Button href={`mailto:${site.contact.email}?subject=Mentorship%20session%20request`} variant="cream">Request by email</Button>
+        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+          <div>
+            <Eyebrow>Book a session</Eyebrow>
+            <h2 className="mt-3 font-display text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">Request your mentorship session.</h2>
+            <p className="mt-4 text-lg text-brown">Fill in the form and our team will contact your parent or guardian to confirm a time and match you with a mentor.</p>
+            <div className="relative mt-8 hidden aspect-[4/5] overflow-hidden rounded-[2rem] lg:block">
+              <Image src="/images/banners/tif25-117.webp" alt="A teen sharing with the group" fill sizes="35vw" className="object-cover" />
             </div>
+            <p className="mt-6 text-sm text-brown/80">Prefer to chat? <a href={site.contact.whatsappHref} className="font-bold underline">Message us on WhatsApp</a>.</p>
           </div>
-          <div className="relative min-h-72">
-            <Image src="/images/banners/tif25-117.webp" alt="A teen sharing with the group" fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover" />
+          <div className="rounded-[2rem] bg-white p-6 ring-1 ring-brown/10 sm:p-10">
+            <MentorshipForm />
           </div>
         </div>
       </section>

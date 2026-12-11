@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { programmes, tif2025, upcomingEvent, galleryPicks } from "@/content/site";
+import { programmes, tif2025, galleryPicks } from "@/content/site";
+import { getSettings } from "@/lib/settings";
 import { Arrow } from "@/components/Icons";
 import { Button, CtaBand, Eyebrow, PageHero } from "@/components/site/ui";
 
@@ -33,6 +34,7 @@ export default async function ProgrammePage({ params }: PageProps<"/programmes/[
   const others = programmes.filter((x) => x.slug !== slug).slice(0, 3);
   const cta = ctas[p.slug];
   const isTif = p.slug === "teens-in-focus";
+  const { event } = await getSettings();
 
   return (
     <>
@@ -82,8 +84,8 @@ export default async function ProgrammePage({ params }: PageProps<"/programmes/[
             </div>
             <div className="mt-12 flex flex-wrap items-center justify-between gap-6 rounded-[2rem] bg-gold p-8 text-brown-ink">
               <div>
-                <p className="font-display text-3xl font-extrabold">{upcomingEvent.name}</p>
-                <p className="font-semibold text-brown-ink/75">{upcomingEvent.date} · {upcomingEvent.venue}</p>
+                <p className="font-display text-3xl font-extrabold">{event.name}</p>
+                <p className="font-semibold text-brown-ink/75">{event.date} · {event.venue}</p>
               </div>
               <div className="flex flex-wrap gap-3">
                 <Button href="/blog/teens-in-focus-2025-recap" variant="dark">Read the 2025 recap <Arrow /></Button>

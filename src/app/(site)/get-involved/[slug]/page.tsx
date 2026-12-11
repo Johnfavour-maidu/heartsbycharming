@@ -5,6 +5,21 @@ import { pathways } from "@/content/involve";
 import { site } from "@/content/site";
 import { Arrow, HeartMark } from "@/components/Icons";
 import { Button, CtaBand, Eyebrow, PageHero } from "@/components/site/ui";
+import { JoinForm, MentorForm, PartnerForm, VolunteerForm } from "@/components/forms/SiteForms";
+
+const forms: Record<string, React.ReactNode> = {
+  volunteer: <VolunteerForm />,
+  partner: <PartnerForm />,
+  mentor: <MentorForm />,
+  join: <JoinForm />,
+};
+
+const applyTitle: Record<string, string> = {
+  volunteer: "Apply to volunteer",
+  partner: "Let’s talk partnership",
+  mentor: "Mentor expression of interest",
+  join: "Teen community registration",
+};
 
 export function generateStaticParams() {
   return pathways.map((p) => ({ slug: p.slug }));
@@ -28,7 +43,6 @@ export default async function PathwayPage({ params }: PageProps<"/get-involved/[
   const p = pathways.find((x) => x.slug === slug);
   if (!p) notFound();
   const [a, b] = listTitles[p.slug];
-  const subject = encodeURIComponent(`${p.cta} — Hearts by Charming`);
 
   return (
     <>
@@ -61,18 +75,15 @@ export default async function PathwayPage({ params }: PageProps<"/get-involved/[
       </section>
 
       <section id="apply" className="mx-auto max-w-7xl scroll-mt-28 px-5 pb-24 sm:px-8">
-        <div className="rounded-[2.5rem] bg-brown-deep p-8 text-cream sm:p-14">
-          <Eyebrow>{p.cta}</Eyebrow>
-          <h2 className="mt-3 max-w-2xl font-display text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">Online applications open soon.</h2>
-          <p className="mt-4 max-w-2xl text-lg text-cream/75">
-            In the meantime, send us a message with your name, location and a short note about why you&rsquo;d like to get involved
-            {p.slug === "join" ? ", plus your age and your parent or guardian's name and phone number" : ""}. We&rsquo;ll get back to you.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button href={site.contact.whatsappHref}>Message us on WhatsApp <Arrow /></Button>
-            <Button href={`mailto:${site.contact.email}?subject=${subject}`} variant="cream">Email us</Button>
+        <div className="grid gap-10 rounded-[2.5rem] bg-brown-deep p-6 text-cream sm:p-12 lg:grid-cols-[0.75fr_1.25fr]">
+          <div>
+            <Eyebrow>{p.cta}</Eyebrow>
+            <h2 className="mt-3 font-display text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">{applyTitle[p.slug]}</h2>
+            <p className="mt-4 text-lg text-cream/75">It only takes a few minutes. We&rsquo;ll review your details and get back to you by email or WhatsApp.</p>
+            {p.slug === "join" && <p className="mt-6 text-sm text-cream/60">Teens under 18 need a parent or guardian&rsquo;s permission. See our <Link href="/safeguarding" className="underline">safeguarding policy</Link>.</p>}
+            <p className="mt-6 text-sm text-cream/60">Questions first? <a href={site.contact.whatsappHref} className="font-bold text-gold-light underline">WhatsApp us</a>.</p>
           </div>
-          {p.slug === "join" && <p className="mt-6 text-sm text-cream/60">Teens under 18 must have a parent or guardian&rsquo;s permission. See our <Link href="/safeguarding" className="underline">safeguarding policy</Link>.</p>}
+          <div>{forms[p.slug]}</div>
         </div>
       </section>
 

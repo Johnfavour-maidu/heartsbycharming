@@ -4,6 +4,8 @@ import { site, programmes } from "@/content/site";
 import { donationTiers } from "@/content/involve";
 import { Arrow, HeartMark } from "@/components/Icons";
 import { Button, Eyebrow, PageHero } from "@/components/site/ui";
+import { DonationForm } from "@/components/forms/DonationForm";
+import { paystackEnabled } from "@/lib/paystack";
 
 export const metadata: Metadata = {
   title: "Donate",
@@ -38,17 +40,25 @@ export default function DonatePage() {
 
       <section id="give" className="scroll-mt-28 bg-brown-ink text-cream">
         <div className="mx-auto grid max-w-7xl gap-12 px-5 py-24 sm:px-8 lg:grid-cols-2 lg:items-center">
-          <div>
-            <h2 className="font-display text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">Secure online giving <span className="text-gold">is coming soon.</span></h2>
-            <p className="mt-5 text-lg text-cream/75">
-              We&rsquo;re setting up secure card and bank-transfer giving, with one-off and monthly options. Until then, please contact
-              us and our finance lead will share how to give and send you an acknowledgement.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button href={`mailto:${site.contact.email}?subject=I%20would%20like%20to%20donate`}><HeartMark className="size-4" /> Email us to give</Button>
-              <Button href={site.contact.whatsappHref} variant="ghost">WhatsApp us</Button>
+          {paystackEnabled() ? (
+            <div>
+              <h2 className="font-display text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">Give <span className="text-gold">securely online.</span></h2>
+              <p className="mt-4 text-lg text-cream/75">Pay by card, bank transfer or USSD through Paystack. You&rsquo;ll receive an email receipt.</p>
+              <div className="mt-8"><DonationForm /></div>
             </div>
-          </div>
+          ) : (
+          <div>
+              <h2 className="font-display text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">Secure online giving <span className="text-gold">is coming soon.</span></h2>
+              <p className="mt-5 text-lg text-cream/75">
+                We&rsquo;re setting up secure card and bank-transfer giving, with one-off and monthly options. Until then, please contact
+                us and our finance lead will share how to give and send you an acknowledgement.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Button href={`mailto:${site.contact.email}?subject=I%20would%20like%20to%20donate`}><HeartMark className="size-4" /> Email us to give</Button>
+                <Button href={site.contact.whatsappHref} variant="ghost">WhatsApp us</Button>
+              </div>
+            </div>
+            )}
           <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem]">
             <Image src="/images/banners/tif25-136.webp" alt="Certificates of participation for Teens in Focus 2025" fill sizes="(min-width:1024px) 45vw, 100vw" className="object-cover" />
           </div>

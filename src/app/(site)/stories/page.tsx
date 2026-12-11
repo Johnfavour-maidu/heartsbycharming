@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { teenTestimonials, supporterTestimonials, tif2025 } from "@/content/site";
+import { tif2025 } from "@/content/site";
+import { getSettings } from "@/lib/settings";
 import { posts } from "@/content/blog";
 import Link from "next/link";
 import Image from "next/image";
@@ -13,7 +14,8 @@ export const metadata: Metadata = {
 
 const tones = ["bg-gold text-brown-ink", "bg-sand text-brown-ink", "bg-brown text-cream"];
 
-export default function StoriesPage() {
+export default async function StoriesPage() {
+  const { teenTestimonials, supporterTestimonials } = await getSettings();
   return (
     <>
       <PageHero eyebrow="Stories" title={<>Real talk from <span className="text-gold">real people.</span></>} intro={<p>Teenagers, parents, volunteers and supporters — these are the voices behind Hearts by Charming.</p>}>
@@ -25,7 +27,7 @@ export default function StoriesPage() {
         <div className="mt-10 grid gap-8 md:grid-cols-3">
           {teenTestimonials.map((t, i) => (
             <figure key={t.quote} className={`flex flex-col rounded-[2rem] p-8 shadow-xl ${tones[i]} ${["-rotate-1", "rotate-1", "-rotate-1"][i]}`}>
-              <div className="flex items-center justify-between"><Quote className="size-9 opacity-80" /><SampleTag dark={i === 2} /></div>
+              <div className="flex items-center justify-between"><Quote className="size-9 opacity-80" />{t.sample && <SampleTag dark={i === 2} />}</div>
               <blockquote className="mt-5 flex-1 font-display text-xl font-bold leading-snug">{t.quote}</blockquote>
               <figcaption className="mt-6 text-sm font-semibold opacity-75">{t.who} · {t.context}</figcaption>
             </figure>
@@ -40,7 +42,7 @@ export default function StoriesPage() {
           <div className="mt-10 grid gap-6 md:grid-cols-2">
             {supporterTestimonials.map((t) => (
               <figure key={t.quote} className="rounded-[2rem] border-2 border-gold/60 p-8">
-                <div className="flex items-center justify-between"><Quote className="size-9 text-gold" /><SampleTag dark /></div>
+                <div className="flex items-center justify-between"><Quote className="size-9 text-gold" />{t.sample && <SampleTag dark />}</div>
                 <blockquote className="mt-5 font-display text-2xl font-bold leading-snug">{t.quote}</blockquote>
                 <figcaption className="mt-6 text-sm font-semibold text-gold-light">{t.who}</figcaption>
               </figure>

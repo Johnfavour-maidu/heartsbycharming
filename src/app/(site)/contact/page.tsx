@@ -3,6 +3,7 @@ import { site } from "@/content/site";
 import { faqs } from "@/content/involve";
 import { Arrow, Chevron } from "@/components/Icons";
 import { Button, Eyebrow, PageHero } from "@/components/site/ui";
+import { ContactForm } from "@/components/forms/SiteForms";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -30,6 +31,17 @@ export default function ContactPage() {
             </div>
           </a>
         ))}
+      </section>
+
+      <section className="mx-auto max-w-7xl px-5 pb-20 sm:px-8">
+        <div className="grid gap-10 rounded-[2rem] bg-sand/60 p-6 sm:p-12 lg:grid-cols-[0.7fr_1.3fr]">
+          <div>
+            <Eyebrow>Send a message</Eyebrow>
+            <h2 className="mt-3 font-display text-4xl font-extrabold tracking-tight">Write to us.</h2>
+            <p className="mt-3 text-brown">Fill in the form and we&rsquo;ll reply by email.</p>
+          </div>
+          <ContactForm />
+        </div>
       </section>
 
       <section className="mx-auto max-w-7xl px-5 pb-20 sm:px-8">

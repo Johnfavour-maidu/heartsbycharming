@@ -1,9 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  programmes, values, impact, upcomingEvent, mentorshipSteps,
-  teenTestimonials, supporterTestimonials, waysToHelp, galleryPicks, tif2025,
-} from "@/content/site";
+import { programmes, values, upcomingEvent, mentorshipSteps, waysToHelp, galleryPicks, tif2025 } from "@/content/site";
+import { getSettings } from "@/lib/settings";
 import { founder } from "@/content/team";
 import { Counter } from "@/components/Counter";
 import { Arrow, HeartMark, Quote } from "@/components/Icons";
@@ -11,7 +9,8 @@ import { Button, Eyebrow, SampleTag } from "@/components/site/ui";
 
 const cardTones = ["bg-gold text-brown-ink", "bg-cream text-brown-ink", "bg-brown text-cream"];
 
-export default function Home() {
+export default async function Home() {
+  const { impact, impactIsSample, teenTestimonials, supporterTestimonials, event } = await getSettings();
   return (
     <div className="bg-brown-ink text-cream">
       {/* HERO */}
@@ -77,7 +76,7 @@ export default function Home() {
             </div>
           ))}
         </div>
-        <p className="mt-4 text-xs text-cream/40">Sample figures — to be updated with confirmed numbers.</p>
+        {impactIsSample && <p className="mt-4 text-xs text-cream/40">Sample figures — to be updated with confirmed numbers.</p>}
       </section>
 
       {/* WHO WE ARE */}
@@ -142,14 +141,14 @@ export default function Home() {
           <div>
             <Eyebrow className="text-brown-ink">Up next · {upcomingEvent.edition}</Eyebrow>
             <h2 className="mt-3 font-display text-6xl font-extrabold leading-[0.9] tracking-tight sm:text-8xl">
-              Teens in <br />Focus <span className="text-cream">2026</span>
+              {event.name.replace(/\s\d{4}$/, "")} <span className="text-cream">{event.name.match(/\d{4}$/)?.[0] ?? ""}</span>
             </h2>
           </div>
           <div>
             <p className="text-lg font-medium leading-relaxed text-brown-ink/80">{upcomingEvent.blurb}</p>
             <div className="mt-6 flex flex-wrap gap-3 text-sm font-bold">
-              <span className="rounded-full bg-brown-ink/10 px-4 py-2">📅 {upcomingEvent.date}</span>
-              <span className="rounded-full bg-brown-ink/10 px-4 py-2">📍 {upcomingEvent.venue}</span>
+              <span className="rounded-full bg-brown-ink/10 px-4 py-2">📅 {event.date}</span>
+              <span className="rounded-full bg-brown-ink/10 px-4 py-2">📍 {event.venue}</span>
             </div>
             <div className="mt-8"><Button href="/programmes/teens-in-focus" variant="dark">Learn about Teens in Focus <Arrow /></Button></div>
             <p className="mt-6 text-sm font-semibold text-brown-ink/70">Last year&rsquo;s theme: &ldquo;{tif2025.theme}&rdquo;</p>
@@ -184,8 +183,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* TEEN STORIES — PLACEHOLDER quotes */}
-      <section className="bg-cream text-brown-ink">
+      {/* TEEN STORIES */}
+      {teenTestimonials.length > 0 && <section className="bg-cream text-brown-ink">
         <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <h2 className="font-display text-5xl font-extrabold leading-[0.95] tracking-tight sm:text-6xl">
@@ -196,14 +195,14 @@ export default function Home() {
           <div className="mt-14 grid gap-8 md:grid-cols-3">
             {teenTestimonials.map((t, i) => (
               <figure key={t.quote} className={`flex flex-col rounded-[2rem] p-8 shadow-xl transition hover:rotate-0 ${cardTones[i]} ${["-rotate-2", "rotate-1", "-rotate-1"][i]}`}>
-                <div className="flex items-center justify-between"><Quote className="size-9 opacity-80" /><SampleTag dark={i === 2} /></div>
+                <div className="flex items-center justify-between"><Quote className="size-9 opacity-80" />{t.sample && <SampleTag dark={i === 2} />}</div>
                 <blockquote className="mt-5 flex-1 font-display text-xl font-bold leading-snug">{t.quote}</blockquote>
                 <figcaption className="mt-6 text-sm font-semibold opacity-75">{t.who} · {t.context}</figcaption>
               </figure>
             ))}
           </div>
         </div>
-      </section>
+      </section>}
 
       {/* GALLERY STRIP */}
       <section className="py-24">
@@ -226,7 +225,7 @@ export default function Home() {
         <div className="mt-8 grid gap-6 md:grid-cols-2">
           {supporterTestimonials.map((t) => (
             <figure key={t.quote} className="rounded-[2rem] border-2 border-gold/60 p-8">
-              <div className="flex items-center justify-between"><Quote className="size-9 text-gold" /><SampleTag dark /></div>
+              <div className="flex items-center justify-between"><Quote className="size-9 text-gold" />{t.sample && <SampleTag dark />}</div>
               <blockquote className="mt-5 font-display text-2xl font-bold leading-snug">{t.quote}</blockquote>
               <figcaption className="mt-6 text-sm font-semibold text-gold-light">{t.who}</figcaption>
             </figure>
