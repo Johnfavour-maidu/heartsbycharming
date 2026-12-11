@@ -20,6 +20,16 @@ const dmSans = localFont({
   display: "swap",
 });
 
+const fraunces = localFont({
+  src: [
+    { path: "./fonts/fraunces.woff2", style: "normal" },
+    { path: "./fonts/fraunces-italic.woff2", style: "italic" },
+  ],
+  variable: "--font-fraunces",
+  weight: "100 900",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
@@ -50,7 +60,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${bricolage.variable} ${dmSans.variable} h-full antialiased`}>
+    <html lang="en" className={`${bricolage.variable} ${dmSans.variable} ${fraunces.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
