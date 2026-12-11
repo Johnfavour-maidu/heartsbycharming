@@ -1,0 +1,83 @@
+import Image from "next/image";
+import Link from "next/link";
+import { Arrow, HeartMark } from "@/components/Icons";
+
+export function Eyebrow({ children, className = "text-gold" }: { children: React.ReactNode; className?: string }) {
+  return <p className={`font-display text-sm font-extrabold uppercase tracking-[0.2em] ${className}`}>{children}</p>;
+}
+
+export function SampleTag({ dark = false }: { dark?: boolean }) {
+  return (
+    <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider ${dark ? "bg-cream/10 text-cream/70" : "bg-brown-ink/10 text-brown-ink/70"}`}>
+      Sample
+    </span>
+  );
+}
+
+type BtnProps = { href: string; children: React.ReactNode; variant?: "gold" | "cream" | "dark" | "ghost"; external?: boolean; className?: string };
+const variants = {
+  gold: "bg-gold text-brown-ink hover:bg-gold-light",
+  cream: "bg-cream text-brown-ink hover:bg-white",
+  dark: "bg-brown-ink text-cream hover:bg-brown-deep",
+  ghost: "bg-cream/10 text-cream hover:bg-cream/20",
+};
+export function Button({ href, children, variant = "gold", external, className = "" }: BtnProps) {
+  const cls = `inline-flex items-center gap-2 rounded-full px-7 py-4 font-bold transition hover:-translate-y-0.5 ${variants[variant]} ${className}`;
+  if (external || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:")) {
+    return (
+      <a href={href} className={cls} target={href.startsWith("http") ? "_blank" : undefined} rel={href.startsWith("http") ? "noopener noreferrer" : undefined}>
+        {children}
+      </a>
+    );
+  }
+  return <Link href={href} className={cls}>{children}</Link>;
+}
+
+export function PageHero({
+  eyebrow, title, intro, image, imageAlt = "", children,
+}: { eyebrow: string; title: React.ReactNode; intro?: React.ReactNode; image?: string; imageAlt?: string; children?: React.ReactNode }) {
+  return (
+    <section className="relative isolate overflow-hidden bg-brown-ink text-cream">
+      <div className="pointer-events-none absolute -right-40 -top-40 -z-10 size-[36rem] rounded-full bg-gold/20 blur-3xl" />
+      <div className={`mx-auto grid max-w-7xl items-center gap-12 px-5 pb-20 pt-14 sm:px-8 lg:pt-20 ${image ? "lg:grid-cols-[1.15fr_0.85fr]" : ""}`}>
+        <div>
+          <p className="inline-flex items-center gap-2 rounded-full bg-cream/10 px-4 py-1.5 text-sm font-semibold text-gold-light">
+            <HeartMark className="size-4 text-gold" /> {eyebrow}
+          </p>
+          <h1 className="mt-6 max-w-4xl font-display text-5xl font-extrabold leading-[0.95] tracking-tight sm:text-6xl lg:text-7xl">{title}</h1>
+          {intro && <div className="mt-7 max-w-2xl text-lg leading-relaxed text-cream/75">{intro}</div>}
+          {children && <div className="mt-9 flex flex-wrap gap-3">{children}</div>}
+        </div>
+        {image && (
+          <div className="relative mx-auto aspect-[4/5] w-full max-w-sm rotate-2 overflow-hidden rounded-[2rem] border-4 border-cream shadow-2xl lg:max-w-none">
+            <Image src={image} alt={imageAlt} fill priority sizes="(min-width:1024px) 35vw, 90vw" className="object-cover object-top" />
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+export function CtaBand({
+  title = <>Be part of <span className="text-cream">someone&rsquo;s story.</span></>,
+  text = "Give, volunteer, mentor or partner — every act of love helps a teenager discover their purpose.",
+}: { title?: React.ReactNode; text?: string }) {
+  return (
+    <section className="bg-gold text-brown-ink">
+      <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 py-16 sm:px-8 lg:grid-cols-[1.3fr_1fr]">
+        <div>
+          <h2 className="font-display text-4xl font-extrabold leading-[0.95] tracking-tight sm:text-6xl">{title}</h2>
+          <p className="mt-4 max-w-xl text-lg font-medium text-brown-ink/80">{text}</p>
+        </div>
+        <div className="flex flex-wrap gap-3 lg:justify-end">
+          <Button href="/donate" variant="dark"><HeartMark className="size-4" /> Donate</Button>
+          <Button href="/get-involved" variant="cream">Get involved <Arrow /></Button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Prose({ children }: { children: React.ReactNode }) {
+  return <div className="space-y-5 text-lg leading-relaxed text-brown [&_h2]:mt-10 [&_h2]:font-display [&_h2]:text-3xl [&_h2]:font-extrabold [&_h2]:tracking-tight [&_h2]:text-brown-ink">{children}</div>;
+}

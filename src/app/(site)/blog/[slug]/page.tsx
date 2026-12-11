@@ -1,0 +1,56 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { posts } from "@/content/blog";
+import { Arrow } from "@/components/Icons";
+import { CtaBand } from "@/components/site/ui";
+
+export function generateStaticParams() {
+  return posts.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const p = posts.find((x) => x.slug === slug);
+  return p ? { title: p.title, description: p.excerpt, openGraph: { images: [p.image] } } : {};
+}
+
+export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
+  const { slug } = await params;
+  const post = posts.find((x) => x.slug === slug);
+  if (!post) notFound();
+  const date = new Date(post.date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+
+  return (
+    <>
+      <article>
+        <header className="bg-brown-ink text-cream">
+          <div className="mx-auto max-w-4xl px-5 pb-14 pt-14 sm:px-8">
+            <Link href="/blog" className="inline-flex items-center gap-2 text-sm font-bold text-gold-light hover:underline">← All posts</Link>
+            <p className="mt-6 text-xs font-extrabold uppercase tracking-wider text-gold">{post.tag} · {date}</p>
+            <h1 className="mt-3 font-display text-4xl font-extrabold leading-tight tracking-tight sm:text-6xl">{post.title}</h1>
+            <p className="mt-5 text-lg text-cream/75">{post.excerpt}</p>
+          </div>
+        </header>
+        <div className="mx-auto -mt-1 max-w-5xl px-5 sm:px-8">
+          <div className="relative -mt-0 aspect-[16/8] overflow-hidden rounded-[2rem] shadow-2xl">
+            <Image src={post.image} alt="" fill priority sizes="(min-width:1024px) 1000px, 100vw" className="object-cover" />
+          </div>
+        </div>
+        <div className="mx-auto max-w-3xl space-y-6 px-5 py-16 text-lg leading-relaxed text-brown sm:px-8">
+          {post.body.map((b, i) =>
+            b.startsWith("## ") ? (
+              <h2 key={i} className="pt-4 font-display text-3xl font-extrabold tracking-tight text-brown-ink">{b.slice(3)}</h2>
+            ) : (
+              <p key={i}>{b}</p>
+            ),
+          )}
+          <p className="pt-6 text-sm text-brown/70">Written by {post.author}</p>
+          <Link href="/blog" className="inline-flex items-center gap-2 font-bold text-brown-ink hover:text-gold">More stories <Arrow /></Link>
+        </div>
+      </article>
+      <CtaBand />
+    </>
+  );
+}
