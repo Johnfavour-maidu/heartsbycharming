@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function GalleryPage() {
   return (
     <>
-      <PageHero eyebrow="Gallery" title={<>The <span className="text-gold">vibes</span> ✦</>} intro={<p>Moments of learning, laughter and growth from our programmes. Tap any photo to see it larger.</p>} />
+      <PageHero eyebrow="Gallery" title={<>Our <span className="text-gold">gallery.</span></>} intro={<p>Moments of learning, laughter and growth from our programmes. Tap any photo to see it larger.</p>} />
       <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
           <div>

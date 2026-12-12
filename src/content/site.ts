@@ -156,7 +156,7 @@ export const nav = [
 ];
 
 export const upcomingEvent = {
-  name: "Teens in Focus 2026",
+  name: "Teens in Focus 2027",
   edition: "Second Edition",
   date: "Date to be announced", // PLACEHOLDER
   venue: "Venue to be announced", // PLACEHOLDER

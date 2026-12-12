@@ -49,7 +49,7 @@ export default function AboutPage() {
             <p className="mt-4 font-display text-2xl font-bold leading-snug">{mission}</p>
           </div>
           <div className="rounded-[2rem] bg-cream/5 p-8 ring-1 ring-cream/10 sm:p-10">
-            <Eyebrow>Our vision</Eyebrow>
+            <Eyebrow className="text-gold">Our vision</Eyebrow>
             <p className="mt-4 font-display text-2xl font-bold leading-snug">{vision}</p>
           </div>
         </div>

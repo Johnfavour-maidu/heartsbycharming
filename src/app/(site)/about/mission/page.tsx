@@ -19,7 +19,7 @@ export default function MissionPage() {
           <p className="mt-5 font-display text-2xl font-bold leading-snug sm:text-3xl">{mission}</p>
         </div>
         <div className="rounded-[2rem] bg-brown-ink p-8 text-cream sm:p-12">
-          <Eyebrow>Vision</Eyebrow>
+          <Eyebrow className="text-gold">Vision</Eyebrow>
           <p className="mt-5 font-display text-2xl font-bold leading-snug sm:text-3xl">{vision}</p>
         </div>
         <div className="rounded-[2rem] bg-sand p-8 text-center sm:p-12 lg:col-span-2">

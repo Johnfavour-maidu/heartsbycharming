@@ -77,7 +77,7 @@ export default async function PathwayPage({ params }: PageProps<"/get-involved/[
       <section id="apply" className="mx-auto max-w-7xl scroll-mt-28 px-5 pb-24 sm:px-8">
         <div className="grid gap-10 rounded-[2.5rem] bg-brown-deep p-6 text-cream sm:p-12 lg:grid-cols-[0.75fr_1.25fr]">
           <div>
-            <Eyebrow>{p.cta}</Eyebrow>
+            <Eyebrow className="text-gold">{p.cta}</Eyebrow>
             <h2 className="mt-3 font-display text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">{applyTitle[p.slug]}</h2>
             <p className="mt-4 text-lg text-cream/75">It only takes a few minutes. We&rsquo;ll review your details and get back to you by email or WhatsApp.</p>
             {p.slug === "join" && <p className="mt-6 text-sm text-cream/60">Teens under 18 need a parent or guardian&rsquo;s permission. See our <Link href="/safeguarding" className="underline">safeguarding policy</Link>.</p>}

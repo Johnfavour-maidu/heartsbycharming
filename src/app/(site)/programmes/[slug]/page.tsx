@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: PageProps<"/programmes/[slug]
 }
 
 const ctas: Record<string, { label: string; href: string }> = {
-  "teens-in-focus": { label: "Partner on Teens in Focus 2026", href: "/get-involved/partner" },
+  "teens-in-focus": { label: "Partner on Teens in Focus 2027", href: "/get-involved/partner" },
   webinars: { label: "Join the teen community", href: "/get-involved/join" },
   "boot-camps": { label: "Join the teen community", href: "/get-involved/join" },
   scholarships: { label: "Give towards scholarships", href: "/donate" },
@@ -66,7 +66,7 @@ export default async function ProgrammePage({ params }: PageProps<"/programmes/[
           <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
             <div className="grid gap-10 lg:grid-cols-2 lg:items-end">
               <div>
-                <Eyebrow>Teens in Focus 2025 · {tif2025.edition}</Eyebrow>
+                <Eyebrow className="text-gold">Teens in Focus 2025 · {tif2025.edition}</Eyebrow>
                 <h2 className="mt-4 font-display text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">&ldquo;{tif2025.theme}&rdquo;</h2>
               </div>
               <dl className="grid grid-cols-2 gap-4 text-sm">

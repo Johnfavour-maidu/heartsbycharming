@@ -2,8 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { Arrow, HeartMark } from "@/components/Icons";
 
-export function Eyebrow({ children, className = "text-gold" }: { children: React.ReactNode; className?: string }) {
-  return <p className={`font-display text-sm font-extrabold uppercase tracking-[0.2em] ${className}`}>{children}</p>;
+export function Eyebrow({ children, className = "text-gold-deep" }: { children: React.ReactNode; className?: string }) {
+  return (
+    <p className={`inline-flex w-fit items-center gap-2 rounded-full border border-current/35 bg-current/5 px-4 py-1.5 font-display text-xs font-extrabold uppercase tracking-[0.18em] sm:text-sm ${className}`}>
+      <HeartMark className="size-3.5 shrink-0" />
+      <span>{children}</span>
+    </p>
+  );
 }
 
 export function SampleTag({ dark = false }: { dark?: boolean }) {
@@ -22,7 +27,7 @@ const variants = {
   ghost: "bg-cream/10 text-cream hover:bg-cream/20",
 };
 export function Button({ href, children, variant = "gold", external, className = "" }: BtnProps) {
-  const cls = `inline-flex items-center gap-2 rounded-full px-7 py-4 font-bold transition hover:-translate-y-0.5 ${variants[variant]} ${className}`;
+  const cls = `group inline-flex items-center gap-2 rounded-full px-7 py-4 font-bold transition hover:-translate-y-0.5 ${variants[variant]} ${className}`;
   if (external || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:")) {
     return (
       <a href={href} className={cls} target={href.startsWith("http") ? "_blank" : undefined} rel={href.startsWith("http") ? "noopener noreferrer" : undefined}>

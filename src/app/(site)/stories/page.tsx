@@ -37,7 +37,7 @@ export default async function StoriesPage() {
 
       <section className="bg-brown-ink text-cream">
         <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
-          <Eyebrow>Our supporters & partners</Eyebrow>
+          <Eyebrow className="text-gold">Our supporters & partners</Eyebrow>
           <h2 className="mt-4 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">The hearts behind the work.</h2>
           <div className="mt-10 grid gap-6 md:grid-cols-2">
             {supporterTestimonials.map((t) => (

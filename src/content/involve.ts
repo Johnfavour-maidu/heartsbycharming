@@ -113,5 +113,5 @@ export const faqs = [
   { q: "Do parents need to give consent?", a: "Yes. For anyone under 18 we require a parent or guardian's name and phone number, and we keep them informed about mentorship sessions and events." },
   { q: "Do programmes cost anything?", a: "Most of our programmes are free for teenagers, thanks to our partners and donors. Where there is a cost, it will be clearly stated." },
   { q: "How can my church or school work with you?", a: "We would love to hear from you. Visit our Partner With Us page or contact us by email or WhatsApp to start a conversation." },
-  { q: "When is the next Teens in Focus?", a: "Teens in Focus 2026 dates will be announced soon. Follow us on TikTok and Facebook, or subscribe to our newsletter to be the first to know." },
+  { q: "When is the next Teens in Focus?", a: "Teens in Focus 2027 dates will be announced soon. Follow us on TikTok and Facebook, or subscribe to our newsletter to be the first to know." },
 ];

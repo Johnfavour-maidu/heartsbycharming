@@ -5,6 +5,7 @@
   --color-gold: #be9b30;
   --color-gold-light: #e2c66f;
   --color-gold-soft: #f3e7c4;
+  --color-gold-deep: #9a7a1c;
   --color-brown: #744a3b;
   --color-brown-deep: #3b2219;
   --color-brown-ink: #2a1811;
@@ -60,4 +61,32 @@ body {
 }
 .animate-marquee {
   animation: marquee 40s linear infinite;
+}
+
+/* ---------- Motion ---------- */
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@keyframes drop-in { from { opacity: 0; transform: translateY(-40px) scale(0.92); } to { opacity: 1; transform: none; } }
+@keyframes float { from { transform: translateY(0); } to { transform: translateY(-12px); } }
+@keyframes pop { 0% { opacity: 0; transform: scale(0.4); } 70% { opacity: 1; transform: scale(1.12); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes pulse-once { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+@keyframes shimmer { from { transform: translateX(-60%); } to { transform: translateX(160%); } }
+
+.anim-rise { animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.anim-drop { animation: drop-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both, float 5s ease-in-out 1.2s infinite alternate; }
+.anim-pop { animation: pop 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+.anim-pulse { animation: pulse-once 0.5s ease-out; display: inline-block; }
+.anim-shimmer { animation: shimmer 6s ease-in-out infinite; }
+
+/* Scroll reveal — content stays visible if scripts are off */
+@media (scripting: enabled) {
+  [data-reveal] { opacity: 0; transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  [data-reveal="up"] { transform: translateY(32px); }
+  [data-reveal="tilt"] { transform: translateY(40px) rotate(-7deg); }
+  [data-reveal="zoom"] { transform: scale(0.94); }
+  [data-reveal][data-shown] { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-rise, .anim-drop, .anim-pop, .anim-pulse, .anim-shimmer, .animate-marquee { animation: none !important; }
+  [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
 }

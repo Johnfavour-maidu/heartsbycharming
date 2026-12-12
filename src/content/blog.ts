@@ -28,7 +28,7 @@ export const posts: Post[] = [
       "## Scholarships, certificates and gifts",
       "Every participant received a certificate of participation, and scholarship awards — including one-term school fee support — were presented to deserving teenagers.",
       "## Thank you",
-      "Teens in Focus 2025 was made possible by our strategic partners NYSC, Kopa360 and PIC.NG, and by a dedicated team of volunteers. We are deeply grateful — and we can't wait for Teens in Focus 2026.",
+      "Teens in Focus 2025 was made possible by our strategic partners NYSC, Kopa360 and PIC.NG, and by a dedicated team of volunteers. We are deeply grateful — and we can't wait for Teens in Focus 2027.",
     ],
   },
   {

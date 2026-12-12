@@ -28,8 +28,17 @@ export async function getSettings(): Promise<Settings> {
   cacheLife("max");
   try {
     const saved = await readJSON<Partial<Settings>>(SETTINGS_PATH);
-    return { ...defaultSettings, ...(saved ?? {}) };
+    return normalizeSettings(saved);
   } catch {
     return defaultSettings;
   }
+}
+
+export function normalizeSettings(saved: Partial<Settings> | null): Settings {
+  const merged = { ...defaultSettings, ...(saved ?? {}) };
+  // One-off: the next edition moved from 2026 to 2027.
+  const bump = (t: string) => t.replace(/Teens in Focus 2026/g, "Teens in Focus 2027");
+  merged.announcement = { ...merged.announcement, text: bump(merged.announcement.text) };
+  merged.event = { ...merged.event, name: bump(merged.event.name) };
+  return merged;
 }
