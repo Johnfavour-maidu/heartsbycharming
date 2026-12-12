@@ -198,3 +198,14 @@ export const galleryPicks = [
   { src: "/images/banners/tif25-160.webp", alt: "The Teens in Focus 2025 team" },
   { src: "/images/banners/tif25-60.webp", alt: "Teens writing during a workshop" },
 ];
+
+export const audiences = [
+  { who: "I'm a teen", text: "Talk to a mentor, join our community and come to Teens in Focus.", links: [["Book a mentor", "/mentorship"], ["Join as a teen", "/get-involved/join"]] },
+  { who: "I'm a parent", text: "See how we keep teens safe and what your child can take part in.", links: [["Our programmes", "/programmes"], ["Safeguarding", "/safeguarding"]] },
+  { who: "I want to support", text: "Give, volunteer, mentor or partner to help a teenager find their way.", links: [["Donate", "/donate"], ["Get involved", "/get-involved"]] },
+] as const;
+
+export const anchorVerse = {
+  text: "Let no man despise thy youth; but be thou an example of the believers, in word, in conversation, in charity, in spirit, in faith, in purity.",
+  ref: "1 Timothy 4:12 (KJV)",
+};

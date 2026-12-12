@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { programmes, values, upcomingEvent, mentorshipSteps, waysToHelp, galleryPicks, tif2025 } from "@/content/site";
+import { programmes, values, upcomingEvent, mentorshipSteps, waysToHelp, galleryPicks, tif2025, audiences, anchorVerse } from "@/content/site";
 import { getSettings } from "@/lib/settings";
 import { founder } from "@/content/team";
 import { Counter } from "@/components/Counter";
@@ -64,6 +64,25 @@ export default async function Home() {
         </div>
       </section>
 
+      {/* WHO ARE YOU */}
+      <section aria-label="Find your way" className="relative mx-auto -mt-8 max-w-7xl px-5 pb-16 sm:px-8">
+        <div className="grid gap-4 md:grid-cols-3">
+          {audiences.map((a, i) => (
+            <Reveal key={a.who} delay={i * 120} className="flex flex-col rounded-[2rem] bg-cream/5 p-6 ring-1 ring-cream/10 transition hover:-translate-y-1 hover:ring-gold/60">
+              <p className="font-display text-2xl font-extrabold"><span className="text-gold">{a.who.split(" ").slice(0, 2).join(" ")}</span> {a.who.split(" ").slice(2).join(" ")}</p>
+              <p className="mt-2 flex-1 text-cream/70">{a.text}</p>
+              <div className="mt-5 flex flex-wrap gap-2">
+                {a.links.map(([label, href], k) => (
+                  <Link key={href} href={href} className={`group inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-sm font-bold transition ${k === 0 ? "bg-gold text-brown-ink hover:bg-gold-light" : "bg-cream/10 text-cream hover:bg-cream/20"}`}>
+                    {label} <Arrow className="size-3.5" />
+                  </Link>
+                ))}
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
       {/* VALUES MARQUEE */}
       <section aria-label="Our values" className="-rotate-1 overflow-hidden bg-gold py-4">
         <div className="flex w-max animate-marquee gap-8 whitespace-nowrap hover:[animation-play-state:paused]">
@@ -114,6 +133,18 @@ export default async function Home() {
         </div>
       </section>
 
+      {/* ANCHOR VERSE */}
+      <section className="relative isolate overflow-hidden bg-brown-deep">
+        <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 -z-10 size-[34rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold/15 blur-3xl" />
+        <Reveal variant="zoom" className="mx-auto max-w-4xl px-5 py-24 text-center sm:px-8">
+          <Eyebrow className="text-gold">Our anchor</Eyebrow>
+          <blockquote className="mt-8 font-display text-3xl font-bold leading-snug tracking-tight sm:text-5xl">
+            &ldquo;{anchorVerse.text}&rdquo;
+          </blockquote>
+          <p className="mt-6 font-display text-lg font-extrabold text-gold">{anchorVerse.ref}</p>
+        </Reveal>
+      </section>
+
       {/* PROGRAMMES */}
       <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
         <Reveal className="flex flex-wrap items-end justify-between gap-6">
@@ -151,6 +182,29 @@ export default async function Home() {
           </Reveal>
         </div>
       </section>
+
+      {/* TEEN STORIES */}
+      {teenTestimonials.length > 0 && (
+        <section className="bg-cream text-brown-ink">
+          <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
+            <Reveal className="flex flex-wrap items-end justify-between gap-6">
+              <h2 className="font-display text-5xl font-extrabold leading-[0.95] tracking-tight sm:text-6xl">
+                Real talk from <span className="text-gold-deep">real teens.</span>
+              </h2>
+              <Button href="/stories" variant="dark">More stories <Arrow /></Button>
+            </Reveal>
+            <div className="mt-14 grid gap-8 md:grid-cols-3">
+              {teenTestimonials.map((t, i) => (
+                <Reveal as="figure" variant="tilt" delay={i * 150} key={t.quote} className={`flex flex-col rounded-[2rem] p-8 shadow-xl transition hover:rotate-0 ${cardTones[i % 3]} ${["-rotate-2", "rotate-1", "-rotate-1"][i % 3]}`}>
+                  <div className="flex items-center justify-between"><Quote className="size-9 opacity-80" />{t.sample && <SampleTag dark={i === 2} />}</div>
+                  <blockquote className="mt-5 flex-1 font-display text-xl font-bold leading-snug">{t.quote}</blockquote>
+                  <figcaption className="mt-6 text-sm font-semibold opacity-75">{t.who} · {t.context}</figcaption>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* UPCOMING EVENT */}
       <section className="relative isolate overflow-hidden bg-gold text-brown-ink">
@@ -202,29 +256,6 @@ export default async function Home() {
         </Reveal>
       </section>
 
-      {/* TEEN STORIES */}
-      {teenTestimonials.length > 0 && (
-        <section className="bg-cream text-brown-ink">
-          <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
-            <Reveal className="flex flex-wrap items-end justify-between gap-6">
-              <h2 className="font-display text-5xl font-extrabold leading-[0.95] tracking-tight sm:text-6xl">
-                Real talk from <span className="text-gold-deep">real teens.</span>
-              </h2>
-              <Button href="/stories" variant="dark">More stories <Arrow /></Button>
-            </Reveal>
-            <div className="mt-14 grid gap-8 md:grid-cols-3">
-              {teenTestimonials.map((t, i) => (
-                <Reveal as="figure" variant="tilt" delay={i * 150} key={t.quote} className={`flex flex-col rounded-[2rem] p-8 shadow-xl transition hover:rotate-0 ${cardTones[i % 3]} ${["-rotate-2", "rotate-1", "-rotate-1"][i % 3]}`}>
-                  <div className="flex items-center justify-between"><Quote className="size-9 opacity-80" />{t.sample && <SampleTag dark={i === 2} />}</div>
-                  <blockquote className="mt-5 flex-1 font-display text-xl font-bold leading-snug">{t.quote}</blockquote>
-                  <figcaption className="mt-6 text-sm font-semibold opacity-75">{t.who} · {t.context}</figcaption>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
       {/* GALLERY */}
       <section className="py-24">
         <Reveal className="mx-auto flex max-w-7xl flex-wrap items-end justify-between gap-6 px-5 sm:px-8">
@@ -237,24 +268,6 @@ export default async function Home() {
         <div className="mt-10">
           <Carousel photos={galleryPicks} />
         </div>
-      </section>
-
-      {/* SUPPORTERS */}
-      <section className="mx-auto max-w-7xl px-5 pb-24 sm:px-8">
-        <Reveal><Eyebrow className="text-gold">From our supporters</Eyebrow></Reveal>
-        <div className="mt-8 grid gap-6 md:grid-cols-2">
-          {supporterTestimonials.map((t, i) => (
-            <Reveal as="figure" delay={i * 150} key={t.quote} className="rounded-[2rem] border-2 border-gold/60 p-8 transition hover:border-gold">
-              <div className="flex items-center justify-between"><Quote className="size-9 text-gold" />{t.sample && <SampleTag dark />}</div>
-              <blockquote className="mt-5 font-display text-2xl font-bold leading-snug">{t.quote}</blockquote>
-              <figcaption className="mt-6 text-sm font-semibold text-gold-light">{t.who}</figcaption>
-            </Reveal>
-          ))}
-        </div>
-        <Reveal className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 rounded-[2rem] bg-cream/5 px-8 py-5 ring-1 ring-cream/10 sm:rounded-full">
-          <span className="text-sm font-semibold text-cream/60">Partners of Teens in Focus 2025</span>
-          {tif2025.partners.map((p) => <span key={p} className="font-display text-xl font-extrabold">{p}</span>)}
-        </Reveal>
       </section>
 
       {/* WAYS TO HELP */}
@@ -277,6 +290,20 @@ export default async function Home() {
             </Reveal>
           ))}
         </div>
+        {supporterTestimonials.length > 0 && <Reveal className="mt-16"><Eyebrow className="text-gold">From our supporters</Eyebrow></Reveal>}
+        <div className="mt-6 grid gap-6 md:grid-cols-2">
+          {supporterTestimonials.map((t, i) => (
+            <Reveal as="figure" delay={i * 150} key={t.quote} className="rounded-[2rem] border-2 border-gold/60 p-8 transition hover:border-gold">
+              <div className="flex items-center justify-between"><Quote className="size-9 text-gold" />{t.sample && <SampleTag dark />}</div>
+              <blockquote className="mt-5 font-display text-2xl font-bold leading-snug">{t.quote}</blockquote>
+              <figcaption className="mt-6 text-sm font-semibold text-gold-light">{t.who}</figcaption>
+            </Reveal>
+          ))}
+        </div>
+        <Reveal className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 rounded-[2rem] bg-cream/5 px-8 py-5 ring-1 ring-cream/10 sm:rounded-full">
+          <span className="text-sm font-semibold text-cream/60">Partners of Teens in Focus 2025</span>
+          {tif2025.partners.map((p) => <span key={p} className="font-display text-xl font-extrabold">{p}</span>)}
+        </Reveal>
       </section>
     </div>
   );

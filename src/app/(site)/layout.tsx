@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
+import { WhatsAppButton } from "@/components/site/WhatsAppButton";
 import { getSettings } from "@/lib/settings";
 
 export default async function SiteLayout({ children }: LayoutProps<"/">) {
@@ -22,6 +23,7 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
       <Header />
       <main id="main" className="flex-1 bg-cream text-brown-ink">{children}</main>
       <Footer />
+      <WhatsAppButton />
     </div>
   );
 }
