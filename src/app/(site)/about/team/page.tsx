@@ -71,7 +71,7 @@ export default function TeamPage() {
         <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:py-16">
           <Reveal className="flex flex-wrap items-end justify-between gap-4">
             <h2 className="font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Meet the <span className="text-gold">team.</span></h2>
-            <p className="font-semibold text-cream/60">Tap a card to read their bio.</p>
+            <p className="font-semibold text-cream/60">Tap a card to read their bio and see them in full colour.</p>
           </Reveal>
           <ul className="mt-10 grid grid-cols-1 items-start gap-4 min-[480px]:grid-cols-2 lg:grid-cols-4">
             {team.map((m, i) => (
@@ -79,7 +79,10 @@ export default function TeamPage() {
                 <details className="group overflow-hidden rounded-[1.75rem] bg-cream/5 ring-1 ring-cream/10 transition open:bg-cream/10 open:ring-gold/40">
                   <summary className="block cursor-pointer list-none [&::-webkit-details-marker]:hidden">
                     <div className="relative aspect-[4/5] overflow-hidden bg-brown">
-                      <Image src={m.photo} alt={m.name} fill sizes="(min-width:1024px) 22vw, (min-width:480px) 45vw, 90vw" className="object-cover object-top transition duration-500 group-hover:scale-105" />
+                      <Image src={m.photo} alt={m.name} fill sizes="(min-width:1024px) 22vw, (min-width:480px) 45vw, 90vw" className="object-cover object-top grayscale sepia-[.35] contrast-[1.05] transition duration-700 group-hover:scale-105 group-hover:grayscale-0 group-hover:sepia-0 group-open:grayscale-0 group-open:sepia-0" />
+                      {/* Brand tint so every photo reads as one set; fades to true colour on hover/open */}
+                      <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-b from-gold/45 via-gold/20 to-brown-ink/70 mix-blend-multiply transition duration-700 group-hover:opacity-0 group-open:opacity-0" />
+                      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-brown-ink/60 to-transparent" />
                     </div>
                     <div className="flex items-start gap-3 p-5">
                       <div className="flex-1">
