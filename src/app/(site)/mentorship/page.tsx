@@ -61,7 +61,7 @@ export default function MentorshipPage() {
         imageAlt="A mentor speaking with teenagers"
       >
         <Button href="#book">Book a session <Arrow /></Button>
-        <Button href="/get-involved/mentor" variant="ghost">Become a mentor</Button>
+        <Button href="/get-involved#mentor" variant="ghost">Become a mentor</Button>
       </PageHero>
 
       {/* HOW IT WORKS */}

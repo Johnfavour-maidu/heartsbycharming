@@ -135,10 +135,8 @@ export const nav = [
     label: "Get Involved",
     href: "/get-involved",
     children: [
-      { label: "Volunteer", href: "/get-involved/volunteer" },
+      { label: "Volunteer, Mentor or Join", href: "/get-involved" },
       { label: "Partner With Us", href: "/get-involved/partner" },
-      { label: "Become a Mentor", href: "/get-involved/mentor" },
-      { label: "Join as a Teen", href: "/get-involved/join" },
     ],
   },
   {
@@ -182,7 +180,7 @@ export const supporterTestimonials = [
 
 export const waysToHelp = [
   { title: "Donate", text: "Fund mentorship, learning resources and scholarships for teenagers.", cta: "Give today", href: "/donate" },
-  { title: "Volunteer", text: "Share your time and skills at our events, outreaches and programmes.", cta: "Join the team", href: "/get-involved/volunteer" },
+  { title: "Volunteer", text: "Share your time and skills at our events, outreaches and programmes.", cta: "Join the team", href: "/get-involved#volunteer" },
   { title: "Partner", text: "Churches, schools and organisations — let's reach more teenagers together.", cta: "Partner with us", href: "/get-involved/partner" },
 ];
 
@@ -198,7 +196,7 @@ export const galleryPicks = [
 ];
 
 export const audiences = [
-  { who: "I'm a teen", text: "Talk to a mentor, join our community and come to Teens in Focus.", links: [["Book a mentor", "/mentorship"], ["Join as a teen", "/get-involved/join"]] },
+  { who: "I'm a teen", text: "Talk to a mentor, join our community and come to Teens in Focus.", links: [["Book a mentor", "/mentorship"], ["Join as a teen", "/get-involved#join"]] },
   { who: "I'm a parent", text: "See how we keep teens safe and what your child can take part in.", links: [["Our programmes", "/programmes"], ["Safeguarding", "/safeguarding"]] },
   { who: "I want to support", text: "Give, volunteer, mentor or partner to help a teenager find their way.", links: [["Donate", "/donate"], ["Get involved", "/get-involved"]] },
 ] as const;

@@ -15,11 +15,11 @@ const founderQuote =
   "We believe that the teenage years are too important to be navigated without guidance, encouragement, and positive influence.";
 
 const openRoles = [
-  { role: "Mentors", text: "Walk with teenagers one-on-one or in small groups.", href: "/get-involved/mentor" },
-  { role: "Event volunteers", text: "Registration, protocol, welfare and logistics.", href: "/get-involved/volunteer" },
-  { role: "Facilitators", text: "Lead sessions and small-group discussions.", href: "/get-involved/volunteer" },
-  { role: "Media & content", text: "Photography, video, design and social content.", href: "/get-involved/volunteer" },
-  { role: "Outreach", text: "School visits and community service projects.", href: "/get-involved/volunteer" },
+  { role: "Mentors", text: "Walk with teenagers one-on-one or in small groups.", href: "/get-involved#mentor" },
+  { role: "Event volunteers", text: "Registration, protocol, welfare and logistics.", href: "/get-involved#volunteer" },
+  { role: "Facilitators", text: "Lead sessions and small-group discussions.", href: "/get-involved#volunteer" },
+  { role: "Media & content", text: "Photography, video, design and social content.", href: "/get-involved#volunteer" },
+  { role: "Outreach", text: "School visits and community service projects.", href: "/get-involved#volunteer" },
 ];
 
 export default function TeamPage() {

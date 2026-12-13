@@ -41,7 +41,7 @@ export default async function Home() {
             </p>
             <div className="anim-rise mt-9 flex flex-wrap gap-3" style={{ animationDelay: "850ms" }}>
               <Button href="/mentorship">Book a mentor <Arrow /></Button>
-              <Button href="/get-involved/join" variant="cream">Join as a teen</Button>
+              <Button href="/get-involved#join" variant="cream">Join as a teen</Button>
             </div>
           </div>
           <div className="relative mx-auto h-[30rem] w-full max-w-lg sm:h-[34rem]">

@@ -20,12 +20,12 @@ export async function generateMetadata({ params }: PageProps<"/programmes/[slug]
 
 const ctas: Record<string, { label: string; href: string }> = {
   "teens-in-focus": { label: "Partner on Teens in Focus 2027", href: "/get-involved/partner" },
-  webinars: { label: "Join the teen community", href: "/get-involved/join" },
-  "boot-camps": { label: "Join the teen community", href: "/get-involved/join" },
+  webinars: { label: "Join the teen community", href: "/get-involved#join" },
+  "boot-camps": { label: "Join the teen community", href: "/get-involved#join" },
   scholarships: { label: "Give towards scholarships", href: "/donate" },
-  skills: { label: "Volunteer your skills", href: "/get-involved/volunteer" },
+  skills: { label: "Volunteer your skills", href: "/get-involved#volunteer" },
   "school-outreach": { label: "Invite us to your school", href: "/get-involved/partner" },
-  "community-service": { label: "Volunteer with us", href: "/get-involved/volunteer" },
+  "community-service": { label: "Volunteer with us", href: "/get-involved#volunteer" },
 };
 
 export default async function ProgrammePage({ params }: PageProps<"/programmes/[slug]">) {
