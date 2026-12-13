@@ -13,9 +13,9 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   const cards = [
-    { label: "Email", value: site.contact.email, href: `mailto:${site.contact.email}`, note: "We reply within a few days." },
-    { label: "WhatsApp", value: site.contact.phone, href: site.contact.whatsappHref, note: "The quickest way to reach us." },
-    { label: "Phone", value: site.contact.phone, href: site.contact.phoneHref, note: "Call during the day, Nigeria time." },
+    { label: "Email", value: site.contact.email, href: `mailto:${site.contact.email}`, note: "We reply within a few days.", cta: "Send an email" },
+    { label: "WhatsApp", value: site.contact.phone, href: site.contact.whatsappHref, note: "The quickest way to reach us.", cta: "Chat on WhatsApp" },
+    { label: "Phone", value: site.contact.phone, href: site.contact.phoneHref, note: "Call during the day, Nigeria time.", cta: "Call us" },
   ];
   return (
     <>
@@ -27,9 +27,11 @@ export default function ContactPage() {
           <a href={c.href} target={c.href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" className={`group flex h-full flex-col justify-between rounded-[2rem] p-8 transition hover:-translate-y-1 ${["bg-gold", "bg-brown-ink text-cream", "bg-sand"][i]}`}>
             <Eyebrow className={i === 1 ? "text-gold" : "text-brown-ink"}>{c.label}</Eyebrow>
             <div className="mt-12">
-              <p className="break-all font-display text-2xl font-extrabold">{c.value}</p>
+              <p className={`font-display font-extrabold [overflow-wrap:anywhere] ${c.label === "Email" ? "text-xl" : "text-2xl"}`}>
+                {c.label === "Email" ? <>{c.value.split("@")[0]}@<wbr />{c.value.split("@")[1]}</> : c.value}
+              </p>
               <p className={`mt-1 text-sm ${i === 1 ? "text-cream/70" : "text-brown-ink/70"}`}>{c.note}</p>
-              <span className="mt-5 inline-flex items-center gap-2 font-bold">Get in touch <Arrow /></span>
+              <span className={`mt-5 inline-flex items-center gap-2 rounded-full px-6 py-3 font-bold transition group-hover:-translate-y-0.5 ${i === 1 ? "bg-gold text-brown-ink" : "bg-brown-ink text-cream"}`}>{c.cta} <Arrow /></span>
             </div>
           </a>
           </Reveal>
