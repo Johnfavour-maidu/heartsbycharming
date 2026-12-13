@@ -6,6 +6,7 @@ import { Arrow, HeartMark } from "@/components/Icons";
 import { Reveal } from "@/components/Reveal";
 import { Button, CtaBand, Eyebrow, PageHero } from "@/components/site/ui";
 import { PartnerForm } from "@/components/forms/SiteForms";
+import { PrefillButton } from "@/components/site/PrefillButton";
 
 export const metadata: Metadata = {
   title: "Partner with us",
@@ -13,6 +14,13 @@ export const metadata: Metadata = {
 };
 
 const p = pathways.find((x) => x.slug === "partner")!;
+
+const partnerSteps = [
+  { title: "We talk", text: "Tell us about your organisation and what you’d like to support. No commitment." },
+  { title: "We shape a plan together", text: "We agree what the partnership looks like, built around what you can offer." },
+  { title: "We deliver it together", text: "From sponsoring an event to hosting a school outreach, we make it happen side by side." },
+  { title: "We share the results", text: "We let you know what your support made possible for teenagers." },
+];
 
 export default function PartnerPage() {
   return (
@@ -83,6 +91,26 @@ export default function PartnerPage() {
         </div>
       </section>
 
+      {/* HOW PARTNERSHIP WORKS */}
+      <section className="mx-auto max-w-7xl px-5 pt-14 sm:px-8 lg:pt-16">
+        <Reveal className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <Eyebrow>How partnership works</Eyebrow>
+            <h2 className="mt-4 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Simple, from first chat to results.</h2>
+          </div>
+          <p className="max-w-sm font-semibold text-brown">No long forms or heavy paperwork to start. It begins with a conversation.</p>
+        </Reveal>
+        <ol className="relative mt-8 grid gap-4 md:grid-cols-4">
+          {partnerSteps.map((st, i) => (
+            <Reveal as="li" key={st.title} delay={i * 120} className="relative rounded-[1.75rem] bg-sand/70 p-6 ring-1 ring-brown/10">
+              <span className="relative grid size-14 place-items-center rounded-full bg-brown-ink font-display text-xl font-extrabold text-gold ring-4 ring-cream">{i + 1}</span>
+              <h3 className="mt-5 font-display text-xl font-extrabold">{st.title}</h3>
+              <p className="mt-1 leading-relaxed text-brown">{st.text}</p>
+            </Reveal>
+          ))}
+        </ol>
+      </section>
+
       {/* SPONSOR TIF 2027 */}
       <section className="mx-auto max-w-7xl px-5 pt-14 sm:px-8 lg:pt-16">
         <Reveal variant="zoom" className="relative isolate overflow-hidden rounded-[2.5rem] bg-gold p-8 text-brown-ink sm:p-12">
@@ -95,7 +123,14 @@ export default function PartnerPage() {
                 Our {upcomingEvent.edition.toLowerCase()} is coming. Put your organisation behind a day that helps teenagers discover their identity, purpose and potential.
               </p>
             </div>
-            <Button href="#partner-form" variant="dark">Talk to us about sponsoring <Arrow /></Button>
+            <PrefillButton
+              target="partner-form"
+              name="interest"
+              value="Sponsor a programme"
+              className="group inline-flex items-center gap-2 rounded-full bg-brown-ink px-7 py-4 font-bold text-cream transition hover:-translate-y-0.5"
+            >
+              Talk to us about sponsoring <Arrow />
+            </PrefillButton>
           </div>
         </Reveal>
       </section>
