@@ -115,3 +115,61 @@ export const faqs = [
   { q: "How can my church or school work with you?", a: "We would love to hear from you. Visit our Partner With Us page or contact us by email or WhatsApp to start a conversation." },
   { q: "When is the next Teens in Focus?", a: "Teens in Focus 2027 dates will be announced soon. Follow us on TikTok and Facebook, or subscribe to our newsletter to be the first to know." },
 ];
+
+/**
+ * Extra content for the Join Us tabs (/get-involved).
+ * `quote` stays empty until a real volunteer / mentor / teen gives one; the card is hidden while empty.
+ */
+export const pathwayExtras = {
+  volunteer: {
+    photo: "/images/banners/tif25-24.webp",
+    photoAlt: "Volunteers helping during a session at Teens in Focus 2025",
+    quote: { text: "", who: "" },
+    steps: [
+      { title: "Send your application", text: "It takes a few minutes. Tell us where you’d like to help." },
+      { title: "We get in touch", text: "Our team reviews your details and reaches out by email or WhatsApp." },
+      { title: "We find your role", text: "We match you to a programme, event or team that fits your skills and time." },
+      { title: "Serve and grow with us", text: "Join us at your first programme or event, and make a difference." },
+    ],
+    faqs: [
+      { q: "Do I need experience?", a: "No. We’re looking for people who are reliable, kind and willing to learn. Tell us your skills and we’ll find a good fit." },
+      { q: "How much time do I need to give?", a: "You can start by committing to at least one programme or event. Let us know your availability on the form." },
+      { q: "What kind of things will I do?", a: "Event support, facilitation, media and design, outreach, admin, finance or partnerships. Choose where you’d like to help." },
+      { q: "Is there anything I need to agree to?", a: "Yes. Every volunteer agrees to follow our safeguarding guidelines, because the safety of teenagers comes first." },
+    ],
+  },
+  mentor: {
+    photo: "/images/banners/tif25-42.webp",
+    photoAlt: "A mentor speaking with teenagers",
+    quote: { text: "", who: "" },
+    steps: [
+      { title: "Send your application", text: "Tell us about yourself, your experience and why you want to mentor." },
+      { title: "We get in touch", text: "Our team reviews your application and reaches out by email or WhatsApp." },
+      { title: "Guidelines and training", text: "You receive clear mentorship guidelines, training and our safeguarding policy." },
+      { title: "Start mentoring", text: "Begin supervised sessions with teenagers, supported by a community of mentors." },
+    ],
+    faqs: [
+      { q: "How often would I mentor?", a: "You choose what you can commit to consistently: monthly, bi-weekly or weekly." },
+      { q: "Can I mentor online?", a: "Yes. You can choose virtual, physical or both on the form. Online sessions use approved platforms." },
+      { q: "Do I need to be a Christian?", a: "Our mentors hold strong Christian values and integrity, because faith shapes how we love and guide teenagers. The teens we serve come from every background." },
+      { q: "Will I get support?", a: "Yes. You’ll have clear guidelines and training, tools and resources for your mentees, and a community of mentors around you." },
+    ],
+  },
+  join: {
+    photo: "/images/banners/tif25-111.webp",
+    photoAlt: "A teenager at Teens in Focus 2025",
+    quote: { text: "", who: "" },
+    steps: [
+      { title: "Register", text: "Fill in the short form with your parent or guardian’s permission." },
+      { title: "We get in touch", text: "Our team reaches out to you and your parent or guardian." },
+      { title: "Welcome to the community", text: "You’re in! We’ll share what’s coming up, from webinars to events." },
+      { title: "Learn, grow and make friends", text: "Take part in sessions and events, and book a mentor any time." },
+    ],
+    faqs: [
+      { q: "Who can join?", a: "Teenagers aged 13–18. If you’re under 18, a parent or guardian needs to know and agree." },
+      { q: "Does it cost anything?", a: "Most of our programmes are free for teenagers, thanks to our partners and donors. If there’s ever a cost, we’ll tell you clearly first." },
+      { q: "Do I have to be a Christian?", a: "No. We’re a Christian organisation, but every teenager is welcome, whatever their background or beliefs." },
+      { q: "What are the community rules?", a: "Be respectful and kind to everyone. This is a safe, supportive space, and we keep it that way together." },
+    ],
+  },
+} as const;

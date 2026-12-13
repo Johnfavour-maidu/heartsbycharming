@@ -135,7 +135,7 @@ export const nav = [
     label: "Get Involved",
     href: "/get-involved",
     children: [
-      { label: "Volunteer, Mentor or Join", href: "/get-involved" },
+      { label: "Join Us", href: "/get-involved" },
       { label: "Partner With Us", href: "/get-involved/partner" },
     ],
   },
