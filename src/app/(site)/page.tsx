@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { programmes, values, upcomingEvent, mentorshipSteps, waysToHelp, galleryPicks, tif2025, audiences, anchorVerse } from "@/content/site";
+import { programmes, values, upcomingEvent, mentorshipSteps, waysToHelp, galleryPicks, tif2025, anchorVerse } from "@/content/site";
 import { getSettings } from "@/lib/settings";
 import { founder } from "@/content/team";
 import { Counter } from "@/components/Counter";
@@ -61,25 +61,6 @@ export default async function Home() {
               You belong here ♥
             </span>
           </div>
-        </div>
-      </section>
-
-      {/* WHO ARE YOU */}
-      <section aria-label="Find your way" className="relative mx-auto -mt-8 max-w-7xl px-5 pb-16 sm:px-8">
-        <div className="grid gap-4 md:grid-cols-3">
-          {audiences.map((a, i) => (
-            <Reveal key={a.who} delay={i * 120} className="flex flex-col rounded-[2rem] bg-cream/5 p-6 ring-1 ring-cream/10 transition hover:-translate-y-1 hover:ring-gold/60">
-              <p className="font-display text-2xl font-extrabold"><span className="text-gold">{a.who.split(" ").slice(0, 2).join(" ")}</span> {a.who.split(" ").slice(2).join(" ")}</p>
-              <p className="mt-2 flex-1 text-cream/70">{a.text}</p>
-              <div className="mt-5 flex flex-wrap gap-2">
-                {a.links.map(([label, href], k) => (
-                  <Link key={href} href={href} className={`group inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-sm font-bold transition ${k === 0 ? "bg-gold text-brown-ink hover:bg-gold-light" : "bg-cream/10 text-cream hover:bg-cream/20"}`}>
-                    {label} <Arrow className="size-3.5" />
-                  </Link>
-                ))}
-              </div>
-            </Reveal>
-          ))}
         </div>
       </section>
 
