@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { mission, vision, values, site } from "@/content/site";
-import { whoWeAre, storyShort, storyMilestones, storyParagraphs, storyTitle } from "@/content/story";
+import { aboutFaqs, whoWeAre, storyShort, storyMilestones, storyParagraphs, storyTitle } from "@/content/story";
 import { founder } from "@/content/team";
 import { Arrow, HeartMark } from "@/components/Icons";
 import { Reveal } from "@/components/Reveal";
@@ -28,7 +28,20 @@ export default function AboutPage() {
       >
         <Button href="#story">Our story <Arrow /></Button>
         <Button href="/about/team" variant="ghost">Meet the team</Button>
+        <DownloadProfile tone="dark" />
       </PageHero>
+
+      {/* Quick-jump chips */}
+      <nav aria-label="On this page" className="border-b border-brown/10 bg-sand/60">
+        <div className="mx-auto flex max-w-7xl items-center gap-2 overflow-x-auto px-5 py-3 sm:px-8 [scrollbar-width:none]">
+          <span className="shrink-0 pr-1 text-xs font-extrabold uppercase tracking-widest text-brown/60">Jump to</span>
+          {jumpLinks.map(([label, id]) => (
+            <a key={id} href={`#${id}`} className="shrink-0 rounded-full bg-cream px-4 py-2 text-sm font-bold text-brown-ink ring-1 ring-brown/10 transition hover:bg-brown-ink hover:text-cream">
+              {label}
+            </a>
+          ))}
+        </div>
+      </nav>
 
       {/* 2 · OUR STORY */}
       <section id="story" className="scroll-mt-24 bg-cream text-brown-ink">
@@ -144,8 +157,36 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 5 · MEET THE FOUNDER */}
-      <section className="bg-cream text-brown-ink">
+      {/* 5 · FAQ */}
+      <section id="faq" className="scroll-mt-24 bg-cream text-brown-ink">
+        <div className="mx-auto grid max-w-7xl gap-8 px-5 pt-14 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:pt-16">
+          <div>
+            <Eyebrow>Good to know</Eyebrow>
+            <h2 className="mt-4 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Questions parents and teens ask.</h2>
+            <p className="mt-4 text-brown">
+              Still wondering about something? <a href={site.contact.whatsappHref} target="_blank" rel="noopener noreferrer" className="font-bold text-brown-ink underline decoration-gold decoration-2 underline-offset-4">Ask us on WhatsApp</a>.
+            </p>
+          </div>
+          <ul className="grid gap-3">
+            {aboutFaqs.map((f) => (
+              <li key={f.q}>
+                <details className="group rounded-2xl bg-sand/70 ring-1 ring-brown/10 transition open:bg-sand">
+                  <summary className="flex cursor-pointer list-none items-center gap-4 px-5 py-4 [&::-webkit-details-marker]:hidden">
+                    <span className="flex-1 font-display text-lg font-extrabold leading-snug">{f.q}</span>
+                    <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-brown-ink text-gold transition-transform duration-300 group-open:rotate-45">
+                      <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>
+                    </span>
+                  </summary>
+                  <p className="px-5 pb-5 leading-relaxed text-brown">{f.a}</p>
+                </details>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* 6 · MEET THE FOUNDER */}
+      <section id="founder" className="scroll-mt-24 bg-cream text-brown-ink">
         <Reveal className="mx-auto max-w-7xl px-5 py-12 sm:px-8">
           <div className="flex flex-col items-center gap-8 rounded-[2.5rem] bg-sand/70 p-6 ring-1 ring-brown/10 sm:flex-row sm:p-8">
             <div className="relative size-28 shrink-0 overflow-hidden rounded-full ring-4 ring-gold">
@@ -162,11 +203,41 @@ export default function AboutPage() {
             </div>
             <Button href="/about/team" variant="dark">Meet the team <Arrow /></Button>
           </div>
+          <div className="mt-4 flex flex-col items-center justify-between gap-4 rounded-[2rem] bg-brown-ink px-6 py-5 text-cream sm:flex-row sm:px-8">
+            <p className="text-center font-display text-lg font-bold sm:text-left">
+              Church, school or business? <span className="text-gold">Let&rsquo;s reach more teenagers together.</span>
+            </p>
+            <div className="flex flex-wrap justify-center gap-3">
+              <Button href="/get-involved/partner" className="!px-5 !py-3">Partner with us <Arrow /></Button>
+              <DownloadProfile tone="dark" small />
+            </div>
+          </div>
         </Reveal>
       </section>
 
-      {/* 6 · CTA */}
+      {/* 7 · CTA */}
       <CtaBand title={<>Help us write <span className="text-cream">the next chapter.</span></>} />
     </>
+  );
+}
+
+const jumpLinks = [
+  ["Our story", "story"],
+  ["Mission & vision", "mission"],
+  ["Values", "values"],
+  ["FAQ", "faq"],
+  ["Founder", "founder"],
+] as const;
+
+function DownloadProfile({ tone, small = false }: { tone: "dark"; small?: boolean }) {
+  return (
+    <a
+      href="/hearts-by-charming-profile.pdf"
+      download
+      className={`group inline-flex items-center gap-2 rounded-full font-bold ring-1 ring-cream/25 transition hover:-translate-y-0.5 hover:bg-cream/10 ${tone === "dark" ? "text-cream" : ""} ${small ? "px-5 py-3" : "px-7 py-4"}`}
+    >
+      <svg viewBox="0 0 24 24" aria-hidden className="size-4 transition group-hover:translate-y-0.5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" /></svg>
+      Download our profile <span className="text-xs font-semibold opacity-60">PDF</span>
+    </a>
   );
 }

@@ -36,3 +36,13 @@ export const whoWeAre = [
 /** Short version of the founding story, shown on Who We Are above "Read the full story". */
 export const storyShort =
   "It began with a teenager who had to figure life out with too little guidance, and a young woman who decided no teenager should have to. On a personal retreat, Charming received a name she didn’t yet understand: Hearts by Charming. A year later, serving with NYSC in a school, it all made sense. A small fellowship of Bibles, prayer and honest conversations grew into Teens in Focus, and into a mission to help teenagers discover who they are and what they’re made for, early in life.";
+
+/** Questions parents and teens ask, shown on Who We Are. */
+export const aboutFaqs = [
+  { q: "Is Hearts by Charming only for Christian teens?", a: "No. We are a Christian, faith-based organisation and our values are rooted in our faith, but every teenager is welcome, whatever their background or beliefs." },
+  { q: "What ages do you work with?", a: "Our programmes are designed for teenagers aged 13–18. Some sessions, like webinars, are also open to parents and a wider audience of young people." },
+  { q: "Does it cost anything?", a: "Most of our programmes are free for teenagers, thanks to our partners and donors. Where there is a cost, it will be clearly stated." },
+  { q: "Where are you based?", a: "We are based in Benin City, Edo State, Nigeria, where our maiden Teens in Focus conference was held. Our webinars and mentorship can reach teenagers wherever they are." },
+  { q: "How do you keep teenagers safe?", a: "For anyone under 18 we ask for a parent or guardian’s details and keep them informed about mentorship sessions and events. Our mentors follow our safeguarding policy." },
+  { q: "How can my teenager join?", a: "Fill in the short Join as a Teen form, or book a mentorship session. A parent or guardian’s details are needed for anyone under 18." },
+] as const;
