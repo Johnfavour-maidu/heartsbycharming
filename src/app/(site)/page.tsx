@@ -102,28 +102,31 @@ export default async function Home() {
               <Button href="/about" variant="dark" className="!bg-transparent !text-brown-ink ring-2 ring-brown-ink/15 hover:!bg-brown-ink/5">About us</Button>
             </div>
           </Reveal>
-          <Reveal variant="tilt" delay={150} className="relative mx-auto w-full max-w-sm">
+          <Reveal variant="tilt" delay={150} className="relative mx-auto mt-16 w-full max-w-sm lg:mt-0">
             <div className="relative aspect-[4/5] rotate-2 overflow-hidden rounded-[2rem] shadow-2xl">
               <Image src={founder.photo} alt={`${founder.name} (${founder.known}), ${founder.role}`} fill sizes="(min-width:1024px) 30vw, 80vw" className="object-cover object-top" />
             </div>
+            {/* Anchor verse speech bubble */}
+            <figure className="absolute -top-24 right-0 z-10 sm:-top-10 w-60 sm:-right-8 lg:-right-14 lg:w-64">
+              <div className="anim-bob">
+                <div className="relative rotate-3 rounded-3xl rounded-bl-md bg-brown-ink p-5 text-cream shadow-2xl ring-4 ring-cream">
+                  <span aria-hidden className="absolute -top-3 left-5 grid size-7 place-items-center rounded-full bg-gold text-brown-ink shadow-md">
+                    <HeartMark className="size-3.5" />
+                  </span>
+                  <blockquote className="font-display text-[1.05rem] font-bold leading-snug">
+                    &ldquo;{anchorVerse.text}&rdquo;
+                  </blockquote>
+                  <figcaption className="mt-2 text-xs font-extrabold uppercase tracking-widest text-gold">{anchorVerse.ref}</figcaption>
+                  <span aria-hidden className="absolute -bottom-3 left-6 size-6 rotate-45 rounded-sm bg-brown-ink" />
+                </div>
+              </div>
+            </figure>
             <div className="absolute -bottom-5 -left-5 -rotate-3 rounded-2xl bg-gold px-5 py-3 shadow-xl">
               <p className="font-display text-lg font-extrabold leading-tight text-brown-ink">{founder.name}</p>
               <p className="text-sm font-semibold text-brown-ink/75">&ldquo;{founder.known}&rdquo; · Founder</p>
             </div>
           </Reveal>
         </div>
-      </section>
-
-      {/* ANCHOR VERSE */}
-      <section className="relative isolate overflow-hidden bg-brown-deep">
-        <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 -z-10 size-[34rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold/15 blur-3xl" />
-        <Reveal variant="zoom" className="mx-auto max-w-4xl px-5 py-24 text-center sm:px-8">
-          <Eyebrow className="text-gold">Our anchor</Eyebrow>
-          <blockquote className="mt-8 font-display text-3xl font-bold leading-snug tracking-tight sm:text-5xl">
-            &ldquo;{anchorVerse.text}&rdquo;
-          </blockquote>
-          <p className="mt-6 font-display text-lg font-extrabold text-gold">{anchorVerse.ref}</p>
-        </Reveal>
       </section>
 
       {/* PROGRAMMES */}
