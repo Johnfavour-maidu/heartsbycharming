@@ -143,8 +143,8 @@ export const nav = [
     label: "Stories",
     href: "/stories",
     children: [
-      { label: "Gallery", href: "/gallery" },
       { label: "Testimonials", href: "/stories" },
+      { label: "Gallery", href: "/gallery" },
       { label: "Blog & Resources", href: "/blog" },
     ],
   },
