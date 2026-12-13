@@ -18,6 +18,7 @@ const resources = [
     title: "My goals worksheet",
     text: "A one-page worksheet to discover your strengths, set a 3-month goal and plan small steps.",
     tone: "bg-gold text-brown-ink",
+    button: "bg-brown-ink text-cream",
   },
   {
     file: "/resources/conversation-starters-for-parents.pdf",
@@ -25,6 +26,7 @@ const resources = [
     title: "20 conversation starters",
     text: "Questions to help you connect with your teenager, from everyday life to dreams, friends and faith.",
     tone: "bg-brown-ink text-cream",
+    button: "bg-gold text-brown-ink",
   },
 ];
 
@@ -80,7 +82,7 @@ export default function BlogPage() {
                   <div>
                     <h3 className="font-display text-3xl font-extrabold">{r.title}</h3>
                     <p className="mt-2 opacity-80">{r.text}</p>
-                    <span className="mt-5 inline-flex items-center gap-2 font-bold">
+                    <span className={`mt-5 inline-flex items-center gap-2 rounded-full px-6 py-3 font-bold transition group-hover:-translate-y-0.5 ${r.button}`}>
                       <svg viewBox="0 0 24 24" aria-hidden className="size-4 transition group-hover:translate-y-0.5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" /></svg>
                       Download free
                     </span>

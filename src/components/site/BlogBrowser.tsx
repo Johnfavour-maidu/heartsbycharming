@@ -11,10 +11,18 @@ export type PostCard = { slug: string; title: string; excerpt: string; date: str
 const fmt = (d: string) => new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 
 function Meta({ p, light = false }: { p: PostCard; light?: boolean }) {
+  const chip = `inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold text-brown-ink ${light ? "bg-cream" : "bg-sand ring-1 ring-brown/10"}`;
   return (
-    <p className={`text-xs font-bold ${light ? "text-cream/60" : "text-brown/70"}`}>
-      {fmt(p.date)} · {p.minutes} min read · {p.author}
-    </p>
+    <div className="flex flex-wrap gap-2">
+      <span className={chip}>
+        <svg viewBox="0 0 24 24" aria-hidden className="size-3.5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M8 3v4M16 3v4M3 10h18" /></svg>
+        {fmt(p.date)}
+      </span>
+      <span className={chip}>
+        <svg viewBox="0 0 24 24" aria-hidden className="size-3.5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+        {p.minutes} min read
+      </span>
+    </div>
   );
 }
 
