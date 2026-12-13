@@ -25,6 +25,8 @@ export default function AboutPage() {
         image="/images/banners/tif25-160.webp"
         imageAlt="The Hearts by Charming team at Teens in Focus 2025"
         compact
+        animated
+        sticker="Teens in Focus 2025 ✦"
       >
         <Button href="#story">Our story <Arrow /></Button>
         <Button href="/about/team" variant="ghost">Meet the team</Button>
@@ -35,8 +37,8 @@ export default function AboutPage() {
       <nav aria-label="On this page" className="border-b border-brown/10 bg-sand/60">
         <div className="mx-auto flex max-w-7xl items-center gap-2 overflow-x-auto px-5 py-3 sm:px-8 [scrollbar-width:none]">
           <span className="shrink-0 pr-1 text-xs font-extrabold uppercase tracking-widest text-brown/60">Jump to</span>
-          {jumpLinks.map(([label, id]) => (
-            <a key={id} href={`#${id}`} className="shrink-0 rounded-full bg-cream px-4 py-2 text-sm font-bold text-brown-ink ring-1 ring-brown/10 transition hover:bg-brown-ink hover:text-cream">
+          {jumpLinks.map(([label, id], i) => (
+            <a key={id} href={`#${id}`} style={{ animationDelay: `${600 + i * 90}ms` }} className="anim-rise shrink-0 rounded-full bg-cream px-4 py-2 text-sm font-bold text-brown-ink ring-1 ring-brown/10 transition hover:bg-brown-ink hover:text-cream">
               {label}
             </a>
           ))}
@@ -63,12 +65,12 @@ export default function AboutPage() {
               <p className="mt-5 text-lg leading-relaxed text-brown">{storyShort}</p>
               <ol className="mt-6 flex flex-wrap items-center gap-2" aria-label="Milestones">
                 {storyMilestones.map((m, i) => (
-                  <li key={m.label} className="flex items-center gap-2">
+                  <Reveal as="li" variant="zoom" delay={200 + i * 110} key={m.label} className="flex items-center gap-2">
                     <span title={m.text} className="rounded-full bg-sand px-4 py-2 text-sm font-bold text-brown-ink ring-1 ring-brown/10">
                       <span className="mr-1.5 text-gold-deep">0{i + 1}</span>{m.label}
                     </span>
                     {i < storyMilestones.length - 1 && <span aria-hidden className="text-gold-deep">→</span>}
-                  </li>
+                  </Reveal>
                 ))}
               </ol>
             </Reveal>
@@ -103,40 +105,46 @@ export default function AboutPage() {
       <section id="mission" className="relative isolate scroll-mt-24 overflow-hidden bg-brown-ink text-cream">
         <div aria-hidden className="pointer-events-none absolute -right-40 -top-40 -z-10 size-[32rem] rounded-full bg-gold/10 blur-3xl" />
         <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:py-16">
+          <Reveal>
           <Eyebrow className="text-gold">What guides us</Eyebrow>
           <h2 className="mt-4 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">
             Where we are. <span className="text-gold">Where we&rsquo;re going.</span>
           </h2>
+          </Reveal>
           <div className="relative mt-10 grid gap-6 lg:grid-cols-2 lg:gap-0">
             <Reveal className="relative z-10 rounded-[2rem] bg-gold p-7 text-brown-ink shadow-2xl sm:p-10 lg:-rotate-1 lg:mr-[-2rem]">
               <p className="inline-flex rounded-full bg-brown-ink px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-gold">Today · Our mission</p>
               <p className="mt-5 font-display text-xl font-bold leading-snug sm:text-2xl">{mission}</p>
             </Reveal>
-            <div aria-hidden className="absolute left-1/2 top-1/2 z-20 hidden size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-cream text-brown-ink shadow-xl ring-4 ring-gold lg:grid">
-              <Arrow className="size-6" />
+            <div aria-hidden className="absolute left-1/2 top-1/2 z-20 hidden -translate-x-1/2 -translate-y-1/2 lg:block">
+              <Reveal variant="zoom" delay={350}>
+                <div className="grid size-14 place-items-center rounded-full bg-cream text-brown-ink shadow-xl ring-4 ring-gold">
+                  <Arrow className="size-6" />
+                </div>
+              </Reveal>
             </div>
             <Reveal delay={150} className="rounded-[2rem] bg-cream/5 p-8 ring-1 ring-cream/15 backdrop-blur sm:p-10 lg:mt-10 lg:rotate-1 lg:pl-20">
               <p className="inline-flex rounded-full bg-cream/10 px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-gold">Tomorrow · Our vision</p>
               <p className="mt-5 font-display text-xl font-bold leading-snug sm:text-2xl">{vision}</p>
             </Reveal>
           </div>
-          <p className="mt-10 text-center font-display text-xl italic text-gold-light sm:text-2xl">&ldquo;{site.motto}&rdquo;</p>
+          <Reveal delay={200}><p className="mt-10 text-center font-display text-xl italic text-gold-light sm:text-2xl">&ldquo;{site.motto}&rdquo;</p></Reveal>
         </div>
       </section>
 
       {/* 4 · VALUES */}
       <section id="values" className="scroll-mt-24 bg-gold text-brown-ink">
         <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:py-16">
-          <div className="flex flex-wrap items-end justify-between gap-4">
+          <Reveal className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <Eyebrow className="text-brown-ink">Our core values</Eyebrow>
               <h2 className="mt-4 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Seven things we hold close.</h2>
             </div>
             <p className="font-semibold text-brown-ink/75">Tap a value to see what it means to us.</p>
-          </div>
+          </Reveal>
           <ul className="mt-8 grid items-start gap-3 md:grid-cols-2">
             {values.map((v, i) => (
-              <li key={v.name}>
+              <Reveal as="li" key={v.name} delay={i * 70}>
                 <details className="group rounded-2xl bg-brown-ink text-cream shadow-sm transition open:shadow-xl">
                   <summary className="flex cursor-pointer list-none items-center gap-4 px-5 py-4 [&::-webkit-details-marker]:hidden">
                     <span className="font-display text-sm font-extrabold text-gold">0{i + 1}</span>
@@ -147,12 +155,12 @@ export default function AboutPage() {
                   </summary>
                   <p className="px-5 pb-5 pl-[3.25rem] leading-relaxed text-cream/80">{v.text}</p>
                 </details>
-              </li>
+              </Reveal>
             ))}
-            <li className="flex items-center gap-3 rounded-2xl bg-cream px-5 py-4">
+            <Reveal as="li" delay={490} className="flex items-center gap-3 rounded-2xl bg-cream px-5 py-4">
               <HeartMark className="size-5 shrink-0 text-gold-deep" />
               <p className="font-semibold leading-snug">Rooted in faith, open to every teenager, whatever their background or beliefs.</p>
-            </li>
+            </Reveal>
           </ul>
         </div>
       </section>
@@ -160,16 +168,16 @@ export default function AboutPage() {
       {/* 5 · FAQ */}
       <section id="faq" className="scroll-mt-24 bg-cream text-brown-ink">
         <div className="mx-auto grid max-w-7xl gap-8 px-5 pt-14 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:pt-16">
-          <div>
+          <Reveal>
             <Eyebrow>Good to know</Eyebrow>
             <h2 className="mt-4 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Questions parents and teens ask.</h2>
             <p className="mt-4 text-brown">
               Still wondering about something? <a href={site.contact.whatsappHref} target="_blank" rel="noopener noreferrer" className="font-bold text-brown-ink underline decoration-gold decoration-2 underline-offset-4">Ask us on WhatsApp</a>.
             </p>
-          </div>
+          </Reveal>
           <ul className="grid gap-3">
-            {aboutFaqs.map((f) => (
-              <li key={f.q}>
+            {aboutFaqs.map((f, i) => (
+              <Reveal as="li" key={f.q} delay={i * 70}>
                 <details className="group rounded-2xl bg-sand/70 ring-1 ring-brown/10 transition open:bg-sand">
                   <summary className="flex cursor-pointer list-none items-center gap-4 px-5 py-4 [&::-webkit-details-marker]:hidden">
                     <span className="flex-1 font-display text-lg font-extrabold leading-snug">{f.q}</span>
@@ -179,7 +187,7 @@ export default function AboutPage() {
                   </summary>
                   <p className="px-5 pb-5 leading-relaxed text-brown">{f.a}</p>
                 </details>
-              </li>
+              </Reveal>
             ))}
           </ul>
         </div>

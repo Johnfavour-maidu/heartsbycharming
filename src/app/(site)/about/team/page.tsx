@@ -28,6 +28,8 @@ export default function TeamPage() {
       {/* HERO */}
       <PageHero
         compact
+        animated
+        sticker="Our team ✦"
         eyebrow="Founder & team"
         title={<>The hearts behind <span className="text-gold">Hearts by Charming.</span></>}
         intro={<p>A team of young professionals and volunteers united by one calling: to walk closely with teenagers as they discover who they are.</p>}
@@ -51,11 +53,11 @@ export default function TeamPage() {
           <h2 className="mt-3 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">{founder.name}</h2>
           <p className="mt-1 font-display text-xl font-bold text-gold-deep">&ldquo;{founder.known}&rdquo;</p>
 
-          <figure className="relative mt-8 rounded-[1.75rem] bg-brown-ink p-6 text-cream shadow-xl sm:p-7">
+          <Reveal variant="zoom" delay={250} as="figure" className="relative mt-8 rounded-[1.75rem] bg-brown-ink p-6 text-cream shadow-xl sm:p-7">
             <span aria-hidden className="absolute -top-5 left-6 font-display text-7xl leading-none text-gold">&ldquo;</span>
             <blockquote className="font-display text-xl font-bold leading-snug sm:text-2xl">{founderQuote}</blockquote>
             <figcaption className="mt-3 text-sm font-bold uppercase tracking-widest text-gold">Charming, in her own words</figcaption>
-          </figure>
+          </Reveal>
 
           <div className="mt-6 space-y-4 text-lg leading-relaxed text-brown">
             {founder.bio.map((p) => <p key={p}>{p}</p>)}
@@ -67,10 +69,10 @@ export default function TeamPage() {
       {/* TEAM */}
       <section id="team" className="scroll-mt-24 bg-brown-ink text-cream">
         <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:py-16">
-          <div className="flex flex-wrap items-end justify-between gap-4">
+          <Reveal className="flex flex-wrap items-end justify-between gap-4">
             <h2 className="font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Meet the <span className="text-gold">team.</span></h2>
             <p className="font-semibold text-cream/60">Tap a card to read their bio.</p>
-          </div>
+          </Reveal>
           <ul className="mt-10 grid grid-cols-1 items-start gap-4 min-[480px]:grid-cols-2 lg:grid-cols-4">
             {team.map((m, i) => (
               <Reveal as="li" key={m.name} delay={(i % 4) * 70}>
@@ -105,16 +107,16 @@ export default function TeamPage() {
       {/* JOIN THE TEAM */}
       <section id="join" className="scroll-mt-24 bg-cream text-brown-ink">
         <div className="mx-auto grid max-w-7xl gap-8 px-5 py-14 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:py-16">
-          <div>
+          <Reveal>
             <Eyebrow>We&rsquo;re growing</Eyebrow>
             <h2 className="mt-4 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Join the team.</h2>
             <p className="mt-4 text-lg text-brown">
               We&rsquo;re always looking for people with a heart for teenagers. Pick a role and fill in a short form, and we&rsquo;ll get in touch.
             </p>
-          </div>
+          </Reveal>
           <ul className="grid gap-3 sm:grid-cols-2">
-            {openRoles.map((r) => (
-              <li key={r.role}>
+            {openRoles.map((r, i) => (
+              <Reveal as="li" key={r.role} delay={i * 80}>
                 <Link href={r.href} className="group flex h-full items-center gap-4 rounded-2xl bg-sand/70 px-5 py-4 ring-1 ring-brown/10 transition hover:-translate-y-0.5 hover:bg-gold">
                   <HeartMark className="size-5 shrink-0 text-gold-deep group-hover:text-brown-ink" />
                   <span className="flex-1">
@@ -123,14 +125,14 @@ export default function TeamPage() {
                   </span>
                   <Arrow />
                 </Link>
-              </li>
+              </Reveal>
             ))}
-            <li className="flex items-center rounded-2xl bg-brown-ink px-5 py-4 text-cream">
+            <Reveal as="li" delay={400} className="flex items-center rounded-2xl bg-brown-ink px-5 py-4 text-cream">
               <p className="text-sm leading-snug">
                 <span className="font-display text-base font-extrabold text-gold">Not sure where you fit?</span>{" "}
                 <Link href="/contact" className="font-bold underline decoration-gold underline-offset-4">Talk to us</Link> and we&rsquo;ll help you find your place.
               </p>
-            </li>
+            </Reveal>
           </ul>
         </div>
       </section>
