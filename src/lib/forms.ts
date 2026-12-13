@@ -68,6 +68,23 @@ export const schemas = {
     safeSpaceConsent: consent,
     guardianConsent: consent,
   }),
+  story: z
+    .object({
+      name,
+      role: z.enum(["Teen", "Parent / guardian", "Volunteer", "Mentor", "Partner / sponsor", "Other"], { message: "Please choose an option" }),
+      location: text(100),
+      email: z.union([email, z.literal("")]),
+      phone: z.union([phone, z.literal("")]),
+      story: z.string().trim().min(20, "Please share a little more (at least a sentence or two)").max(2000),
+      showName: z.enum(["Full name", "First name only", "Anonymous"], { message: "Please choose how we should credit you" }),
+      publishConsent: consent,
+      guardianConsent: z.union([consent, z.literal("")]),
+    })
+    .superRefine((d, ctx) => {
+      if (!d.email && !d.phone) ctx.addIssue({ code: "custom", path: ["email"], message: "Please give an email or phone so we can say thank you" });
+      if (d.role === "Teen" && d.guardianConsent !== "yes")
+        ctx.addIssue({ code: "custom", path: ["guardianConsent"], message: "Teens need a parent or guardian’s OK before we share a story" });
+    }),
   contact: z.object({
     name,
     email,
@@ -85,6 +102,7 @@ export const formMeta: Record<FormType, { label: string; plural: string; notifyS
   partner: { label: "Partnership enquiry", plural: "Partners", notifySubject: (d) => `New partnership enquiry — ${d.organisation}` },
   mentor: { label: "Mentor application", plural: "Mentor applications", notifySubject: (d) => `New mentor application — ${d.fullName}` },
   join: { label: "Teen registration", plural: "Teen registrations", notifySubject: (d) => `New teen registration — ${d.fullName}` },
+  story: { label: "Shared story", plural: "Shared stories", notifySubject: (d) => `New story shared — ${d.name} (${d.role})` },
   contact: { label: "Contact message", plural: "Messages", notifySubject: (d) => `New message — ${d.subject}` },
 };
 
@@ -97,6 +115,7 @@ export const fieldLabels: Record<string, string> = {
   role: "Role / expertise", experience: "Experience", audience: "Would mentor", frequency: "Frequency",
   contactConsent: "Agreed to be contacted", valuesConsent: "Agreed to values", ageRange: "Age range", interests: "Interests",
   rulesConsent: "Agreed to community rules", safeSpaceConsent: "Understands safe space", subject: "Subject", name: "Name",
+  story: "Story", showName: "Credit as", publishConsent: "Agreed to publication",
 };
 
 export const statuses = ["new", "in progress", "done"] as const;

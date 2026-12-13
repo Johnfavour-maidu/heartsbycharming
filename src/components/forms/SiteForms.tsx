@@ -125,6 +125,32 @@ export function JoinForm() {
   );
 }
 
+export function StoryForm() {
+  return (
+    <Form action={submitForm.bind(null, "story")} submitLabel="Share my story" successTitle="Thank you for sharing!" dark>
+      <Row>
+        <Input name="name" label="Your name" required autoComplete="name" />
+        <Select name="role" label="I am a…" required options={["Teen", "Parent / guardian", "Volunteer", "Mentor", "Partner / sponsor", "Other"]} />
+      </Row>
+      <Textarea name="story" label="Your story" required rows={5} hint="What changed for you or your teen? A few sentences is perfect." />
+      <Row>
+        <Input name="email" label="Email" type="email" autoComplete="email" hint="Email or phone, so we can say thank you" />
+        <Input name="phone" label="Phone / WhatsApp" type="tel" autoComplete="tel" />
+      </Row>
+      <Row>
+        <Input name="location" label="City" hint="Optional" />
+        <Select name="showName" label="How should we credit you?" required options={["Full name", "First name only", "Anonymous"]} />
+      </Row>
+      <Consent name="publishConsent">
+        I&rsquo;m happy for Hearts by Charming to share my story on its website and social media, and to shorten it lightly if needed.
+      </Consent>
+      <Consent name="guardianConsent">
+        <strong>Teens:</strong> my parent or guardian knows I&rsquo;m sharing this and agrees.
+      </Consent>
+    </Form>
+  );
+}
+
 export function ContactForm() {
   return (
     <Form action={submitForm.bind(null, "contact")} submitLabel="Send message" successTitle="Message sent!">

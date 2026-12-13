@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { tif2025 } from "@/content/site";
 import { getSettings } from "@/lib/settings";
-import { Arrow, Quote } from "@/components/Icons";
+import { Arrow, HeartMark, Quote } from "@/components/Icons";
 import { Button, CtaBand, Eyebrow, PageHero, SampleTag } from "@/components/site/ui";
 import { Reveal } from "@/components/Reveal";
+import { StoryForm } from "@/components/forms/SiteForms";
 
 export const metadata: Metadata = {
   title: "Stories & testimonials",
@@ -54,8 +55,27 @@ export default async function StoriesPage() {
             <span className="text-sm font-semibold text-cream/60">Partners of Teens in Focus 2025</span>
             {tif2025.partners.map((p) => <span key={p} className="font-display text-xl font-extrabold">{p}</span>)}
           </Reveal>
-          <p className="mt-10 text-cream/70">Have a story to share? <a className="font-bold text-gold-light underline underline-offset-4" href="/contact">We&rsquo;d love to hear it.</a></p>
+          <p className="mt-10 text-cream/70">Have a story to share? <a className="font-bold text-gold-light underline underline-offset-4" href="#share">We&rsquo;d love to hear it.</a></p>
         </div>
+      </section>
+
+      {/* SHARE YOUR STORY */}
+      <section id="share" className="mx-auto max-w-7xl scroll-mt-28 px-5 py-14 sm:px-8 lg:py-16">
+        <Reveal variant="zoom" className="grid gap-10 rounded-[2.5rem] bg-brown-deep p-6 text-cream sm:p-12 lg:grid-cols-[0.8fr_1.2fr]">
+          <div>
+            <Eyebrow className="text-gold">Share your story</Eyebrow>
+            <h2 className="mt-3 font-display text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">Has Hearts by Charming made a difference to you?</h2>
+            <p className="mt-4 text-lg text-cream/75">
+              Whether you&rsquo;re a teen, a parent, a volunteer, a mentor or a partner, your story could encourage someone else to take the first step.
+            </p>
+            <ul className="mt-6 space-y-2.5 text-cream/80">
+              <li className="flex gap-2"><HeartMark className="mt-1 size-4 shrink-0 text-gold" />We read every story, and may contact you before sharing it.</li>
+              <li className="flex gap-2"><HeartMark className="mt-1 size-4 shrink-0 text-gold" />You choose how you&rsquo;re credited, or stay anonymous.</li>
+              <li className="flex gap-2"><HeartMark className="mt-1 size-4 shrink-0 text-gold" />Teens need a parent or guardian&rsquo;s OK before we publish.</li>
+            </ul>
+          </div>
+          <div><StoryForm /></div>
+        </Reveal>
       </section>
 
       <CtaBand />

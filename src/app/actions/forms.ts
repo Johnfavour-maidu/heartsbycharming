@@ -59,6 +59,7 @@ export async function submitForm(type: FormType, _prev: FormState, formData: For
     partner: "Thank you! Our partnerships lead will contact you shortly.",
     mentor: "Thank you for applying to mentor! We'll review your application and get back to you.",
     join: "Welcome! Your registration has been received. We'll reach out to you and your parent or guardian soon.",
+    story: "Thank you for sharing your story! Our team will read it and may reach out before it appears on our website.",
     contact: "Thank you for your message! We'll get back to you soon.",
   };
   return { ok: true, message: messages[type] };
