@@ -40,20 +40,20 @@ export function Button({ href, children, variant = "gold", external, className =
 }
 
 export function PageHero({
-  eyebrow, title, intro, image, imageAlt = "", children, compact = false, animated = true, sticker,
-}: { compact?: boolean; animated?: boolean; sticker?: React.ReactNode; eyebrow: string; title: React.ReactNode; intro?: React.ReactNode; image?: string; imageAlt?: string; children?: React.ReactNode }) {
+  eyebrow, title, intro, image, imageAlt = "", children, compact = false, slim = false, animated = true, sticker,
+}: { compact?: boolean; slim?: boolean; animated?: boolean; sticker?: React.ReactNode; eyebrow: string; title: React.ReactNode; intro?: React.ReactNode; image?: string; imageAlt?: string; children?: React.ReactNode }) {
   const a = (ms: number) => (animated ? { className: "anim-rise", style: { animationDelay: `${ms}ms` } } : { className: "", style: undefined });
   return (
     <section className="relative isolate overflow-hidden bg-brown-ink text-cream">
       <div className="pointer-events-none absolute -right-40 -top-40 -z-10 size-[36rem] rounded-full bg-gold/20 blur-3xl" />
-      <div className={`mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 ${compact ? "pb-14 pt-10 lg:pt-14" : "pb-20 pt-14 lg:pt-20"} ${image ? "lg:grid-cols-[1.15fr_0.85fr]" : ""}`}>
+      <div className={`mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 ${slim ? "pb-10 pt-8 lg:pb-12 lg:pt-10" : compact ? "pb-14 pt-10 lg:pt-14" : "pb-20 pt-14 lg:pt-20"} ${image ? "lg:grid-cols-[1.15fr_0.85fr]" : ""}`}>
         <div>
           <p style={a(0).style} className={`${a(0).className} inline-flex items-center gap-2 rounded-full bg-cream/10 px-4 py-1.5 text-sm font-semibold text-gold-light`}>
             <HeartMark className="size-4 text-gold" /> {eyebrow}
           </p>
-          <h1 style={a(140).style} className={`${a(140).className} mt-6 max-w-4xl font-display text-5xl font-extrabold leading-[0.95] tracking-tight sm:text-6xl lg:text-7xl`}>{title}</h1>
-          {intro && <div style={a(300).style} className={`${a(300).className} mt-7 max-w-2xl text-lg leading-relaxed text-cream/75`}>{intro}</div>}
-          {children && <div style={a(450).style} className={`${a(450).className} mt-9 flex flex-wrap gap-3`}>{children}</div>}
+          <h1 style={a(140).style} className={`${a(140).className} ${slim ? "mt-4 text-4xl sm:text-5xl lg:text-6xl" : "mt-6 text-5xl sm:text-6xl lg:text-7xl"} max-w-4xl font-display font-extrabold leading-[0.95] tracking-tight`}>{title}</h1>
+          {intro && <div style={a(300).style} className={`${a(300).className} ${slim ? "mt-4" : "mt-7"} max-w-2xl text-lg leading-relaxed text-cream/75`}>{intro}</div>}
+          {children && <div style={a(450).style} className={`${a(450).className} ${slim ? "mt-6" : "mt-9"} flex flex-wrap gap-3`}>{children}</div>}
         </div>
         {image && (
           <div className={`relative mx-auto w-full max-w-sm ${compact ? "lg:max-w-md" : "lg:max-w-none"} ${animated ? "anim-drop" : ""}`} style={animated ? { animationDelay: "250ms, 1.4s" } : undefined}>
