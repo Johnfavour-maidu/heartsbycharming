@@ -5,7 +5,7 @@ import { CopyrightYear } from "@/components/CopyrightYear";
 import { NewsletterForm } from "@/components/site/NewsletterForm";
 
 const columns = [
-  { h: "Explore", l: [["About us", "/about"], ["Our story", "/about/story"], ["Programmes", "/programmes"], ["Mentorship", "/mentorship"], ["Gallery", "/gallery"], ["Blog", "/blog"]] },
+  { h: "Explore", l: [["About us", "/about"], ["Our story", "/about#story"], ["Programmes", "/programmes"], ["Mentorship", "/mentorship"], ["Gallery", "/gallery"], ["Blog", "/blog"]] },
   { h: "Get involved", l: [["Donate", "/donate"], ["Volunteer", "/get-involved/volunteer"], ["Partner with us", "/get-involved/partner"], ["Become a mentor", "/get-involved/mentor"], ["Join as a teen", "/get-involved/join"]] },
 ];
 

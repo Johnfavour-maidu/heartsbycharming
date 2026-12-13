@@ -28,7 +28,7 @@ export default function TeamPage() {
           <div className="mt-6 space-y-4 text-lg leading-relaxed text-brown">
             {founder.bio.map((p) => <p key={p}>{p}</p>)}
           </div>
-          <div className="mt-8"><Button href="/about/story" variant="dark">Read Charming&rsquo;s story <Arrow /></Button></div>
+          <div className="mt-8"><Button href="/about#story" variant="dark">Read Charming&rsquo;s story <Arrow /></Button></div>
         </div>
       </section>
 

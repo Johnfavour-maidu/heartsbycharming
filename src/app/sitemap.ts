@@ -5,7 +5,7 @@ import { posts } from "@/content/blog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
-    "", "/about", "/about/story", "/about/mission", "/about/team", "/programmes", "/mentorship", "/get-involved",
+    "", "/about", "/about/team", "/programmes", "/mentorship", "/get-involved",
     "/donate", "/stories", "/gallery", "/blog", "/contact", "/privacy", "/safeguarding",
     ...programmes.map((p) => `/programmes/${p.slug}`),
     ...pathways.map((p) => `/get-involved/${p.slug}`),

@@ -98,7 +98,7 @@ export default async function Home() {
               <span className="text-gold-deep">Now we&rsquo;re raising a generation of purpose-driven, value-centered, confident teenagers.</span>
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <Button href="/about/story" variant="dark">Read our story <Arrow /></Button>
+              <Button href="/about#story" variant="dark">Read our story <Arrow /></Button>
               <Button href="/about" variant="dark" className="!bg-transparent !text-brown-ink ring-2 ring-brown-ink/15 hover:!bg-brown-ink/5">About us</Button>
             </div>
           </Reveal>

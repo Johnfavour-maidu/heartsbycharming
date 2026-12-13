@@ -32,3 +32,7 @@ export const whoWeAre = [
   "Through mentorship, learning, leadership development, and meaningful experiences, we create an inclusive and supportive environment where teenagers can grow intellectually, emotionally, socially, and personally.",
   "Our goal is to raise a generation of teenagers who are self-aware, confident, responsible, grounded in strong values, and equipped to make meaningful contributions to their communities and the world.",
 ];
+
+/** Short version of the founding story, shown on Who We Are above "Read the full story". */
+export const storyShort =
+  "It began with a teenager who had to figure life out with too little guidance, and a young woman who decided no teenager should have to. On a personal retreat, Charming received a name she didn’t yet understand: Hearts by Charming. A year later, serving with NYSC in a school, it all made sense. A small fellowship of Bibles, prayer and honest conversations grew into Teens in Focus, and into a mission to help teenagers discover who they are and what they’re made for, early in life.";

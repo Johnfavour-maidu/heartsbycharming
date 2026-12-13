@@ -122,8 +122,6 @@ export const nav = [
     href: "/about",
     children: [
       { label: "Who We Are", href: "/about" },
-      { label: "Our Story", href: "/about/story" },
-      { label: "Mission, Vision & Values", href: "/about/mission" },
       { label: "Founder & Team", href: "/about/team" },
     ],
   },
