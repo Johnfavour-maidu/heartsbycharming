@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { posts } from "@/content/blog";
+import { posts, readingTime } from "@/content/blog";
 import { Arrow } from "@/components/Icons";
 import { CtaBand } from "@/components/site/ui";
 import { Reveal } from "@/components/Reveal";
@@ -29,7 +29,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
         <header className="bg-brown-ink text-cream">
           <div className="mx-auto max-w-4xl px-5 pb-14 pt-14 sm:px-8">
             <Link href="/blog" className="anim-rise inline-flex items-center gap-2 text-sm font-bold text-gold-light hover:underline">← All posts</Link>
-            <p className="anim-rise mt-6 text-xs font-extrabold uppercase tracking-wider text-gold" style={{ animationDelay: "100ms" }}>{post.tag} · {date}</p>
+            <p className="anim-rise mt-6 text-xs font-extrabold uppercase tracking-wider text-gold" style={{ animationDelay: "100ms" }}>{post.tag} · {date} · {readingTime(post)} min read</p>
             <h1 style={{ animationDelay: "200ms" }} className="anim-rise mt-3 font-display text-4xl font-extrabold leading-tight tracking-tight sm:text-6xl">{post.title}</h1>
             <p style={{ animationDelay: "320ms" }} className="anim-rise mt-5 text-lg text-cream/75">{post.excerpt}</p>
           </div>
