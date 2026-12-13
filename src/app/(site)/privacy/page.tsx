@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { site } from "@/content/site";
 import { PageHero, Prose } from "@/components/site/ui";
+import { Reveal } from "@/components/Reveal";
 
 export const metadata: Metadata = { title: "Privacy policy", description: "How Hearts by Charming collects, uses and protects personal information." };
 
@@ -10,6 +11,7 @@ export default function PrivacyPage() {
     <>
       <PageHero eyebrow="Policies" title="Privacy policy" intro={<p>Last updated December 2026. This is a working draft and will be updated as our services grow.</p>} />
       <section className="mx-auto max-w-3xl px-5 py-20 sm:px-8">
+        <Reveal>
         <Prose>
           <p>Hearts by Charming (&ldquo;we&rdquo;, &ldquo;us&rdquo;) respects your privacy. This policy explains what personal information we collect through this website and our programmes, how we use it, and the choices you have.</p>
           <h2>What we collect</h2>
@@ -27,6 +29,7 @@ export default function PrivacyPage() {
           <h2>Contact</h2>
           <p>Email <a className="font-semibold text-brown-ink underline" href={`mailto:${site.contact.email}`}>{site.contact.email}</a> with any privacy questions.</p>
         </Prose>
+        </Reveal>
       </section>
     </>
   );

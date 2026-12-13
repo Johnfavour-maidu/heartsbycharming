@@ -6,6 +6,7 @@ import { Arrow, HeartMark } from "@/components/Icons";
 import { Button, Eyebrow, PageHero } from "@/components/site/ui";
 import { DonationForm } from "@/components/forms/DonationForm";
 import { paystackEnabled } from "@/lib/paystack";
+import { Reveal } from "@/components/Reveal";
 
 export const metadata: Metadata = {
   title: "Donate",
@@ -26,13 +27,13 @@ export default function DonatePage() {
       </PageHero>
 
       <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
-        <Eyebrow>What your gift can do</Eyebrow>
+        <Reveal><Eyebrow>What your gift can do</Eyebrow></Reveal>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {donationTiers.map((t, i) => (
-            <div key={t.amount} className={`rounded-[2rem] p-8 ${i === 3 ? "bg-brown-ink text-cream" : i % 2 ? "bg-sand" : "bg-gold"}`}>
+            <Reveal variant="zoom" delay={i * 110} key={t.amount} className={`rounded-[2rem] p-8 ${i === 3 ? "bg-brown-ink text-cream" : i % 2 ? "bg-sand" : "bg-gold"}`}>
               <p className="font-display text-4xl font-extrabold">{t.amount}</p>
               <p className={`mt-3 leading-relaxed ${i === 3 ? "text-cream/75" : "text-brown-ink/80"}`}>{t.text}</p>
-            </div>
+            </Reveal>
           ))}
         </div>
         <p className="mt-4 text-xs text-brown/60">Example amounts — the impact of each gift may vary by programme.</p>
@@ -59,20 +60,20 @@ export default function DonatePage() {
               </div>
             </div>
             )}
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem]">
+          <Reveal variant="tilt" className="relative aspect-[4/3] overflow-hidden rounded-[2rem]">
             <Image src="/images/banners/tif25-136.webp" alt="Certificates of participation for Teens in Focus 2025" fill sizes="(min-width:1024px) 45vw, 100vw" className="object-cover" />
-          </div>
+          </Reveal>
         </div>
       </section>
 
       <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
-        <h2 className="font-display text-4xl font-extrabold tracking-tight">Where your gift goes</h2>
+        <Reveal><h2 className="font-display text-4xl font-extrabold tracking-tight">Where your gift goes</h2></Reveal>
         <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {programmes.map((p) => (
-            <li key={p.slug} className="flex items-start gap-3 rounded-2xl bg-sand/70 p-5">
+          {programmes.map((p, i) => (
+            <Reveal as="li" delay={(i % 3) * 90} key={p.slug} className="flex items-start gap-3 rounded-2xl bg-sand/70 p-5">
               <HeartMark className="mt-0.5 size-5 shrink-0 text-gold" />
               <div><p className="font-display font-extrabold">{p.name}</p><p className="text-sm text-brown">{p.summary}</p></div>
-            </li>
+            </Reveal>
           ))}
         </ul>
         <p className="mt-8 max-w-2xl text-brown">

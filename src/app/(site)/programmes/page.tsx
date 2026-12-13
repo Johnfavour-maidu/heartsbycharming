@@ -4,6 +4,7 @@ import Link from "next/link";
 import { programmes } from "@/content/site";
 import { Arrow } from "@/components/Icons";
 import { CtaBand, PageHero } from "@/components/site/ui";
+import { Reveal } from "@/components/Reveal";
 
 export const metadata: Metadata = {
   title: "Programmes",
@@ -20,7 +21,8 @@ export default function ProgrammesPage() {
       />
       <section className="mx-auto max-w-7xl space-y-6 px-5 py-24 sm:px-8">
         {programmes.map((p, i) => (
-          <Link key={p.slug} href={`/programmes/${p.slug}`} className={`group grid overflow-hidden rounded-[2rem] ring-1 ring-brown/10 transition hover:-translate-y-1 hover:shadow-2xl lg:grid-cols-2 ${i % 2 ? "bg-white" : "bg-sand/70"}`}>
+          <Reveal key={p.slug} variant={i % 2 ? "up" : "tilt"}>
+          <Link href={`/programmes/${p.slug}`} className={`group grid overflow-hidden rounded-[2rem] ring-1 ring-brown/10 transition hover:-translate-y-1 hover:shadow-2xl lg:grid-cols-2 ${i % 2 ? "bg-white" : "bg-sand/70"}`}>
             <div className={`relative min-h-64 ${i % 2 ? "lg:order-2" : ""}`}>
               <Image src={p.image} alt="" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover transition duration-700 group-hover:scale-105" />
               <span className="absolute left-5 top-5 font-display text-6xl font-extrabold text-cream drop-shadow-lg">0{i + 1}</span>
@@ -32,6 +34,7 @@ export default function ProgrammesPage() {
               <span className="mt-6 inline-flex items-center gap-2 font-bold text-brown-ink group-hover:text-gold">Learn more <Arrow /></span>
             </div>
           </Link>
+          </Reveal>
         ))}
       </section>
       <CtaBand />

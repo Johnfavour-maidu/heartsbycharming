@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { site } from "@/content/site";
 import { PageHero, Prose } from "@/components/site/ui";
+import { Reveal } from "@/components/Reveal";
 
 export const metadata: Metadata = { title: "Safeguarding", description: "How Hearts by Charming keeps teenagers safe in every programme and mentorship session." };
 
@@ -10,6 +11,7 @@ export default function SafeguardingPage() {
     <>
       <PageHero eyebrow="Policies" title={<>Safeguarding <span className="text-gold">statement.</span></>} intro={<p>The safety and wellbeing of every teenager is our first responsibility.</p>} />
       <section className="mx-auto max-w-3xl px-5 py-20 sm:px-8">
+        <Reveal>
         <Prose>
           <p>Hearts by Charming works with teenagers aged 13–18. We are committed to creating safe, loving environments where every young person is respected, protected and able to thrive.</p>
           <h2>Our commitments</h2>
@@ -25,6 +27,7 @@ export default function SafeguardingPage() {
           <p>If you are worried about the safety or wellbeing of a teenager connected with Hearts by Charming, please contact us straight away at <a className="font-semibold text-brown-ink underline" href={`mailto:${site.contact.email}`}>{site.contact.email}</a> or {site.contact.phone}. Every concern will be taken seriously and handled confidentially.</p>
           <p>If a young person is in immediate danger, contact the police or emergency services first.</p>
         </Prose>
+        </Reveal>
       </section>
     </>
   );

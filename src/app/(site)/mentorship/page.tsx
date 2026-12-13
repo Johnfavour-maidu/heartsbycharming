@@ -5,6 +5,7 @@ import { mentorshipTopics } from "@/content/involve";
 import { Arrow, HeartMark } from "@/components/Icons";
 import { Button, CtaBand, Eyebrow, PageHero } from "@/components/site/ui";
 import { MentorshipForm } from "@/components/forms/SiteForms";
+import { Reveal } from "@/components/Reveal";
 
 export const metadata: Metadata = {
   title: "Mentorship",
@@ -34,28 +35,28 @@ export default function MentorshipPage() {
       </PageHero>
 
       <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
-        <Eyebrow>How it works</Eyebrow>
+        <Reveal><Eyebrow>How it works</Eyebrow></Reveal>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           {mentorshipSteps.map((s, i) => (
-            <div key={s.title} className={`rounded-[2rem] p-8 ${["bg-gold", "bg-sand", "bg-brown-ink text-cream"][i]}`}>
+            <Reveal key={s.title} delay={i * 120} className={`rounded-[2rem] p-8 ${["bg-gold", "bg-sand", "bg-brown-ink text-cream"][i]}`}>
               <span className={`flex size-12 items-center justify-center rounded-full font-display text-xl font-extrabold ${i === 2 ? "bg-gold text-brown-ink" : "bg-brown-ink text-cream"}`}>{i + 1}</span>
               <h2 className="mt-8 font-display text-2xl font-extrabold">{s.title}</h2>
               <p className={`mt-2 leading-relaxed ${i === 2 ? "text-cream/75" : "text-brown-ink/75"}`}>{s.text}</p>
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>
 
       <section className="bg-brown-ink text-cream">
         <div className="mx-auto grid max-w-7xl gap-14 px-5 py-24 sm:px-8 lg:grid-cols-2">
-          <div>
+          <Reveal>
             <h2 className="font-display text-4xl font-extrabold tracking-tight sm:text-5xl">What can we <span className="text-gold">talk about?</span></h2>
             <p className="mt-4 text-lg text-cream/70">Anything that matters to you. Here are some of the topics teenagers bring:</p>
             <ul className="mt-8 flex flex-wrap gap-2">
-              {mentorshipTopics.map((t) => <li key={t} className="rounded-full bg-cream/10 px-4 py-2.5 font-semibold">{t}</li>)}
+              {mentorshipTopics.map((t, i) => <Reveal as="li" variant="zoom" delay={i * 50} key={t} className="rounded-full bg-cream/10 px-4 py-2.5 font-semibold">{t}</Reveal>)}
             </ul>
-          </div>
-          <div className="rounded-[2rem] bg-cream p-8 text-brown-ink sm:p-10">
+          </Reveal>
+          <Reveal variant="tilt" delay={150} className="rounded-[2rem] bg-cream p-8 text-brown-ink sm:p-10">
             <div className="flex items-center gap-3"><HeartMark className="size-7 text-gold" /><h2 className="font-display text-2xl font-extrabold">Safe by design</h2></div>
             <ul className="mt-6 space-y-4">
               {safeguards.map((s) => (
@@ -63,13 +64,13 @@ export default function MentorshipPage() {
               ))}
             </ul>
             <a href="/safeguarding" className="mt-6 inline-flex items-center gap-2 font-bold hover:text-gold">Read our safeguarding policy <Arrow /></a>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       <section id="book" className="mx-auto max-w-7xl scroll-mt-28 px-5 py-24 sm:px-8">
         <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
-          <div>
+          <Reveal>
             <Eyebrow>Book a session</Eyebrow>
             <h2 className="mt-3 font-display text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">Request your mentorship session.</h2>
             <p className="mt-4 text-lg text-brown">Fill in the form and our team will contact your parent or guardian to confirm a time and match you with a mentor.</p>
@@ -77,10 +78,10 @@ export default function MentorshipPage() {
               <Image src="/images/banners/tif25-117.webp" alt="A teen sharing with the group" fill sizes="35vw" className="object-cover" />
             </div>
             <p className="mt-6 text-sm text-brown/80">Prefer to chat? <a href={site.contact.whatsappHref} className="font-bold underline">Message us on WhatsApp</a>.</p>
-          </div>
-          <div className="rounded-[2rem] bg-white p-6 ring-1 ring-brown/10 sm:p-10">
+          </Reveal>
+          <Reveal variant="zoom" delay={150} className="rounded-[2rem] bg-white p-6 ring-1 ring-brown/10 sm:p-10">
             <MentorshipForm />
-          </div>
+          </Reveal>
         </div>
       </section>
 

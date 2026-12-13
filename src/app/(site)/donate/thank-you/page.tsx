@@ -4,6 +4,7 @@ import { confirmDonation } from "@/lib/donations";
 import { paystackEnabled } from "@/lib/paystack";
 import { HeartMark } from "@/components/Icons";
 import { Button } from "@/components/site/ui";
+import { Reveal } from "@/components/Reveal";
 
 export const metadata: Metadata = { title: "Thank you", robots: { index: false } };
 
@@ -28,8 +29,8 @@ async function Result({ searchParams }: { searchParams: Promise<{ reference?: st
     failed: { title: "The payment didn't go through", text: "No money was taken. You can try again, or contact us and we'll help." },
   }[status];
   return (
-    <div className="mx-auto max-w-2xl rounded-[2.5rem] bg-white p-10 text-center ring-1 ring-brown/10">
-      <HeartMark className={`mx-auto size-14 ${status === "success" ? "text-gold" : "text-brown/40"}`} />
+    <div className="anim-rise mx-auto max-w-2xl rounded-[2.5rem] bg-white p-10 text-center ring-1 ring-brown/10">
+      <HeartMark className={`anim-pop mx-auto size-14 ${status === "success" ? "text-gold" : "text-brown/40"}`} />
       <h1 className="mt-5 font-display text-4xl font-extrabold tracking-tight">{copy.title}</h1>
       <p className="mt-4 text-lg text-brown">{copy.text}</p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">

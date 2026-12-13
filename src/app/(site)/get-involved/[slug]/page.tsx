@@ -6,6 +6,7 @@ import { site } from "@/content/site";
 import { Arrow, HeartMark } from "@/components/Icons";
 import { Button, CtaBand, Eyebrow, PageHero } from "@/components/site/ui";
 import { JoinForm, MentorForm, PartnerForm, VolunteerForm } from "@/components/forms/SiteForms";
+import { Reveal } from "@/components/Reveal";
 
 const forms: Record<string, React.ReactNode> = {
   volunteer: <VolunteerForm />,
@@ -52,30 +53,30 @@ export default async function PathwayPage({ params }: PageProps<"/get-involved/[
       </PageHero>
 
       <section className="mx-auto grid max-w-7xl gap-6 px-5 py-24 sm:px-8 lg:grid-cols-2">
-        <div className="rounded-[2rem] bg-sand/70 p-8 sm:p-10">
+        <Reveal className="rounded-[2rem] bg-sand/70 p-8 sm:p-10">
           <h2 className="font-display text-3xl font-extrabold">{a}</h2>
           <ul className="mt-6 space-y-3">
             {p.roles.map((r) => <li key={r} className="flex gap-3 text-lg text-brown"><HeartMark className="mt-1 size-5 shrink-0 text-gold" />{r}</li>)}
           </ul>
-        </div>
-        <div className="rounded-[2rem] bg-brown-ink p-8 text-cream sm:p-10">
+        </Reveal>
+        <Reveal delay={150} className="rounded-[2rem] bg-brown-ink p-8 text-cream sm:p-10">
           <h2 className="font-display text-3xl font-extrabold">{b}</h2>
           <ul className="mt-6 space-y-3">
             {p.who.map((r) => <li key={r} className="flex gap-3 text-lg text-cream/80"><span className="mt-2.5 size-2 shrink-0 rounded-full bg-gold" />{r}</li>)}
           </ul>
-        </div>
+        </Reveal>
         {"commitments" in p && p.commitments && (
-          <div className="rounded-[2rem] bg-gold p-8 sm:p-10 lg:col-span-2">
+          <Reveal variant="zoom" className="rounded-[2rem] bg-gold p-8 sm:p-10 lg:col-span-2">
             <h2 className="font-display text-3xl font-extrabold">Our commitment to you</h2>
             <ul className="mt-6 grid gap-3 sm:grid-cols-2">
               {p.commitments.map((c) => <li key={c} className="flex gap-3 text-lg font-medium"><HeartMark className="mt-1 size-5 shrink-0" />{c}</li>)}
             </ul>
-          </div>
+          </Reveal>
         )}
       </section>
 
       <section id="apply" className="mx-auto max-w-7xl scroll-mt-28 px-5 pb-24 sm:px-8">
-        <div className="grid gap-10 rounded-[2.5rem] bg-brown-deep p-6 text-cream sm:p-12 lg:grid-cols-[0.75fr_1.25fr]">
+        <Reveal variant="zoom" className="grid gap-10 rounded-[2.5rem] bg-brown-deep p-6 text-cream sm:p-12 lg:grid-cols-[0.75fr_1.25fr]">
           <div>
             <Eyebrow className="text-gold">{p.cta}</Eyebrow>
             <h2 className="mt-3 font-display text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">{applyTitle[p.slug]}</h2>
@@ -84,7 +85,7 @@ export default async function PathwayPage({ params }: PageProps<"/get-involved/[
             <p className="mt-6 text-sm text-cream/60">Questions first? <a href={site.contact.whatsappHref} className="font-bold text-gold-light underline">WhatsApp us</a>.</p>
           </div>
           <div>{forms[p.slug]}</div>
-        </div>
+        </Reveal>
       </section>
 
       <CtaBand />

@@ -6,6 +6,7 @@ import { programmes, tif2025, galleryPicks } from "@/content/site";
 import { getSettings } from "@/lib/settings";
 import { Arrow } from "@/components/Icons";
 import { Button, CtaBand, Eyebrow, PageHero } from "@/components/site/ui";
+import { Reveal } from "@/components/Reveal";
 
 export function generateStaticParams() {
   return programmes.map((p) => ({ slug: p.slug }));
@@ -44,20 +45,20 @@ export default async function ProgrammePage({ params }: PageProps<"/programmes/[
       </PageHero>
 
       <section className="mx-auto grid max-w-7xl gap-14 px-5 py-24 sm:px-8 lg:grid-cols-[1.2fr_0.8fr]">
-        <div>
+        <Reveal>
           <Eyebrow>About this programme</Eyebrow>
           <p className="mt-5 font-display text-2xl font-bold leading-snug sm:text-3xl">{p.body}</p>
-        </div>
+        </Reveal>
         <aside className="space-y-4">
-          <div className="rounded-[2rem] bg-brown-ink p-8 text-cream">
+          <Reveal variant="tilt" delay={150} className="rounded-[2rem] bg-brown-ink p-8 text-cream">
             <p className="font-display text-xl font-extrabold">Who it&rsquo;s for</p>
             <p className="mt-2 text-cream/75">Teenagers aged 13–18. A parent or guardian is always kept informed.</p>
-          </div>
-          <div className="rounded-[2rem] bg-sand p-8">
+          </Reveal>
+          <Reveal variant="tilt" delay={280} className="rounded-[2rem] bg-sand p-8">
             <p className="font-display text-xl font-extrabold">Want to help?</p>
             <p className="mt-2 text-brown">Partners, volunteers and donors make this programme possible.</p>
             <Link href="/get-involved" className="mt-4 inline-flex items-center gap-2 font-bold hover:text-gold">Ways to get involved <Arrow /></Link>
-          </div>
+          </Reveal>
         </aside>
       </section>
 
@@ -76,10 +77,10 @@ export default async function ProgrammePage({ params }: PageProps<"/programmes/[
               </dl>
             </div>
             <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-4">
-              {galleryPicks.slice(0, 8).map((g) => (
-                <div key={g.src} className="relative aspect-square overflow-hidden rounded-3xl">
+              {galleryPicks.slice(0, 8).map((g, i) => (
+                <Reveal variant="zoom" delay={(i % 4) * 90} key={g.src} className="relative aspect-square overflow-hidden rounded-3xl">
                   <Image src={g.src} alt={g.alt} fill sizes="(min-width:768px) 25vw, 50vw" className="object-cover" />
-                </div>
+                </Reveal>
               ))}
             </div>
             <div className="mt-12 flex flex-wrap items-center justify-between gap-6 rounded-[2rem] bg-gold p-8 text-brown-ink">
@@ -99,13 +100,15 @@ export default async function ProgrammePage({ params }: PageProps<"/programmes/[
       <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
         <h2 className="font-display text-4xl font-extrabold tracking-tight">More programmes</h2>
         <div className="mt-10 grid gap-4 md:grid-cols-3">
-          {others.map((o) => (
-            <Link key={o.slug} href={`/programmes/${o.slug}`} className="group relative isolate flex min-h-72 flex-col justify-end overflow-hidden rounded-[2rem] p-7 text-cream">
+          {others.map((o, i) => (
+            <Reveal key={o.slug} delay={i * 120} className="h-full">
+            <Link href={`/programmes/${o.slug}`} className="group relative isolate flex h-full min-h-72 flex-col justify-end overflow-hidden rounded-[2rem] p-7 text-cream">
               <Image src={o.image} alt="" fill sizes="(min-width:768px) 33vw, 100vw" className="-z-10 object-cover transition duration-700 group-hover:scale-110" />
               <div className="absolute inset-0 -z-10 bg-gradient-to-t from-brown-ink via-brown-ink/55 to-transparent" />
               <span className="w-fit rounded-full bg-gold px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-brown-ink">{o.tag}</span>
               <h3 className="mt-3 font-display text-2xl font-extrabold leading-tight">{o.name}</h3>
             </Link>
+            </Reveal>
           ))}
         </div>
       </section>

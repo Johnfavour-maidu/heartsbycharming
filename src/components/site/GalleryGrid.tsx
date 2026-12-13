@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
+import { Reveal } from "@/components/Reveal";
 
 type Photo = { src: string; alt: string; width: number; height: number };
 
@@ -29,9 +30,11 @@ export function GalleryGrid({ photos }: { photos: Photo[] }) {
     <>
       <div className="columns-2 gap-4 md:columns-3 lg:columns-4 [&>*]:mb-4">
         {photos.map((p, k) => (
-          <button key={p.src} type="button" onClick={() => setI(k)} className="group block w-full overflow-hidden rounded-3xl focus-visible:outline-offset-2" aria-label={`Open photo: ${p.alt}`}>
+          <Reveal key={p.src} variant="zoom" delay={(k % 4) * 80} className="break-inside-avoid">
+          <button type="button" onClick={() => setI(k)} className="group block w-full overflow-hidden rounded-3xl focus-visible:outline-offset-2" aria-label={`Open photo: ${p.alt}`}>
             <Image src={p.src} alt={p.alt} width={p.width} height={p.height} sizes="(min-width:1024px) 25vw, (min-width:768px) 33vw, 50vw" className="h-auto w-full transition duration-500 group-hover:scale-105" />
           </button>
+          </Reveal>
         ))}
       </div>
 

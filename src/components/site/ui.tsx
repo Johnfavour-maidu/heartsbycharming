@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Arrow, HeartMark } from "@/components/Icons";
+import { Reveal } from "@/components/Reveal";
 
 export function Eyebrow({ children, className = "text-gold-deep" }: { children: React.ReactNode; className?: string }) {
   return (
@@ -39,7 +40,7 @@ export function Button({ href, children, variant = "gold", external, className =
 }
 
 export function PageHero({
-  eyebrow, title, intro, image, imageAlt = "", children, compact = false, animated = false, sticker,
+  eyebrow, title, intro, image, imageAlt = "", children, compact = false, animated = true, sticker,
 }: { compact?: boolean; animated?: boolean; sticker?: React.ReactNode; eyebrow: string; title: React.ReactNode; intro?: React.ReactNode; image?: string; imageAlt?: string; children?: React.ReactNode }) {
   const a = (ms: number) => (animated ? { className: "anim-rise", style: { animationDelay: `${ms}ms` } } : { className: "", style: undefined });
   return (
@@ -78,14 +79,14 @@ export function CtaBand({
   return (
     <section className="bg-gold text-brown-ink">
       <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 py-16 sm:px-8 lg:grid-cols-[1.3fr_1fr]">
-        <div>
+        <Reveal>
           <h2 className="font-display text-4xl font-extrabold leading-[0.95] tracking-tight sm:text-6xl">{title}</h2>
           <p className="mt-4 max-w-xl text-lg font-medium text-brown-ink/80">{text}</p>
-        </div>
-        <div className="flex flex-wrap gap-3 lg:justify-end">
+        </Reveal>
+        <Reveal variant="zoom" delay={150} className="flex flex-wrap gap-3 lg:justify-end">
           <Button href="/donate" variant="dark"><HeartMark className="size-4" /> Donate</Button>
           <Button href="/get-involved" variant="cream">Get involved <Arrow /></Button>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
