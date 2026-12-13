@@ -39,12 +39,12 @@ export function Button({ href, children, variant = "gold", external, className =
 }
 
 export function PageHero({
-  eyebrow, title, intro, image, imageAlt = "", children,
-}: { eyebrow: string; title: React.ReactNode; intro?: React.ReactNode; image?: string; imageAlt?: string; children?: React.ReactNode }) {
+  eyebrow, title, intro, image, imageAlt = "", children, compact = false,
+}: { compact?: boolean; eyebrow: string; title: React.ReactNode; intro?: React.ReactNode; image?: string; imageAlt?: string; children?: React.ReactNode }) {
   return (
     <section className="relative isolate overflow-hidden bg-brown-ink text-cream">
       <div className="pointer-events-none absolute -right-40 -top-40 -z-10 size-[36rem] rounded-full bg-gold/20 blur-3xl" />
-      <div className={`mx-auto grid max-w-7xl items-center gap-12 px-5 pb-20 pt-14 sm:px-8 lg:pt-20 ${image ? "lg:grid-cols-[1.15fr_0.85fr]" : ""}`}>
+      <div className={`mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 ${compact ? "pb-14 pt-10 lg:pt-14" : "pb-20 pt-14 lg:pt-20"} ${image ? "lg:grid-cols-[1.15fr_0.85fr]" : ""}`}>
         <div>
           <p className="inline-flex items-center gap-2 rounded-full bg-cream/10 px-4 py-1.5 text-sm font-semibold text-gold-light">
             <HeartMark className="size-4 text-gold" /> {eyebrow}
@@ -54,7 +54,7 @@ export function PageHero({
           {children && <div className="mt-9 flex flex-wrap gap-3">{children}</div>}
         </div>
         {image && (
-          <div className="relative mx-auto aspect-[4/5] w-full max-w-sm rotate-2 overflow-hidden rounded-[2rem] border-4 border-cream shadow-2xl lg:max-w-none">
+          <div className={`relative mx-auto w-full max-w-sm rotate-2 overflow-hidden rounded-[2rem] border-4 border-cream shadow-2xl ${compact ? "aspect-[4/3] lg:max-w-md" : "aspect-[4/5] lg:max-w-none"}`}>
             <Image src={image} alt={imageAlt} fill priority sizes="(min-width:1024px) 35vw, 90vw" className="object-cover object-top" />
           </div>
         )}
