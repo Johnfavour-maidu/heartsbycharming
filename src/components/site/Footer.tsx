@@ -41,12 +41,10 @@ const contactIcons = [
 export function Footer() {
   return (
     <footer className="bg-[#1d100b] text-cream">
-      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-10 px-5 py-14 sm:px-8 lg:grid-cols-[1.3fr_0.8fr_0.8fr_1.3fr]">
+      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-8 px-5 py-9 sm:px-8 lg:grid-cols-[1.3fr_0.8fr_0.8fr_1.3fr]">
         <div className="col-span-2 lg:col-span-1">
-          <Image src="/brand/logo-full-light.png" alt="Hearts by Charming" width={1405} height={616} className="h-20 w-auto" />
-          <p className="mt-5 max-w-xs text-sm leading-relaxed text-cream/65">
-            A Christian, teen-focused organisation mentoring teenagers to discover their identity, potential and purpose.
-          </p>
+          <Image src="/brand/logo-full-light.png" alt="Hearts by Charming" width={1405} height={616} className="h-12 w-auto lg:h-14" />
+          <p className="mt-3 hidden max-w-xs text-sm text-cream/65 lg:block">Helping teens discover who they are.</p>
         </div>
         {columns.map((c) => (
           <div key={c.h}>
@@ -59,7 +57,7 @@ export function Footer() {
           </div>
         ))}
         <div className="col-span-2 lg:col-span-1">
-          <p className="font-display font-extrabold text-gold">Say hi</p>
+          <p className="font-display font-extrabold text-gold"><span className="lg:hidden">Stay in touch</span><span className="hidden lg:inline">Say hi</span></p>
           <ul className="mt-3 flex flex-wrap gap-2">
             {contactIcons.map((c) => (
               <li key={c.label}>
@@ -76,14 +74,12 @@ export function Footer() {
               </li>
             ))}
           </ul>
-          <p className="mt-7 font-display font-extrabold text-gold">Newsletter</p>
-          <p className="mt-1 mb-3 text-sm text-cream/65">Events, stories and opportunities, once a month.</p>
-          <NewsletterForm stacked />
+          <div className="mt-4"><NewsletterForm inline /></div>
         </div>
       </div>
       <div className="border-t border-cream/10">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-5 py-6 text-sm text-cream/50 sm:flex-row sm:px-8">
-          <p>© <CopyrightYear /> {site.name} · {site.motto}</p>
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-1.5 px-5 py-4 text-center text-xs text-cream/50 sm:flex-row sm:px-8 sm:text-sm">
+          <p>© <CopyrightYear /> {site.name}<span className="hidden sm:inline"> · {site.motto}</span></p>
           <p className="flex gap-5">
             <Link href="/privacy" className="hover:text-gold-light">Privacy</Link>
             <Link href="/safeguarding" className="hover:text-gold-light">Safeguarding</Link>
