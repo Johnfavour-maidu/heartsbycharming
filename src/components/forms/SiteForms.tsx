@@ -160,7 +160,7 @@ export function ContactForm() {
       </Row>
       <Row>
         <Input name="phone" label="Phone" hint="Optional" type="tel" autoComplete="tel" />
-        <Input name="subject" label="Subject" required />
+        <Select name="subject" label="What's it about?" required options={["General question", "Mentorship", "Volunteering", "Partnership / sponsorship", "Donations", "Media / press", "Other"]} />
       </Row>
       <Textarea name="message" label="Message" required rows={5} />
     </Form>
