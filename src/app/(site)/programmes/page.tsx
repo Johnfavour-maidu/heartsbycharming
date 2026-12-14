@@ -31,7 +31,7 @@ export default function ProgrammesPage() {
               <span className="w-fit rounded-full bg-gold px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-brown-ink">{i === 0 ? `Flagship · ${p.tag}` : p.tag}</span>
               <h2 className="mt-4 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">{p.name}</h2>
               <p className="mt-3 text-lg leading-relaxed text-brown">{p.summary}</p>
-              <span className="mt-6 inline-flex items-center gap-2 font-bold text-brown-ink group-hover:text-gold">Learn more <Arrow /></span>
+              <span className="mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-brown-ink px-6 py-3 font-bold text-cream transition group-hover:-translate-y-0.5 group-hover:bg-gold group-hover:text-brown-ink">Learn more <Arrow /></span>
             </div>
           </Link>
           </Reveal>

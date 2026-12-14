@@ -24,7 +24,8 @@ export function Header() {
     };
   }, [open]);
 
-  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+  const isActive = (item: { href: string; children?: readonly { href: string }[] }) =>
+    [item.href, ...(item.children ?? []).map((c) => c.href)].some((h) => (h === "/" ? pathname === "/" : pathname.startsWith(h.split("#")[0])));
 
   return (
     <header className="sticky top-0 z-40 bg-brown-ink text-cream">
@@ -39,7 +40,7 @@ export function Header() {
               <li key={item.label} className="group relative">
                 <Link
                   href={item.href}
-                  className={`flex items-center gap-1 rounded-full px-3.5 py-2 transition hover:bg-cream/10 hover:text-cream ${isActive(item.href) ? "text-gold-light" : ""}`}
+                  className={`flex items-center gap-1 rounded-full px-3.5 py-2 transition hover:bg-cream/10 hover:text-cream ${isActive(item) ? "text-gold-light" : ""}`}
                 >
                   {item.label}
                   {item.children && <Chevron className="size-3.5 text-gold" />}

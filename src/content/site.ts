@@ -125,11 +125,7 @@ export const nav = [
       { label: "Founder & Team", href: "/about/team" },
     ],
   },
-  {
-    label: "Programmes",
-    href: "/programmes",
-    children: programmes.map((p) => ({ label: p.name, href: `/programmes/${p.slug}` })),
-  },
+  { label: "Programmes", href: "/programmes" },
   { label: "Mentorship", href: "/mentorship" },
   {
     label: "Get Involved",
