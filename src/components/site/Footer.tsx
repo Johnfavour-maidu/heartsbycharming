@@ -5,7 +5,7 @@ import { CopyrightYear } from "@/components/CopyrightYear";
 import { NewsletterForm } from "@/components/site/NewsletterForm";
 
 const columns = [
-  { h: "Explore", l: [["About us", "/about"], ["Programmes", "/programmes"], ["Mentorship", "/mentorship"], ["Gallery", "/gallery"], ["Blog", "/blog"]] },
+  { h: "Explore", l: [["About us", "/about"], ["Programmes", "/programmes"], ["Mentorship", "/mentorship"], ["Gallery", "/gallery", "Blog", "/blog"]] },
   { h: "Get involved", l: [["Join us", "/get-involved"], ["Partner with us", "/get-involved/partner"]] },
 ];
 
@@ -41,7 +41,7 @@ const contactIcons = [
 export function Footer() {
   return (
     <footer className="bg-[#1d100b] text-cream">
-      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-8 px-5 py-9 sm:px-8 lg:grid-cols-[1.3fr_0.8fr_0.8fr_1.3fr]">
+      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-8 px-5 py-9 sm:px-8 lg:py-6 lg:grid-cols-[1.3fr_0.8fr_0.8fr_1.3fr]">
         <div className="col-span-2 lg:col-span-1">
           <Image src="/brand/logo-full-light.png" alt="Hearts by Charming" width={1405} height={616} className="h-12 w-auto lg:h-14" />
           <p className="mt-3 hidden max-w-xs text-sm text-cream/65 lg:block">Helping teens discover who they are.</p>
@@ -49,9 +49,17 @@ export function Footer() {
         {columns.map((c) => (
           <div key={c.h}>
             <p className="font-display font-extrabold text-gold">{c.h}</p>
-            <ul className="mt-3 space-y-2 text-sm text-cream/75">
-              {c.l.map(([label, href]) => (
-                <li key={href}><Link href={href} className="hover:text-gold-light">{label}</Link></li>
+            <ul className="mt-3 space-y-2 text-sm text-cream/75 lg:mt-2 lg:space-y-1.5">
+              {c.l.map(([label, href, label2, href2]) => (
+                <li key={href}>
+                  <Link href={href} className="hover:text-gold-light">{label}</Link>
+                  {label2 && href2 && (
+                    <>
+                      <span aria-hidden className="mx-1.5 text-cream/35">/</span>
+                      <Link href={href2} className="hover:text-gold-light">{label2}</Link>
+                    </>
+                  )}
+                </li>
               ))}
             </ul>
           </div>
@@ -78,7 +86,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-cream/10">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-1.5 px-5 py-4 text-center text-xs text-cream/50 sm:flex-row sm:px-8 sm:text-sm">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-1.5 px-5 py-4 text-center lg:py-3 text-xs text-cream/50 sm:flex-row sm:px-8 sm:text-sm">
           <p>© <CopyrightYear /> {site.name}<span className="hidden sm:inline"> · {site.motto}</span></p>
           <p className="flex gap-5">
             <Link href="/privacy" className="hover:text-gold-light">Privacy</Link>
