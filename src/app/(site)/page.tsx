@@ -10,8 +10,7 @@ import { Reveal } from "@/components/Reveal";
 import { Arrow, HeartMark, Quote } from "@/components/Icons";
 import { Button, Eyebrow, SampleTag } from "@/components/site/ui";
 
-const cardTones = ["bg-gold text-brown-ink", "bg-cream text-brown-ink", "bg-brown text-cream"];
-const helpButtons = ["bg-brown-ink text-cream hover:bg-brown-deep", "bg-brown-ink text-cream hover:bg-brown-deep", "bg-gold text-brown-ink hover:bg-gold-light"];
+const cardTones = ["bg-gold text-brown-ink", "bg-cream text-brown-ink", "bg-gold text-brown-ink"];
 
 export default async function Home() {
   const { impact, impactIsSample, teenTestimonials, supporterTestimonials, event } = await getSettings();
@@ -22,8 +21,8 @@ export default async function Home() {
     <div className="bg-brown-ink text-cream">
       {/* HERO */}
       <section className="relative overflow-hidden">
-        <div className="pointer-events-none absolute -right-40 -top-40 size-[40rem] rounded-full bg-gold/20 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-60 -left-40 size-[36rem] rounded-full bg-brown/50 blur-3xl" />
+        <div className="pointer-events-none absolute -right-40 -top-40 size-[40rem] max-w-[max(14rem,50vw)] max-h-[max(14rem,50vw)] rounded-full bg-gold/20 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-60 -left-40 size-[36rem] max-w-[max(14rem,50vw)] max-h-[max(14rem,50vw)] rounded-full bg-brown/50 blur-3xl" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 pb-24 pt-16 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:pt-24">
           <div>
             <p className="anim-rise inline-flex items-center gap-2 rounded-full border border-gold/35 bg-cream/10 px-4 py-1.5 text-sm font-semibold text-gold-light">
@@ -264,11 +263,11 @@ export default async function Home() {
         <div className="mt-12 grid gap-4 md:grid-cols-3">
           {waysToHelp.map((w, i) => (
             <Reveal key={w.title} delay={i * 130}>
-              <Link href={w.href} className={`group flex h-full min-h-72 flex-col justify-between rounded-[2rem] p-8 transition duration-300 hover:-translate-y-1.5 hover:shadow-2xl ${cardTones[i]}`}>
+              <Link href={w.href} className={`group flex h-full flex-col gap-2 rounded-[2rem] p-5 sm:p-6 transition duration-300 hover:-translate-y-1.5 hover:shadow-2xl ${cardTones[i]}`}>
                 <h3 className="font-display text-4xl font-extrabold">{w.title}</h3>
                 <div>
                   <p className="font-medium opacity-80">{w.text}</p>
-                  <span className={`mt-6 inline-flex items-center gap-2 rounded-full px-6 py-3 font-bold transition ${helpButtons[i]}`}>{w.cta} <Arrow /></span>
+                  <span className="mt-4 inline-flex items-center gap-2 rounded-full bg-brown-ink px-5 py-2.5 font-bold text-cream transition hover:bg-brown-deep">{w.cta} <Arrow /></span>
                 </div>
               </Link>
             </Reveal>
@@ -284,9 +283,11 @@ export default async function Home() {
             </Reveal>
           ))}
         </div>
-        <Reveal className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 rounded-[2rem] bg-cream/5 px-8 py-5 ring-1 ring-cream/10 sm:rounded-full">
+        <Reveal className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 rounded-[2rem] bg-cream/5 px-4 sm:px-8 py-5 ring-1 ring-cream/10 sm:rounded-full">
           <span className="text-sm font-semibold text-cream/60">Partners of Teens in Focus 2025</span>
-          {tif2025.partners.map((p) => <span key={p} className="font-display text-xl font-extrabold">{p}</span>)}
+          <div className="flex flex-nowrap items-center gap-3 whitespace-nowrap font-display text-[clamp(0.875rem,4.4vw,1.125rem)] font-extrabold sm:gap-6 sm:text-xl">
+            {tif2025.partners.map((name) => <span key={name}>{name}</span>)}
+          </div>
         </Reveal>
       </section>
     </div>

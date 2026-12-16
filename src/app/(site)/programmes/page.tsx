@@ -50,7 +50,7 @@ export default function ProgrammesPage() {
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-12 sm:px-8 lg:grid-cols-2 lg:py-20">
           <div className="anim-rise">
             <Eyebrow className="text-gold-light">Our programmes</Eyebrow>
-            <h1 className="mt-5 font-display text-[clamp(2rem,5vw,4rem)] leading-[1.05] font-extrabold tracking-tight">
+            <h1 className="mt-5 font-display text-[clamp(2.0625rem,9.5vw,3rem)] sm:text-[clamp(2rem,5vw,4rem)] leading-[1.05] font-extrabold tracking-tight">
               Shaping futures. <span className="block text-gold">Transforming lives.</span>
             </h1>
             <p className="mt-5 max-w-lg text-lg leading-relaxed text-cream/85">Discover your strengths, learn practical skills and meet people who believe in your future. Explore seven ways to get involved with Hearts by Charming.</p>
@@ -71,7 +71,7 @@ export default function ProgrammesPage() {
           <h2 className="font-display text-3xl font-extrabold">Explore our programmes</h2>
           <div className="mt-6 hidden gap-2 md:grid md:grid-cols-4 lg:grid-cols-7">
             {programmes.map(({ slug }) => (
-              <a key={slug} href={"#" + slug} className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-gold/40 bg-white px-2 py-4 text-center text-sm font-bold hover:bg-gold hover:text-brown-ink">
+              <a key={slug} href={"#" + slug} className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-gold/40 bg-sand/70 px-2 py-4 text-center text-sm font-bold hover:bg-gold hover:text-brown-ink">
                 <SymbolMark guide={guides[slug]} />{guides[slug].label}
               </a>
             ))}
@@ -84,7 +84,7 @@ export default function ProgrammesPage() {
             return (
               <Reveal key={p.slug} delay={(i % 3) * 80} className={first ? "col-span-full" : ""}>
               <Link id={p.slug} href={"/programmes/" + p.slug}
-                className={`group flex h-full scroll-mt-28 flex-col overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-brown/10 transition hover:shadow-lg hover:ring-gold target:ring-2 target:ring-gold ${first ? "md:grid md:grid-cols-2" : ""}`}>
+                className={`group flex h-full scroll-mt-28 flex-col overflow-hidden rounded-3xl bg-sand/70 shadow-sm ring-1 ring-brown/10 transition hover:shadow-lg hover:ring-gold target:ring-2 target:ring-gold ${first ? "md:grid md:grid-cols-2" : ""}`}>
                 <div className={`relative overflow-hidden ${first ? "min-h-60" : "aspect-[16/9]"}`}>
                   <Image unoptimized={p.image.startsWith("https://")} src={p.image} alt="" fill sizes={first ? "(min-width:768px) 50vw, 100vw" : "(min-width:1024px) 33vw, (min-width:768px) 50vw, 100vw"} className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105" />
                 </div>

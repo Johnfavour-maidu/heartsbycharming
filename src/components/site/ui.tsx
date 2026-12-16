@@ -45,7 +45,7 @@ export function PageHero({
   const a = (ms: number) => (animated ? { className: "anim-rise", style: { animationDelay: `${ms}ms` } } : { className: "", style: undefined });
   return (
     <section className="relative isolate overflow-hidden bg-brown-ink text-cream">
-      <div className="pointer-events-none absolute -right-40 -top-40 -z-10 size-[36rem] rounded-full bg-gold/20 blur-3xl" />
+      <div className="pointer-events-none absolute -right-40 -top-40 -z-10 size-[36rem] max-w-[max(14rem,50vw)] max-h-[max(14rem,50vw)] rounded-full bg-gold/20 blur-3xl" />
       <div className={`mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 ${slim ? "pb-10 pt-8 lg:pb-12 lg:pt-10" : compact ? "pb-14 pt-10 lg:pt-14" : "pb-20 pt-14 lg:pt-20"} ${image ? "lg:grid-cols-[1.15fr_0.85fr]" : ""}`}>
         <div>
           <p style={a(0).style} className={`${a(0).className} inline-flex items-center gap-2 rounded-full bg-cream/10 px-4 py-1.5 text-sm font-semibold text-gold-light`}>

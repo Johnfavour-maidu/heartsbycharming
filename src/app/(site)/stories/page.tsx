@@ -51,9 +51,11 @@ export default async function StoriesPage() {
               </Reveal>
             ))}
           </div>
-          <Reveal variant="zoom" className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3 rounded-[2rem] bg-cream/5 px-8 py-5 ring-1 ring-cream/10">
+          <Reveal variant="zoom" className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3 rounded-[2rem] bg-cream/5 px-4 sm:px-8 py-5 ring-1 ring-cream/10">
             <span className="text-sm font-semibold text-cream/60">Partners of Teens in Focus 2025</span>
-            {tif2025.partners.map((p) => <span key={p} className="font-display text-xl font-extrabold">{p}</span>)}
+            <div className="flex flex-nowrap items-center gap-3 whitespace-nowrap font-display text-[clamp(0.875rem,4.4vw,1.125rem)] font-extrabold sm:gap-6 sm:text-xl">
+              {tif2025.partners.map((name) => <span key={name}>{name}</span>)}
+            </div>
           </Reveal>
           <p className="mt-6 text-cream/70">Have a story to share? <a className="font-bold text-gold-light underline underline-offset-4" href="#share">We&rsquo;d love to hear it.</a></p>
         </div>

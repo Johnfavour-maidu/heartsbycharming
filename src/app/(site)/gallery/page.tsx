@@ -55,7 +55,7 @@ export default function GalleryPage() {
       {/* BE IN THE NEXT ONE */}
       <section className="mx-auto max-w-7xl px-5 pb-14 sm:px-8 lg:pb-16">
         <Reveal variant="zoom" className="relative isolate overflow-hidden rounded-[2.5rem] bg-brown-ink p-8 text-cream sm:p-12">
-          <div aria-hidden className="pointer-events-none absolute -right-20 -top-20 -z-10 size-80 rounded-full bg-gold/20 blur-3xl" />
+          <div aria-hidden className="pointer-events-none absolute -right-20 -top-20 -z-10 size-80 max-w-[max(14rem,50vw)] max-h-[max(14rem,50vw)] rounded-full bg-gold/20 blur-3xl" />
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-2xl">
               <Eyebrow className="text-gold">Be in the next one</Eyebrow>

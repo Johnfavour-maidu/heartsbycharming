@@ -55,9 +55,11 @@ export default function PartnerPage() {
               Our maiden Teens in Focus conference, <em>&ldquo;{tif2025.theme}&rdquo;</em>, brought teenagers together on {tif2025.date} at {tif2025.venue}.
               It was made possible by partners who share our heart for the next generation.
             </p>
-            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 rounded-2xl bg-sand/70 px-6 py-4 ring-1 ring-brown/10">
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 rounded-2xl bg-sand/70 px-4 sm:px-6 py-4 ring-1 ring-brown/10">
               <span className="text-sm font-semibold text-brown/70">Teens in Focus 2025 partners</span>
-              {tif2025.partners.map((x) => <span key={x} className="font-display text-xl font-extrabold">{x}</span>)}
+              <div className="flex flex-nowrap items-center gap-3 whitespace-nowrap font-display text-[clamp(0.875rem,4.4vw,1.125rem)] font-extrabold sm:gap-6 sm:text-xl">
+                {tif2025.partners.map((name) => <span key={name}>{name}</span>)}
+              </div>
             </div>
           </Reveal>
           <Reveal variant="tilt" delay={150} className="relative mx-auto w-full max-w-md">

@@ -103,7 +103,7 @@ export default function AboutPage() {
 
       {/* 3 · MISSION & VISION */}
       <section id="mission" className="relative isolate scroll-mt-24 overflow-hidden bg-brown-ink text-cream">
-        <div aria-hidden className="pointer-events-none absolute -right-40 -top-40 -z-10 size-[32rem] rounded-full bg-gold/10 blur-3xl" />
+        <div aria-hidden className="pointer-events-none absolute -right-40 -top-40 -z-10 size-[32rem] max-w-[max(14rem,50vw)] max-h-[max(14rem,50vw)] rounded-full bg-gold/10 blur-3xl" />
         <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:py-16">
           <Reveal>
           <Eyebrow className="text-gold">What guides us</Eyebrow>
