@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { programmes } from "@/content/site";
 import { faqs } from "@/content/involve";
-import { Arrow, HeartMark } from "@/components/Icons";
+import { Arrow } from "@/components/Icons";
 import { Button, Eyebrow } from "@/components/site/ui";
 
 export const metadata: Metadata = {
@@ -46,7 +46,8 @@ const guides: Record<string, Guide> = {
     label: "School outreach", icon: "M2 10 12 3l10 7M4 9v12h16V9M10 21v-7h4v7M12 9v1",
     copy: "Bring mentors and facilitators into your school for conversations about confidence, learning and the choices students face every day.",
     action: "Plan a school visit",
-    photo: "https://images.unsplash.com/photo-1509062522246-3755977927d7?w=960&q=80",
+    // Illustrative photo by Joseph McKee, DVIDS 767851, Ali Sabieh, Djibouti.
+    photo: "https://d1ldvf68ux039x.cloudfront.net/thumbs/photos/1210/767851/1000w_q95.jpg",
   },
   "community-service": {
     label: "Community service", icon: "M12 14 5 8a4 4 0 0 1 7-4 4 4 0 0 1 7 4ZM2 16h4l4 2h5q2 0 2 2H9M17 19l5-4M2 21l5 1h9l6-6",
@@ -79,6 +80,15 @@ const pathways = [
 ];
 
 export default function ProgrammesPage() {
+  const questions = [...faqs, ...moreQuestions].map(({ q, a }) => (
+    <details key={q} className="group border-b border-brown/20">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-bold">
+        {q}<span aria-hidden="true" className="text-2xl group-open:rotate-45">+</span>
+      </summary>
+      <p className="max-w-2xl pb-5 leading-relaxed text-brown">{a}</p>
+    </details>
+  ));
+
   return (
     <>
       <header className="overflow-hidden bg-brown-ink text-cream">
@@ -86,7 +96,7 @@ export default function ProgrammesPage() {
           <div>
             <Eyebrow className="text-gold-light">Our programmes</Eyebrow>
             <h1 className="mt-5 font-display text-[clamp(2rem,5vw,4rem)] leading-[1.05] font-extrabold tracking-tight">
-              Creating opportunities. <span className="block text-gold-light">Transforming lives.</span>
+              Creating opportunities. <span className="block text-gold">Transforming lives.</span>
             </h1>
             <p className="mt-5 max-w-lg text-lg leading-relaxed text-cream/85">Discover your strengths, learn practical skills and meet people who believe in your future. Explore seven ways to get involved with Hearts by Charming.</p>
             <div className="mt-7 flex flex-wrap gap-3">
@@ -96,8 +106,7 @@ export default function ProgrammesPage() {
           </div>
           <div className="relative mx-3 aspect-[4/3]">
             <div className="absolute inset-0 rotate-3 rounded-[3rem] border-2 border-gold" />
-            <Image src="/images/banners/tif25-39.webp" alt="A teenager speaking at Teens in Focus 2025" fill sizes="(min-width:1024px) 45vw, 95vw" loading="eager" className="rounded-[3rem] rounded-tr-[35%] object-cover" />
-            <span aria-hidden="true" className="absolute -bottom-3 -left-3 rounded-full bg-gold-light p-5 text-brown-ink"><HeartMark className="size-9" /></span>
+            <Image src="/images/banners/tif25-39.webp" alt="A teenager speaking at Teens in Focus 2025" fill sizes="(min-width:1024px) 45vw, 95vw" loading="eager" className="rounded-[3rem] object-cover" />
           </div>
         </div>
       </header>
@@ -105,9 +114,9 @@ export default function ProgrammesPage() {
       <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8">
         <nav id="explore" aria-label="Programme shortcuts" className="scroll-mt-28">
           <h2 className="font-display text-3xl font-extrabold">Explore our programmes</h2>
-          <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-7">
+          <div className="mt-6 hidden gap-2 md:grid md:grid-cols-4 lg:grid-cols-7">
             {programmes.map(({ slug }) => (
-              <a key={slug} href={"#" + slug} className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-brown/10 bg-white px-2 py-4 text-center text-sm font-bold hover:bg-gold-soft">
+              <a key={slug} href={"#" + slug} className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-gold/40 bg-white px-2 py-4 text-center text-sm font-bold hover:bg-gold-soft">
                 <SymbolMark guide={guides[slug]} />{guides[slug].label}
               </a>
             ))}
@@ -137,25 +146,27 @@ export default function ProgrammesPage() {
 
       <section className="mx-auto max-w-4xl px-5 pt-6 pb-20 sm:px-8">
         <h2 className="mb-6 font-display text-3xl font-extrabold sm:text-4xl">Frequently asked questions</h2>
-        {[...faqs, ...moreQuestions].map(({ q, a }) => (
-          <details key={q} className="group border-b border-brown/20">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-bold">
-              {q}<span aria-hidden="true" className="text-2xl group-open:rotate-45">+</span>
+        {questions.slice(0, 4)}
+        {questions.length > 4 && (
+          <details className="group/more mt-6">
+            <summary className="inline-flex cursor-pointer list-none rounded-full bg-gold px-7 py-4 font-bold text-brown-ink hover:bg-gold-light [&::-webkit-details-marker]:hidden">
+              <span className="group-open/more:hidden">Load more</span>
+              <span className="hidden group-open/more:inline">Show fewer</span>
             </summary>
-            <p className="max-w-2xl pb-5 leading-relaxed text-brown">{a}</p>
+            {questions.slice(4)}
           </details>
-        ))}
+        )}
         <p className="mt-6">Still have questions? <Link className="font-bold underline" href="/contact">Contact our team</Link>.</p>
       </section>
 
       <section className="bg-brown-ink px-5 py-16 text-cream sm:px-8">
-        <h2 className="text-center font-display text-4xl font-extrabold">There’s a place for <span className="text-gold-light">you here.</span></h2>
+        <h2 className="text-center font-display text-4xl font-extrabold">There’s a place for <span className="text-gold">you here.</span></h2>
         <div className="mx-auto mt-9 grid max-w-6xl gap-5 md:grid-cols-3">
           {pathways.map(([title, copy, action, href]) => (
             <Link key={title} href={href} className="flex flex-col rounded-3xl border border-cream/20 bg-cream/5 p-7 hover:bg-cream/10">
               <h3 className="font-display text-2xl font-bold">{title}</h3>
               <p className="mt-2 mb-6 text-cream/85">{copy}</p>
-              <span className="mt-auto inline-flex items-center gap-2 font-bold text-gold-light">{action} <Arrow /></span>
+              <span className="mt-auto inline-flex w-fit items-center gap-2 rounded-full bg-gold px-7 py-4 font-bold text-brown-ink transition hover:-translate-y-0.5 hover:bg-gold-light">{action} <Arrow /></span>
             </Link>
           ))}
         </div>
