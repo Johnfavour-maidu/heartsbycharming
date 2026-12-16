@@ -34,7 +34,7 @@ const guides: Record<string, Guide> = {
     label: "Scholarships", icon: "M2 9l10-5 10 5-10 5Z M6 11v6q6 5 12 0v-6M22 9v8",
     copy: "Find out how scholarships, exam support and learning materials can help you stay in school when costs get in the way.",
     action: "Explore education support",
-    photo: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=960&q=80",
+    photo: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=960&q=80",
   },
   skills: {
     label: "Skills training", icon: "M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9ZM10 21h4M12 17v-6",
