@@ -14,7 +14,7 @@ import { Button, Eyebrow, SampleTag } from "@/components/site/ui";
 const cardTones = ["bg-gold text-brown-ink", "bg-cream text-brown-ink", "bg-gold text-brown-ink"];
 
 export default async function Home() {
-  const {copy, programmes, founder, galleryPicks} = await website("home");
+  const {waysToHelp,mentorshipSteps,tif2025,values,copy, programmes, founder, galleryPicks} = await website("home");
   const { impact, impactIsSample, teenTestimonials, supporterTestimonials, event } = await getSettings();
   const year = event.name.match(/\d{4}$/)?.[0] ?? "";
   const eventBase = event.name.replace(/\s\d{4}$/, "");

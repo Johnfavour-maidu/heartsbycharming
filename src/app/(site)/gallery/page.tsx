@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 const originalHighlights = galleryHighlights.map((id) => gallery.find((g) => g.src.includes(`/${id}.webp`))!).filter(Boolean);
 
 export default async function GalleryPage() {
-  const {copy, gallery, galleryAlbums, highlights} = await website("gallery");
+  const {tif2025,copy, gallery, galleryAlbums, highlights} = await website("gallery");
   return (
     <>
       <PageHero

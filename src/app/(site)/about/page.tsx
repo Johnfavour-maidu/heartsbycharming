@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 export default async function AboutPage() {
-  const {copy, founder, site} = await website("about");
+  const {storyTitle,storyShort,whoWeAre,storyParagraphs,values,aboutFaqs,copy, founder, site} = await website("about");
   return (
     <>
       {/* 1 · HERO */}

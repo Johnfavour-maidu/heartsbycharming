@@ -24,7 +24,7 @@ const partnerSteps = [
 ];
 
 export default async function PartnerPage() {
-  const {copy} = await website("get-involved-partner");
+  const {tif2025,copy} = await website("get-involved-partner");
   return (
     <>
       <PageHero

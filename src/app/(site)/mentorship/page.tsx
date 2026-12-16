@@ -52,7 +52,7 @@ const mentorshipFaqs = [
 ];
 
 export default async function MentorshipPage() {
-  const {copy} = await website("mentorship");
+  const {mentorshipSteps,site,copy} = await website("mentorship");
   return (
     <>
       <PageHero

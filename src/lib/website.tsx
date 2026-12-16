@@ -1,7 +1,8 @@
 import {posts} from "@/content/blog";
 import "server-only";
 import {cacheTag,cacheLife} from "next/cache";
-import {site,mission,vision,galleryPicks as picks} from "@/content/site";
+import {storyTitle,storyParagraphs,storyShort,whoWeAre,aboutFaqs} from "@/content/story";
+import {values,tif2025,waysToHelp,mentorshipSteps,site,mission,vision,galleryPicks as picks} from "@/content/site";
 import {team,founder} from "@/content/team";
 import {gallery,galleryHighlights} from "@/content/gallery";
 import {faqs} from "@/content/involve";
@@ -12,7 +13,13 @@ import {listPaths,readJSON} from "./store";
 type Row=Record<string,string>;
 export const originals:Row[]=[
  ...posts.map(p=>({section:"blog",id:p.slug,name:p.title,summary:p.excerpt,date:p.date,author:p.author,photo:p.image,tag:p.tag,body:p.body.join("\n\n"),status:"Published"})),
- ...copy.map(x=>({...x,...(x.id==="about"?{mission,vision}:{})} as Row)),
+ ...copy.map(x=>Object.fromEntries(Object.entries(x).map(([k,v])=>[k,String(v)]))),
+ {section:"pages",id:"identity",name:"Our story and mission",mission,vision,storyTitle,storyShort,intro:whoWeAre[0],body:storyParagraphs.join("\n\n")},
+ {section:"pages",id:"partners",name:"Teens in Focus 2025",partners:tif2025.partners.join(", "),theme:tif2025.theme,venue:tif2025.venue},
+ ...waysToHelp.map((x,i)=>({section:"pages",id:"help-"+i,name:x.title+" card",title:x.title,description:x.text,button:x.cta})),
+ ...mentorshipSteps.map((x,i)=>({section:"pages",id:"step-"+i,name:"Mentorship step "+(i+1),title:x.title,description:x.text})),
+ ...values.map((x,i)=>({section:"pages",id:"value-"+i,name:"Our values · "+x.name,title:x.name,description:x.text})),
+ ...aboutFaqs.map((x,i)=>({section:"pages",id:"about-faq-"+i,name:"About question "+(i+1),question:x.q,answer:x.a})),
  {section:"contactInfo",id:"main",name:"Organisation",email:site.contact.email,phone:site.contact.phone,location:site.contact.location,whatsapp:site.contact.whatsappHref,facebook:site.socials[0].href,tiktok:site.socials[1].href},
  {section:"team",id:"founder",name:founder.name,role:founder.role,bio:founder.bio.join("\n\n"),photo:founder.photo,why:"",status:"Published"},
  ...team.map((x,i)=>({...x,id:"team-"+i,section:"team",status:"Published"})),
@@ -52,7 +59,15 @@ export async function website(page:string){
  return {name:x.name,slug:x.id,tag:x.tag,summary:!x.updated&&base?base.summary:x.summary,body:x.body,image:x.photo,link:x.link,action:x.action};
  });
  const changed=d.gallery.some(x=>x.updated)||d.gallery.length!==gallery.length;
- return {posts:d.blog.map(p=>({slug:p.id,title:p.name,excerpt:p.summary,date:p.date,author:p.author,image:p.photo,tag:p.tag,body:p.body.split("\n\n")})),copy:d.pages.find(x=>x.id===page) as Row,programmes:list,guides:guideMap,
+ const find=(id:string)=>d.pages.find(x=>x.id===id)!;
+ const story=find("identity"),partners=find("partners");
+ return {storyTitle:story.storyTitle,storyShort:story.storyShort,whoWeAre:[story.intro],storyParagraphs:story.body.split("\n\n"),
+ tif2025:{...tif2025,partners:partners.partners.split(",").map(x=>x.trim()),theme:partners.theme,venue:partners.venue},
+ values:values.map((x,i)=>({name:find("value-"+i).title,text:find("value-"+i).description})),
+ waysToHelp:waysToHelp.map((x,i)=>({...x,title:find("help-"+i).title,text:find("help-"+i).description,cta:find("help-"+i).button})),
+ mentorshipSteps:mentorshipSteps.map((x,i)=>({title:find("step-"+i).title,text:find("step-"+i).description})),
+ aboutFaqs:aboutFaqs.map((x,i)=>({q:find("about-faq-"+i).question,a:find("about-faq-"+i).answer})),
+ posts:d.blog.map(p=>({slug:p.id,title:p.name,excerpt:p.summary,date:p.date,author:p.author,image:p.photo,tag:p.tag,body:p.body.split("\n\n")})),copy:{...find(page),...(page==="about"?{mission:story.mission,vision:story.vision}:{})} as Row,programmes:list,guides:guideMap,
  founder:f?{...founder,name:f.name,role:f.role,photo:f.photo,bio:f.bio.split("\n\n")}:founder,
  team:d.team.filter(x=>x.id!=="founder"),gallery:photos,galleryAlbums:Array.from(new Set(photos.map(x=>x.album))),
  highlights:changed?photos.slice(0,6):photos.filter(x=>galleryHighlights.some(id=>x.src.includes(id+"."))),

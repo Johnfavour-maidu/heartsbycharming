@@ -22,7 +22,7 @@ function F({ label, name, value, className = "" }: { label: string; name: string
 }
 
 export function SettingsForm({ s, demo=false }: { s: Settings; demo?:boolean }) {
-  const [state, action, pending] = useActionState(demo ? async () => ({ok:true,message:"Practice only. The live website has not changed."}) : saveSettings, { ok: false });
+  const [state, action, pending] = useActionState<import("@/lib/forms").FormState,FormData>(demo ? async () => ({ok:true,message:"Practice only. The live website has not changed."}) : saveSettings, { ok: false });
   const teen = [0, 1, 2].map((i) => s.teenTestimonials[i] ?? { quote: "", who: "", context: "", sample: false });
   const sup = [0, 1].map((i) => s.supporterTestimonials[i] ?? { quote: "", who: "", sample: false });
   return (

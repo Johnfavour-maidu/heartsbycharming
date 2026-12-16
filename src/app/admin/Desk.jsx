@@ -117,7 +117,7 @@ export default function Desk({initial,user,demo,mailReady,settings}){
   const v=edit[f]??"";
   const required=!["why","link","notes","reference","progress"].includes(f)&&!(f==="password"&&(edit.id||demo));
   const list=f==="status"?options(k):f==="kind"||f==="role"&&k==="accounts"?choices[k]:null;
-  const label=f==="name"?({gallery:"Photo description",faq:"Question",campaigns:"Subject",budgets:"Programme name",ledger:"Description",articles:"Headline",blog:"Title"}[k]||"Name"):f==="password"?edit.id?"New password (leave blank to keep)":"Password (12 characters minimum)":labels[f]||f.replace(/^text/,"Text ").replace(/^./,x=>x.toUpperCase());
+  const label=f==="partners"?"Partners (separate names with commas)":f==="name"?({gallery:"Photo description",faq:"Question",campaigns:"Subject",budgets:"Programme name",ledger:"Description",articles:"Headline",blog:"Title"}[k]||"Name"):f==="password"?edit.id?"New password (leave blank to keep)":"Password (12 characters minimum)":labels[f]||f.replace(/^text/,"Text ").replace(/^./,x=>x.toUpperCase());
   const props={value:v,required,onChange:e=>change(f,e.target.value)};
   return <label key={f}>{label}
   {/^photo[0-9]*$/.test(f)?<>
@@ -126,7 +126,7 @@ export default function Desk({initial,user,demo,mailReady,settings}){
   <small>Use only images approved for public sharing.</small></>:
   list?<select {...props}>{list.map(o=><option key={o}>{o}</option>)}</select>:
   ["participant","mentor"].includes(f)?<select {...props}><option value="">Select approved {label.toLowerCase()}</option>{rows.filter(x=>x.section==="participants"&&x.kind===(f==="mentor"?"Mentor":"Teen")&&(x.status==="Approved"||x.id===v)).map(x=><option key={x.id} value={x.id}>{x.name} · {x.city}</option>)}</select>:
-  ["body","summary","bio","notes","answer","progress","mission","vision"].includes(f)||f.startsWith("text")?<textarea {...props} rows={f==="body"?9:Math.min(6,Math.ceil(v.length/65)+1)}/>:
+  ["body","summary","bio","notes","answer","progress","mission","vision","storyShort","intro","description"].includes(f)||f.startsWith("text")?<textarea {...props} rows={f==="body"?9:Math.min(6,Math.ceil(v.length/65)+1)}/>:
   <input {...props} type={f==="amount"?"number":["date","email","password"].includes(f)?f:"text"} min={f==="amount"?0.01:undefined} step={f==="amount"?"0.01":undefined} minLength={f==="password"?12:undefined} autoComplete={f==="password"?"new-password":"off"} readOnly={k==="accounts"&&f==="email"&&!!edit.id}/>}
   </label>
  }
