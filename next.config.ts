@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  experimental: { serverActions: { bodySizeLimit: "4mb" } },
   cacheComponents: true,
   async redirects() {
     return [
@@ -24,3 +24,4 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
+

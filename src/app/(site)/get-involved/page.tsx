@@ -137,10 +137,10 @@ export default async function GetInvolvedPage() {
       <PageHero
         compact
         eyebrow="Join us"
-        title={<>Find your place in <span className="text-gold">{copy.text5}</span></>}
+        title={<>{copy.headline} <span className="text-gold">{copy.text5}</span></>}
         intro={<p>{copy.text6}</p>}
-        image="/images/banners/tif25-160.webp"
-        imageAlt="Volunteers and team members at Teens in Focus 2025"
+        image={copy.photo1}
+        imageAlt={copy.description1}
         sticker="Pick your path ✦"
       />
 

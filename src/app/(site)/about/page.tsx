@@ -22,10 +22,10 @@ export default async function AboutPage() {
       {/* 1 · HERO */}
       <PageHero
         eyebrow="About us"
-        title={<>Who we <span className="text-gold">{copy.text1}</span></>}
+        title={<>{copy.headline} <span className="text-gold">{copy.text1}</span></>}
         intro={<p>{whoWeAre[0]}</p>}
-        image="/images/banners/tif25-160.webp"
-        imageAlt="The Hearts by Charming team at Teens in Focus 2025"
+        image={copy.photo1}
+        imageAlt={copy.description1}
         compact
         animated
         sticker="Teens in Focus 2025 ✦"
@@ -53,10 +53,10 @@ export default async function AboutPage() {
           <div className="grid items-center gap-10 lg:grid-cols-[0.8fr_1.2fr]">
             <Reveal variant="tilt" className="relative mx-auto w-full max-w-sm pb-8 pr-8">
               <div className="relative aspect-[4/4.4] -rotate-2 overflow-hidden rounded-[2rem] shadow-2xl">
-                <Image src="/images/banners/tif25-34.webp" alt="Charming hosting Teens in Focus 2025" fill sizes="(min-width:1024px) 34vw, 90vw" className="object-cover object-top" />
+                <Image src={copy.photo2} alt={copy.description2} fill sizes="(min-width:1024px) 34vw, 90vw" className="object-cover object-top" />
               </div>
               <div className="absolute bottom-0 right-0 aspect-square w-[45%] rotate-3 overflow-hidden rounded-[1.5rem] shadow-xl ring-8 ring-cream">
-                <Image src="/images/banners/tif25-158.webp" alt="Participants celebrating with certificates at Teens in Focus 2025" fill sizes="200px" className="object-cover" />
+                <Image src={copy.photo3} alt={copy.description3} fill sizes="200px" className="object-cover" />
               </div>
             </Reveal>
             <Reveal>

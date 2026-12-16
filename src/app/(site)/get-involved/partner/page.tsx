@@ -30,7 +30,7 @@ export default async function PartnerPage() {
       <PageHero
         compact
         eyebrow="Partner with us"
-        title={<>Let&rsquo;s reach more teenagers <span className="text-gold">{copy.text1}</span></>}
+        title={<>{copy.headline} <span className="text-gold">{copy.text1}</span></>}
         intro={<p>{p.intro}</p>}
         image={p.image}
         imageAlt="Partners and team at Teens in Focus 2025"
@@ -66,7 +66,7 @@ export default async function PartnerPage() {
           </Reveal>
           <Reveal variant="tilt" delay={150} className="relative mx-auto w-full max-w-md">
             <div className="relative aspect-[4/3] rotate-2 overflow-hidden rounded-[2rem] shadow-2xl">
-              <Image src="/images/banners/tif25-158.webp" alt="Teenagers celebrating with certificates at Teens in Focus 2025" fill sizes="(min-width:1024px) 34vw, 90vw" className="object-cover" />
+              <Image src={copy.photo1} alt={copy.description1} fill sizes="(min-width:1024px) 34vw, 90vw" className="object-cover" />
             </div>
           </Reveal>
         </div>

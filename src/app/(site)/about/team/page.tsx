@@ -33,10 +33,10 @@ export default async function TeamPage() {
         animated
         sticker="Our team ✦"
         eyebrow="Founder & team"
-        title={<>The hearts behind <span className="text-gold">{copy.text1}</span></>}
+        title={<>{copy.headline} <span className="text-gold">{copy.text1}</span></>}
         intro={<p>{copy.text2}</p>}
-        image="/images/banners/tif25-160.webp"
-        imageAlt="The Hearts by Charming team at Teens in Focus 2025"
+        image={copy.photo1}
+        imageAlt={copy.description1}
       >
         <Button href="#team">Meet the team <Arrow /></Button>
         <Button href="#join" variant="ghost">{copy.text3}</Button>

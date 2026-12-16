@@ -19,7 +19,7 @@ export default async function StoriesPage() {
   const { teenTestimonials, supporterTestimonials } = await getSettings();
   return (
     <>
-      <PageHero slim eyebrow="Stories" title={<>Real talk from <span className="text-gold">{copy.text1}</span></>} intro={<p>{copy.text2}</p>}>
+      <PageHero slim eyebrow="Stories" title={<>{copy.headline} <span className="text-gold">{copy.text1}</span></>} intro={<p>{copy.text2}</p>}>
         <Button href="/gallery">View the gallery <Arrow /></Button>
       </PageHero>
 

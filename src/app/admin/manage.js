@@ -13,8 +13,8 @@ import {signature} from "@/lib/subscription";
 const error=message=>({error:message});
 export async function saveRecord(input,send=false){
  const u=await viewer(), k=input.section;
- if(!u||!Object.hasOwn(titles,k)||["home","donations"].includes(k)||u.access&&!u.access.includes(k))return error("Access denied. Sign in again.");
- if(input.id&&!/^[\w-]{1,180}$/.test(input.id))return error("Invalid record.");
+ if(typeof k!=="string"||!u||!Object.hasOwn(titles,k)||["home","donations"].includes(k)||u.access&&!u.access.includes(k))return error("Access denied. Sign in again.");
+ if(input.id&&(typeof input.id!=="string"||!/^[\w-]{1,180}$/.test(input.id)))return error("Invalid record.");
  const id=input.id||(k==="accounts"?staffId(String(input.email)):randomUUID());
  const isForm=Object.hasOwn(formMeta,k);
  const path=(isForm?"submissions/":"desk/")+k+"/"+id+".json";
@@ -45,14 +45,14 @@ export async function saveRecord(input,send=false){
   if(f==="password")continue;
   let v=String(input[f]??"").trim();
   if(!v&&!["why","link","notes","progress","reference"].includes(f)&&!(k==="articles"&&f==="photo"))return error("Please complete "+f+".");
-  if(f==="photo"&&v.startsWith("data:image/jpeg;base64,")){
+  if(/^photo[0-9]*$/.test(f)&&v.startsWith("data:image/jpeg;base64,")){
    const data=v.slice(23);
    if(data.length>700000||!data.startsWith("/9j/"))return error("Choose a smaller photo.");
    const media=randomUUID();
    await writeJSON("media/"+media+".json",{data});
    v="/media/"+media;
   }
-  if(f==="photo"&&v&&v!==base?.photo&&!/^\/(media\/[a-f0-9-]{36}|images\/[\w./-]+)$/.test(v))return error("Upload a photo from your device.");
+  if(/^photo[0-9]*$/.test(f)&&v&&v!==base?.photo&&!/^\/(media\/[a-f0-9-]{36}|images\/[\w./-]+)$/.test(v))return error("Upload a photo from your device.");
   if(["link","facebook","tiktok","whatsapp"].includes(f)&&v&&!/^(https:\/\/[^\s\\]+|\/(?!\/)[^\s\\]*)$/.test(v))return error("Use a secure https link or local path.");
   if(v.length>20000||f==="amount"&&(!Number.isFinite(+v)||+v<=0||+v>1e12))return error("Check "+f+".");
   if(f==="email"&&!/^\S+@\S+\.\S+$/.test(v))return error("Check email.");

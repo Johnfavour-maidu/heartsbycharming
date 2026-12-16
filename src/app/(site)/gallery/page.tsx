@@ -21,7 +21,7 @@ export default async function GalleryPage() {
     <>
       <PageHero
         eyebrow="Gallery"
-        title={<>Our <span className="text-gold">{copy.text1}</span></>}
+        title={<>{copy.headline} <span className="text-gold">{copy.text1}</span></>}
         intro={<p>{copy.text2}</p>}
       />
 

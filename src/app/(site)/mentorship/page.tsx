@@ -57,10 +57,10 @@ export default async function MentorshipPage() {
     <>
       <PageHero
         eyebrow="1-on-1 mentorship"
-        title={<>Got questions about life? <span className="text-gold">{copy.text1}</span></>}
+        title={<>{copy.headline} <span className="text-gold">{copy.text1}</span></>}
         intro={<p>{copy.text2}</p>}
-        image="/images/banners/tif25-42.webp"
-        imageAlt="A mentor speaking with teenagers"
+        image={copy.photo1}
+        imageAlt={copy.description1}
       >
         <Button href="#book">Book a session <Arrow /></Button>
         <Button href="/get-involved#mentor" variant="ghost">{copy.text3}</Button>

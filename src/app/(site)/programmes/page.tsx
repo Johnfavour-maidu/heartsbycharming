@@ -53,7 +53,7 @@ export default async function ProgrammesPage() {
           <div className="anim-rise">
             <Eyebrow className="text-gold-light">{copy.text1}</Eyebrow>
             <h1 className="mt-5 font-display text-[clamp(2.0625rem,9.5vw,3rem)] sm:text-[clamp(2rem,5vw,4rem)] leading-[1.05] font-extrabold tracking-tight">
-              Shaping futures. <span className="block text-gold">{copy.text2}</span>
+              {copy.headline} <span className="block text-gold">{copy.text2}</span>
             </h1>
             <p className="mt-5 max-w-lg text-lg leading-relaxed text-cream/85">{copy.text3}</p>
             <div className="mt-7 flex flex-wrap gap-3">
@@ -63,7 +63,7 @@ export default async function ProgrammesPage() {
           </div>
           <div className="anim-drop relative mx-3 aspect-[4/3]">
             <div className="absolute inset-0 rotate-3 rounded-[3rem] border-2 border-gold" />
-            <Image src="/images/banners/tif25-39.webp" alt="A teenager speaking at Teens in Focus 2025" fill sizes="(min-width:1024px) 45vw, 95vw" loading="eager" className="rounded-[3rem] object-cover" />
+            <Image src={copy.photo1} alt={copy.description1} fill sizes="(min-width:1024px) 45vw, 95vw" loading="eager" className="rounded-[3rem] object-cover" />
           </div>
         </div>
       </header>

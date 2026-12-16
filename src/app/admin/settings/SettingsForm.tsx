@@ -21,8 +21,8 @@ function F({ label, name, value, className = "" }: { label: string; name: string
   return <label className={`block text-sm font-semibold ${className}`}>{label}<input name={name} defaultValue={value} className={input} /></label>;
 }
 
-export function SettingsForm({ s }: { s: Settings }) {
-  const [state, action, pending] = useActionState(saveSettings, { ok: false });
+export function SettingsForm({ s, demo=false }: { s: Settings; demo?:boolean }) {
+  const [state, action, pending] = useActionState(demo ? async () => ({ok:true,message:"Practice only. The live website has not changed."}) : saveSettings, { ok: false });
   const teen = [0, 1, 2].map((i) => s.teenTestimonials[i] ?? { quote: "", who: "", context: "", sample: false });
   const sup = [0, 1].map((i) => s.supporterTestimonials[i] ?? { quote: "", who: "", sample: false });
   return (
@@ -73,9 +73,10 @@ export function SettingsForm({ s }: { s: Settings }) {
         ))}
       </Card>
       <div className="sticky bottom-4 flex items-center gap-4 rounded-full bg-brown-ink p-2 pl-6 text-cream shadow-2xl">
-        <p className="flex-1 text-sm" role="status">{state.message ?? "Changes go live on the website as soon as you save."}</p>
-        <button disabled={pending} className="rounded-full bg-gold px-6 py-3 font-bold text-brown-ink disabled:opacity-60">{pending ? "Saving…" : "Save changes"}</button>
+        <p className="flex-1 text-sm" role="status">{state.message ?? (demo?"Practice only. No live changes.":"Changes go live on the website as soon as you save.")}</p>
+        <button disabled={pending} className="rounded-full bg-gold px-6 py-3 font-bold text-brown-ink disabled:opacity-60">{pending ? "Saving…" : demo?"Practise saving":"Save changes"}</button>
       </div>
     </form>
   );
 }
+

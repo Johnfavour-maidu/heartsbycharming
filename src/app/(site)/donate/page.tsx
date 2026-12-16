@@ -13,6 +13,8 @@ export const metadata: Metadata = {
   description: "Give towards mentorship, learning resources and scholarships for teenagers through Hearts by Charming.",
 };
 
+export default async function DonatePage() {
+  const {copy, site, programmes} = await website("donate");
 const wa = (msg: string) => `${site.contact.whatsappHref}?text=${encodeURIComponent(msg)}`;
 
 const otherWays = [
@@ -22,14 +24,12 @@ const otherWays = [
   { icon: "💛", title: "Give your time", text: "Volunteer at events or mentor a teenager.", cta: "Join us", href: "/get-involved#volunteer" },
 ];
 
-export default async function DonatePage() {
-  const {copy, site} = await website("donate");
   return (
     <>
       <PageHero
         slim
         eyebrow="Donate"
-        title={<>Your gift helps a teenager <span className="text-gold">{copy.text1}</span></>}
+        title={<>{copy.headline} <span className="text-gold">{copy.text1}</span></>}
         intro={<p>{copy.text2}</p>}
       >
         <Button href="#give">Give now <Arrow /></Button>

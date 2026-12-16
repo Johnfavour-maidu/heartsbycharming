@@ -1,3 +1,4 @@
+import {defaultSettings,getSettings} from "@/lib/settings";
 import {Suspense} from "react";
 import {connection} from "next/server";
 import {viewer,adminConfigured} from "@/lib/auth";
@@ -14,7 +15,7 @@ async function Workspace({query}:{query:Promise<Record<string,string|string[]|un
  const user=await viewer();
  if(!user)return <LoginForm demo={demo}/>;
  const rows=demo?samples(originals).filter((r:{section:string})=>!user.access||user.access.includes(r.section)):await dashboard(user);
- return <Desk key={String(demo)+user.role} user={user} initial={rows} demo={demo} mailReady={!!(process.env.RESEND_API_KEY&&process.env.NOTIFY_FROM)}/>;
+ return <Desk key={String(demo)+user.role} settings={user.access?null:demo?defaultSettings:await getSettings()} user={user} initial={rows} demo={demo} mailReady={!!(process.env.RESEND_API_KEY&&process.env.NOTIFY_FROM)}/>;
 }
 export default function AdminHome({searchParams}:PageProps<"/admin">){
  return <Suspense fallback={<p className="p-10">Opening your workspace…</p>}><Workspace query={searchParams}/></Suspense>

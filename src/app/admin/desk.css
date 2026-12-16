@@ -53,3 +53,7 @@
 .desk .mobile{display:none}
 @media(max-width:1100px){.desk .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:800px){.desk{display:block}.desk aside{height:auto;max-height:85svh;padding:8px 18px;z-index:5}.desk aside img{width:96px}.desk .mobile{display:block}.desk nav{display:none;margin:12px 0}.desk .open nav{display:block}.desk main{padding-top:12px}.desk .metrics{gap:9px}.desk .metrics button,.desk section,.desk .editor{padding:15px}.desk .item{gap:6px}.desk .grow{flex-basis:120px}.desk .tools input[type=search]{flex-basis:100%}}
+.desk input[type=checkbox]{width:18px;display:inline-block;vertical-align:middle;margin:0}
+.desk .sticky p{color:white}
+.desk .editor button[type=button]{margin:12px 0}
+.desk main details{padding:10px 0;border-bottom:1px solid var(--line)}

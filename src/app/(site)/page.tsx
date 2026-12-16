@@ -46,13 +46,13 @@ export default async function Home() {
           </div>
           <div className="relative mx-auto h-[30rem] w-full max-w-lg sm:h-[34rem]">
             <div className="anim-drop absolute left-0 top-6 h-72 w-56 -rotate-6 overflow-hidden rounded-3xl border-4 border-cream shadow-2xl sm:h-80 sm:w-64" style={{ animationDelay: "300ms, 1.5s" }}>
-              <Image src="/images/banners/tif25-111.webp" alt="A teen participant making a peace sign" fill priority sizes="260px" className="object-cover" />
+              <Image src={copy.photo1} alt={copy.description1} fill priority sizes="260px" className="object-cover" />
             </div>
             <div className="anim-drop absolute right-0 top-0 h-64 w-52 rotate-6 overflow-hidden rounded-3xl border-4 border-cream shadow-2xl sm:h-72 sm:w-60" style={{ animationDelay: "450ms, 2.2s" }}>
-              <Image src="/images/banners/tif25-89.webp" alt="A smiling teen at Teens in Focus" fill priority sizes="240px" className="object-cover object-top" />
+              <Image src={copy.photo2} alt={copy.description2} fill priority sizes="240px" className="object-cover object-top" />
             </div>
             <div className="anim-drop absolute bottom-0 left-1/2 h-56 w-80 -translate-x-1/2 rotate-2 overflow-hidden rounded-3xl border-4 border-cream shadow-2xl sm:w-96" style={{ animationDelay: "600ms, 1.8s" }}>
-              <Image src="/images/banners/tif25-24.webp" alt="Teens playing an energetic game" fill sizes="384px" className="object-cover" />
+              <Image src={copy.photo3} alt={copy.description3} fill sizes="384px" className="object-cover" />
             </div>
             <span className="anim-pop absolute left-2 top-[19rem] z-10 -rotate-12 rounded-full bg-gold px-4 py-2 text-sm font-extrabold text-brown-ink shadow-lg sm:top-[21rem]" style={{ animationDelay: "1.1s" }}>
               {copy.text7}
@@ -218,7 +218,7 @@ export default async function Home() {
         <Reveal variant="zoom" className="overflow-hidden rounded-[2.5rem] bg-brown-deep ring-1 ring-cream/10">
           <div className="grid lg:grid-cols-[0.9fr_1.1fr]">
             <div className="relative min-h-72 overflow-hidden">
-              <Image src="/images/banners/tif25-42.webp" alt="A mentor speaking with teenagers" fill sizes="(min-width:1024px) 45vw, 100vw" className="object-cover transition duration-[2s] hover:scale-105" />
+              <Image src={copy.photo4} alt={copy.description4} fill sizes="(min-width:1024px) 45vw, 100vw" className="object-cover transition duration-[2s] hover:scale-105" />
             </div>
             <div className="p-8 sm:p-12">
               <Eyebrow className="text-gold">{copy.text17}</Eyebrow>

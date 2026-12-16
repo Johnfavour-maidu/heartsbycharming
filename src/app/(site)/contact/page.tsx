@@ -41,7 +41,7 @@ export default async function ContactPage() {
   ];
   return (
     <>
-      <PageHero slim eyebrow="Contact" title={<>Let&rsquo;s <span className="text-gold">{copy.text1}</span></>} intro={<p>{copy.text2}</p>} />
+      <PageHero slim eyebrow="Contact" title={<>{copy.headline} <span className="text-gold">{copy.text1}</span></>} intro={<p>{copy.text2}</p>} />
 
       {/* WHAT'S THIS ABOUT? */}
       <nav aria-label="Quick links" className="border-b border-brown/10 bg-sand/60">

@@ -5,6 +5,7 @@ import {logout} from "@/app/actions/admin";
 import {saveRecord} from "./manage";
 import {groups,titles,fields,options,choices,totals,publishing} from "@/lib/desk";
 import "./desk.css";
+import {SettingsForm} from "./settings/SettingsForm";
 
 const money=n=>"₦"+Number(n).toLocaleString("en-NG",{maximumFractionDigits:2});
 const labels={name:"Name",kind:"Type",photo:"Photo",bio:"Biography",why:"Why I serve (optional)",link:"Link (optional)",amount:"Amount (₦)",notes:"Internal notes",progress:"Progress notes",participant:"Teen",date:"Date",body:"Full text",tag:"Category",reference:"Reference (optional)",middle:"Headline continuation",action:"Button text"};
@@ -67,15 +68,16 @@ async function resize(file){
  }
  throw Error();
 }
-export default function Desk({initial,user,demo,mailReady}){
+export default function Desk({initial,user,demo,mailReady,settings}){
  const [sandbox,setSandbox]=useState(initial),rows=demo?sandbox:initial;
  const [k,setK]=useState("home"),[edit,setEdit]=useState(null),[menu,setMenu]=useState(false);
+ const [global,find]=useState("");
  const [q,search]=useState(""),[filter,select]=useState(""),[page,turn]=useState(0),[date,month]=useState("");
  const [msg,tell]=useState(""),[busy,wait]=useState(false);
  const router=useRouter(),top=useRef(null);
  const can=x=>!user.access||user.access.includes(x);
  function go(section,r=null){
-  setK(section);setEdit(r);setMenu(false);search("");select("");month("");turn(0);tell("");window.scrollTo(0,0);
+  find("");setK(section);setEdit(r);setMenu(false);search("");select("");month("");turn(0);tell("");window.scrollTo(0,0);
  }
  const all=rows.filter(r=>r.section===k);
  const results=all.filter(r=>(!filter||r.status===filter)&&(!date||(r.date||r.updated||"").startsWith(date))&&Object.values(r).some(v=>!String(v).startsWith("data:")&&String(v).toLowerCase().includes(q.trim().toLowerCase()))).sort((a,b)=>(b.updated||b.date||"").localeCompare(a.updated||a.date||""));
@@ -118,7 +120,7 @@ export default function Desk({initial,user,demo,mailReady}){
   const label=f==="name"?({gallery:"Photo description",faq:"Question",campaigns:"Subject",budgets:"Programme name",ledger:"Description",articles:"Headline",blog:"Title"}[k]||"Name"):f==="password"?edit.id?"New password (leave blank to keep)":"Password (12 characters minimum)":labels[f]||f.replace(/^text/,"Text ").replace(/^./,x=>x.toUpperCase());
   const props={value:v,required,onChange:e=>change(f,e.target.value)};
   return <label key={f}>{label}
-  {f==="photo"?<>
+  {/^photo[0-9]*$/.test(f)?<>
   {v&&<img className="preview" src={v} alt="Selected"/>}
   <input type="file" accept="image/png,image/jpeg,image/webp" required={!v&&k!=="articles"} onChange={async e=>{if(!e.target.files[0])return;wait(true);try{change("photo",await resize(e.target.files[0]));tell("")}catch{tell("Choose a smaller JPG or PNG.")}finally{wait(false)}}}/>
   <small>Use only images approved for public sharing.</small></>:
@@ -134,20 +136,26 @@ export default function Desk({initial,user,demo,mailReady}){
  <nav><button className={k==="home"?"chosen":""} onClick={()=>go("home")}>Overview</button>
  {Object.entries(groups).map(([g,items])=>items.some(can)&&<details key={g+k} open={items.includes(k)||k==="home"&&g==="People"}>
  <summary>{g}</summary>{items.filter(can).map(x=><button key={x} className={k===x?"chosen":""} onClick={()=>go(x)}>{titles[x]}</button>)}</details>)}
- {!demo&&!user.access&&<a href="/admin/settings">Website settings ↗</a>}
+ {settings&&<button className={k==="settings"?"chosen":""} onClick={()=>go("settings")}>Website settings</button>}
  <a href="/" target="_blank">View website ↗</a><form action={logout}><button>Sign out</button></form></nav></aside>
  <main><div className="line"><span>{user.name} · {user.role}</span><a className="pill" href={demo?"/admin":"/admin?demo=1"}>{demo?"Exit demo":"Try demo data"}</a></div>
  {demo&&<div className="line notice"><strong>Practice mode · Nothing goes live. Refresh to reset.</strong><button onClick={()=>{setSandbox(initial);go("home")}}>Reset demo</button></div>}
- <div className="line"><h1>{titles[k]}</h1>{!edit&&fields[k]&&k!=="contactInfo"&&<button className="primary" onClick={add}>＋ Add new</button>}</div>
- <p>{k==="home"?"All-time totals. Select a card to see the records behind it.":hints[k]||"Open a submission to review details, add notes and change its status."}</p>
+ <div className="line"><h1>{k==="settings"?"Website settings":titles[k]}</h1>{!edit&&fields[k]&&k!=="contactInfo"&&<button className="primary" onClick={add}>＋ Add new</button>}</div>
+ <p>{k==="settings"?"Announcements, featured event, impact and testimonials.":k==="home"?"All-time totals. Select a card to see the records behind it.":hints[k]||"Open a submission to review details, add notes and change its status."}</p>
  {msg&&<div role="status" className="notice">{msg}</div>}
- {k==="home"?<Stats rows={rows} go={go} can={can}/>:<>
+ {k==="settings"?<SettingsForm s={settings} demo={demo}/>:k==="home"?<>
+ <div className="tools"><input aria-label="Search all sections" type="search" placeholder="Search names, messages or sections…" value={global} onChange={e=>find(e.target.value)}/></div>
+ {global.trim()?<section><h3>Search results</h3>{Object.keys(titles).filter(x=>x!=="home"&&can(x)).map(x=>{
+ const hits=rows.filter(r=>r.section===x&&[r.name,r.email,r.notes,r.city,r.role,r.venue,r.reference,r.info].join(" ").toLowerCase().includes(global.trim().toLowerCase()));
+ return hits.length||titles[x].toLowerCase().includes(global.toLowerCase())?<details key={x} open><summary>{titles[x]} · {hits.length}</summary>{hits.slice(0,5).map(r=><button className="item" key={r.id} onClick={()=>go(x,r)}>{r.name} →</button>)}<button onClick={()=>go(x)}>Open section</button></details>:null;
+ })}<small>Showing up to five matches per section. Clear the search to return.</small></section>:<Stats rows={rows} go={go} can={can}/>}</>:<>
  {k==="accounts"&&<section><strong>Who can do what?</strong><p>Editor — website, programmes and events<br/>Coordinator — people, applications and events<br/>Finance — donations, expenses and budgets<br/>Communications — messages, stories and email<br/>Owner — everything including staff access</p>{demo&&<small>Use fictional details. Demo accounts cannot sign in.</small>}</section>}
  {k==="campaigns"&&<section>{active} active subscribers · {demo?"Simulated sending only":mailReady?"Resend configured · up to 100 recipients":"Email setup needed before sending"}</section>}
  {["ledger","donations","budgets"].includes(k)&&<section>All time · Income {money(info.income)} · Expenses {money(info.expense)} · Balance {money(info.balance)}</section>}
- {edit?<form className="editor" onSubmit={save}>
+ {edit?<form key={k} className="editor" onSubmit={save}>
  <div className="line"><h2>{edit.name||"New record"}</h2><button type="button" onClick={()=>{setEdit(null);tell("")}}>← Back to list</button></div>
  {(edit.info||!fields[k]&&k!=="pages"||readonly)&&<dl>{(edit.info||Object.entries(edit).filter(([key])=>!["section","id","name"].includes(key))).map(([a,b])=><div key={a}><dt>{labels[a]||a}</dt><dd>{String(b??"")}</dd></div>)}</dl>}
+ {["join","mentor","mentorship"].includes(k)&&can("participants")&&<button type="button" onClick={()=>go("participants",{section:"participants",kind:k==="mentor"?"Mentor":"Teen",status:"Pending",name:edit.name,city:edit.city||"",progress:"From "+titles[k]+" · "+edit.id})}>Create participant profile →</button>}
  {!readonly&&<>{keys.map(field)}{!["pages","contactInfo"].includes(k)&&edit.id!=="founder"&&field("status")}
  <div className="line"><button disabled={busy} className="primary">{busy?"Working…":demo?"Save demo changes":"Save changes"}</button>
  {k==="campaigns"&&edit.id&&<button disabled={busy||!active||!demo&&!mailReady} value="send">{demo?"Simulate send":"Send to subscribers"}</button>}</div></>}

@@ -32,7 +32,7 @@ const resources = [
 ];
 
 export default async function BlogPage() {
-  const {posts}=await website("home");
+  const {posts,copy}=await website("blog");
   const cards = [...posts]
     .sort((a, b) => b.date.localeCompare(a.date))
     .map((p) => ({ slug: p.slug, title: p.title, excerpt: p.excerpt, date: p.date, tag: p.tag, image: p.image, author: p.author, minutes: readingTime(p) }));
@@ -42,8 +42,8 @@ export default async function BlogPage() {
       <PageHero
         slim
         eyebrow="Blog & resources"
-        title={<>Stories, tips <span className="text-gold">&amp; resources.</span></>}
-        intro={<p>For teenagers, parents, mentors and everyone who cares about the next generation.</p>}
+        title={<>{copy.headline} <span className="text-gold">{copy.text1}</span></>}
+        intro={<p>{copy.text2}</p>}
       />
 
       <section className="mx-auto max-w-7xl px-5 py-12 sm:px-8 lg:py-14">
