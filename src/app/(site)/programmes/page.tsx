@@ -116,7 +116,7 @@ export default function ProgrammesPage() {
           <h2 className="font-display text-3xl font-extrabold">Explore our programmes</h2>
           <div className="mt-6 hidden gap-2 md:grid md:grid-cols-4 lg:grid-cols-7">
             {programmes.map(({ slug }) => (
-              <a key={slug} href={"#" + slug} className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-gold/40 bg-white px-2 py-4 text-center text-sm font-bold hover:bg-gold-soft">
+              <a key={slug} href={"#" + slug} className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-gold/40 bg-white px-2 py-4 text-center text-sm font-bold hover:bg-gold hover:text-brown-ink">
                 <SymbolMark guide={guides[slug]} />{guides[slug].label}
               </a>
             ))}
@@ -133,10 +133,10 @@ export default function ProgrammesPage() {
                   <Image unoptimized={!!guide.photo} src={guide.photo ?? p.image} alt="" fill sizes={first ? "(min-width:768px) 50vw, 100vw" : "(min-width:1024px) 33vw, (min-width:768px) 50vw, 100vw"} className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105" />
                 </div>
                 <div className={first ? "flex flex-col items-start justify-center p-7 lg:p-12" : "flex flex-1 flex-col items-start p-6"}>
-                  <span className="rounded-full bg-gold-soft px-3 py-1 text-xs font-bold tracking-wide uppercase">{first ? "Annual conference · 2027 coming soon" : p.tag}</span>
+                  <span className="rounded-full bg-gold text-brown-ink px-3 py-1 text-xs font-bold tracking-wide uppercase">{first ? "Annual conference · 2027 coming soon" : p.tag}</span>
                   <h3 className={`mt-4 font-display font-extrabold tracking-tight ${first ? "text-4xl" : "text-2xl"}`}>{p.name}</h3>
                   <p className="mt-3 mb-6 leading-relaxed text-brown">{guide.copy}</p>
-                  <span className="mt-auto inline-flex items-center gap-2 rounded-full bg-brown-ink px-5 py-3 text-sm font-bold text-cream group-hover:bg-gold-light group-hover:text-brown-ink">{guide.action} <Arrow /></span>
+                  <span className="mt-auto inline-flex items-center gap-2 rounded-full bg-brown-ink px-5 py-3 text-sm font-bold text-cream group-hover:bg-gold group-hover:text-brown-ink group-focus-visible:bg-gold group-focus-visible:text-brown-ink">{guide.action} <Arrow /></span>
                 </div>
               </Link>
             );
@@ -148,8 +148,8 @@ export default function ProgrammesPage() {
         <h2 className="mb-6 font-display text-3xl font-extrabold sm:text-4xl">Frequently asked questions</h2>
         {questions.slice(0, 4)}
         {questions.length > 4 && (
-          <details className="group/more mt-6">
-            <summary className="inline-flex cursor-pointer list-none rounded-full bg-gold px-7 py-4 font-bold text-brown-ink hover:bg-gold-light [&::-webkit-details-marker]:hidden">
+          <details className="group/more relative mb-20">
+            <summary className="absolute top-full left-0 mt-6 inline-flex cursor-pointer list-none whitespace-nowrap rounded-full bg-gold px-7 py-4 font-bold text-brown-ink hover:bg-gold-light [&::-webkit-details-marker]:hidden">
               <span className="group-open/more:hidden">Load more</span>
               <span className="hidden group-open/more:inline">Show fewer</span>
             </summary>
