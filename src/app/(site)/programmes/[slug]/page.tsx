@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { programmes, tif2025, galleryPicks } from "@/content/site";
+import { tif2025, galleryPicks } from "@/content/site";
+import { programmes } from "../catalogue";
 import { getSettings } from "@/lib/settings";
 import { Arrow } from "@/components/Icons";
 import { Button, CtaBand, Eyebrow, PageHero } from "@/components/site/ui";
@@ -57,7 +58,7 @@ export default async function ProgrammePage({ params }: PageProps<"/programmes/[
           <Reveal variant="tilt" delay={280} className="rounded-[2rem] bg-sand p-8">
             <p className="font-display text-xl font-extrabold">Want to help?</p>
             <p className="mt-2 text-brown">Partners, volunteers and donors make this programme possible.</p>
-            <Link href="/get-involved" className="mt-4 inline-flex items-center gap-2 font-bold hover:text-gold">Ways to get involved <Arrow /></Link>
+            <Button href="/get-involved" variant="dark" className="mt-4">Ways to get involved <Arrow /></Button>
           </Reveal>
         </aside>
       </section>
@@ -65,7 +66,7 @@ export default async function ProgrammePage({ params }: PageProps<"/programmes/[
       {isTif && (
         <section className="bg-brown-ink text-cream">
           <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
-            <div className="grid gap-10 lg:grid-cols-2 lg:items-end">
+            <Reveal className="grid gap-10 lg:grid-cols-2 lg:items-end">
               <div>
                 <Eyebrow className="text-gold">Teens in Focus 2025 · {tif2025.edition}</Eyebrow>
                 <h2 className="mt-4 font-display text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">&ldquo;{tif2025.theme}&rdquo;</h2>
@@ -75,7 +76,7 @@ export default async function ProgrammePage({ params }: PageProps<"/programmes/[
                 <div className="rounded-2xl bg-cream/5 p-5 ring-1 ring-cream/10"><dt className="text-cream/60">Venue</dt><dd className="mt-1 font-display text-lg font-bold">{tif2025.venue}</dd></div>
                 <div className="col-span-2 rounded-2xl bg-cream/5 p-5 ring-1 ring-cream/10"><dt className="text-cream/60">Strategic partners</dt><dd className="mt-1 font-display text-lg font-bold">{tif2025.partners.join(" · ")}</dd></div>
               </dl>
-            </div>
+            </Reveal>
             <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-4">
               {galleryPicks.slice(0, 8).map((g, i) => (
                 <Reveal variant="zoom" delay={(i % 4) * 90} key={g.src} className="relative aspect-square overflow-hidden rounded-3xl">
@@ -83,7 +84,7 @@ export default async function ProgrammePage({ params }: PageProps<"/programmes/[
                 </Reveal>
               ))}
             </div>
-            <div className="mt-12 flex flex-wrap items-center justify-between gap-6 rounded-[2rem] bg-gold p-8 text-brown-ink">
+            <Reveal variant="zoom" className="mt-12 flex flex-wrap items-center justify-between gap-6 rounded-[2rem] bg-gold p-8 text-brown-ink">
               <div>
                 <p className="font-display text-3xl font-extrabold">{event.name}</p>
                 <p className="font-semibold text-brown-ink/75">{event.date} · {event.venue}</p>
@@ -92,18 +93,18 @@ export default async function ProgrammePage({ params }: PageProps<"/programmes/[
                 <Button href="/blog/teens-in-focus-2025-recap" variant="dark">Read the 2025 recap <Arrow /></Button>
                 <Button href="/gallery" variant="cream">View gallery</Button>
               </div>
-            </div>
+            </Reveal>
           </div>
         </section>
       )}
 
       <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
-        <h2 className="font-display text-4xl font-extrabold tracking-tight">More programmes</h2>
+        <Reveal><h2 className="font-display text-4xl font-extrabold tracking-tight">More programmes</h2></Reveal>
         <div className="mt-10 grid gap-4 md:grid-cols-3">
           {others.map((o, i) => (
             <Reveal key={o.slug} delay={i * 120} className="h-full">
             <Link href={`/programmes/${o.slug}`} className="group relative isolate flex h-full min-h-72 flex-col justify-end overflow-hidden rounded-[2rem] p-7 text-cream">
-              <Image src={o.image} alt="" fill sizes="(min-width:768px) 33vw, 100vw" className="-z-10 object-cover transition duration-700 group-hover:scale-110" />
+              <Image unoptimized={o.image.startsWith("https://")} src={o.image} alt="" fill sizes="(min-width:768px) 33vw, 100vw" className="-z-10 object-cover transition duration-700 group-hover:scale-110" />
               <div className="absolute inset-0 -z-10 bg-gradient-to-t from-brown-ink via-brown-ink/55 to-transparent" />
               <span className="w-fit rounded-full bg-gold px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-brown-ink">{o.tag}</span>
               <h3 className="mt-3 font-display text-2xl font-extrabold leading-tight">{o.name}</h3>

@@ -79,9 +79,7 @@ export default function TeamPage() {
                 <details className="group overflow-hidden rounded-[1.75rem] bg-cream/5 ring-1 ring-cream/10 transition open:bg-cream/10 open:ring-gold/40">
                   <summary className="block cursor-pointer list-none [&::-webkit-details-marker]:hidden">
                     <div className="relative aspect-[4/5] overflow-hidden bg-brown">
-                      <Image src={m.photo} alt={m.name} fill sizes="(min-width:1024px) 22vw, (min-width:480px) 45vw, 90vw" className="object-cover object-top grayscale sepia-[.35] contrast-[1.05] transition duration-700 group-hover:scale-105 group-hover:grayscale-0 group-hover:sepia-0 group-open:grayscale-0 group-open:sepia-0" />
-                      {/* Brand tint so every photo reads as one set; fades to true colour on hover/open */}
-                      <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-b from-gold/45 via-gold/20 to-brown-ink/70 mix-blend-multiply transition duration-700 group-hover:opacity-0 group-open:opacity-0" />
+                      <Image src={m.photo} alt={m.name} fill sizes="(min-width:1024px) 22vw, (min-width:480px) 45vw, 90vw" className="object-cover object-top transition-transform duration-700 group-hover:scale-105" />
                       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-brown-ink/60 to-transparent" />
                     </div>
                     <div className="flex items-start gap-3 p-5">

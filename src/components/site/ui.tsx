@@ -58,7 +58,7 @@ export function PageHero({
         {image && (
           <div className={`relative mx-auto w-full max-w-sm ${compact ? "lg:max-w-md" : "lg:max-w-none"} ${animated ? "anim-drop" : ""}`} style={animated ? { animationDelay: "250ms, 1.4s" } : undefined}>
           <div className={`relative w-full rotate-2 overflow-hidden rounded-[2rem] border-4 border-cream shadow-2xl ${compact ? "aspect-[4/3]" : "aspect-[4/5]"}`}>
-            <Image src={image} alt={imageAlt} fill priority sizes="(min-width:1024px) 35vw, 90vw" className="object-cover object-top" />
+            <Image unoptimized={image.startsWith("https://")} src={image} alt={imageAlt} fill priority sizes="(min-width:1024px) 35vw, 90vw" className="object-cover object-top" />
           </div>
           {sticker && (
             <span className={`absolute -bottom-4 -left-3 z-10 -rotate-6 rounded-full bg-gold px-4 py-2 text-sm font-extrabold text-brown-ink shadow-lg ${animated ? "anim-pop" : ""}`} style={animated ? { animationDelay: "1s" } : undefined}>
@@ -78,10 +78,10 @@ export function CtaBand({
 }: { title?: React.ReactNode; text?: string }) {
   return (
     <section className="bg-gold text-brown-ink">
-      <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 py-16 sm:px-8 lg:grid-cols-[1.3fr_1fr]">
+      <div className="mx-auto grid max-w-7xl items-center gap-5 px-5 py-8 lg:py-6 sm:px-8 lg:grid-cols-[1.3fr_1fr]">
         <Reveal>
           <h2 className="font-display text-4xl font-extrabold leading-[0.95] tracking-tight sm:text-6xl">{title}</h2>
-          <p className="mt-4 max-w-xl text-lg font-medium text-brown-ink/80">{text}</p>
+          <p className="mt-3 max-w-xl text-lg font-medium text-brown-ink/80">{text}</p>
         </Reveal>
         <Reveal variant="zoom" delay={150} className="flex flex-wrap gap-3 lg:justify-end">
           <Button href="/donate" variant="dark"><HeartMark className="size-4" /> Donate</Button>
