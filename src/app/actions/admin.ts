@@ -2,7 +2,7 @@
 
 import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
-import { checkPassword, endSession, requireAdmin, startSession } from "@/lib/auth";
+import { staffLogin, checkPassword, endSession, requireAdmin, startSession } from "@/lib/auth";
 import { readJSON, removeJSON, writeJSON } from "@/lib/store";
 import { statuses, type FormState, type Submission } from "@/lib/forms";
 import { SETTINGS_PATH, defaultSettings, type Settings } from "@/lib/settings";
@@ -10,12 +10,13 @@ import { refresh } from "next/cache";
 
 export async function login(_prev: FormState, formData: FormData): Promise<FormState> {
   const password = String(formData.get("password") ?? "");
-  if (!checkPassword(password)) {
+  const email=String(formData.get("email")||"").trim();
+  if(email ? !(await staffLogin(email,password)) : !checkPassword(password)) {
     await new Promise((r) => setTimeout(r, 900));
     return { ok: false, message: "That password isn't right." };
   }
-  await startSession();
-  redirect("/admin");
+  if(!email) await startSession();
+  redirect(formData.get("demo")==="1"?"/admin?demo=1":"/admin");
 }
 
 export async function logout() {
@@ -70,3 +71,4 @@ export async function saveSettings(_prev: FormState, formData: FormData): Promis
   updateTag("settings");
   return { ok: true, message: "Saved! The website has been updated." };
 }
+

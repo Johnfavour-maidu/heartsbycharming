@@ -1,3 +1,4 @@
+import {website} from "@/lib/website";
 import type { Metadata } from "next";
 import { blogTopics, posts, readingTime } from "@/content/blog";
 import { BlogBrowser } from "@/components/site/BlogBrowser";
@@ -30,7 +31,8 @@ const resources = [
   },
 ];
 
-export default function BlogPage() {
+export default async function BlogPage() {
+  const {posts}=await website("home");
   const cards = [...posts]
     .sort((a, b) => b.date.localeCompare(a.date))
     .map((p) => ({ slug: p.slug, title: p.title, excerpt: p.excerpt, date: p.date, tag: p.tag, image: p.image, author: p.author, minutes: readingTime(p) }));
@@ -97,3 +99,4 @@ export default function BlogPage() {
     </>
   );
 }
+

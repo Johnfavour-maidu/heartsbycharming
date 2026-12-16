@@ -1,8 +1,10 @@
-import { site } from "@/content/site";
+import {website} from "@/lib/website";
 
+export async function WhatsAppButton(){
+ const {site}=await website("home");
 const message = encodeURIComponent("Hello Hearts by Charming! I found you on your website and would like to know more.");
 
-export function WhatsAppButton() {
+
   return (
     <a
       href={`${site.contact.whatsappHref}?text=${message}`}
@@ -19,3 +21,4 @@ export function WhatsAppButton() {
     </a>
   );
 }
+

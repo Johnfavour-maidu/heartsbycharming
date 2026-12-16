@@ -1,3 +1,4 @@
+import { website, Updates } from "@/lib/website";
 import type { Metadata } from "next";
 import { mentorshipSteps, site } from "@/content/site";
 import { mentorshipTopics } from "@/content/involve";
@@ -50,23 +51,24 @@ const mentorshipFaqs = [
   { q: "Do I have to be a Christian?", a: "No. We are a Christian organisation and faith is one of the topics you can talk about, but every teenager is welcome, whatever their background or beliefs." },
 ];
 
-export default function MentorshipPage() {
+export default async function MentorshipPage() {
+  const {copy} = await website("mentorship");
   return (
     <>
       <PageHero
         eyebrow="1-on-1 mentorship"
-        title={<>Got questions about life? <span className="text-gold">Talk to a mentor.</span></>}
-        intro={<p>Our trusted mentors make time for the questions teenagers carry — about identity, school, friendships, faith and the future. Safe, supervised, and built around you.</p>}
+        title={<>Got questions about life? <span className="text-gold">{copy.text1}</span></>}
+        intro={<p>{copy.text2}</p>}
         image="/images/banners/tif25-42.webp"
         imageAlt="A mentor speaking with teenagers"
       >
         <Button href="#book">Book a session <Arrow /></Button>
-        <Button href="/get-involved#mentor" variant="ghost">Become a mentor</Button>
+        <Button href="/get-involved#mentor" variant="ghost">{copy.text3}</Button>
       </PageHero>
 
       {/* HOW IT WORKS */}
       <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:py-16">
-        <Reveal><Eyebrow>How it works</Eyebrow></Reveal>
+        <Reveal><Eyebrow>{copy.text4}</Eyebrow></Reveal>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           {mentorshipSteps.map((s, i) => (
             <Reveal key={s.title} delay={i * 120} className={`rounded-[2rem] p-8 ${["bg-gold", "bg-sand", "bg-brown-ink text-cream"][i]}`}>
@@ -80,10 +82,10 @@ export default function MentorshipPage() {
         {/* WAYS TO MEET */}
         <Reveal className="mt-14 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <Eyebrow>Ways to meet</Eyebrow>
-            <h2 className="mt-4 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Pick what feels comfortable.</h2>
+            <Eyebrow>{copy.text5}</Eyebrow>
+            <h2 className="mt-4 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">{copy.text6}</h2>
           </div>
-          <p className="max-w-sm font-semibold text-brown">Most of our programmes are free for teenagers. If there&rsquo;s ever a cost, we&rsquo;ll tell you clearly first.</p>
+          <p className="max-w-sm font-semibold text-brown">{copy.text7}</p>
         </Reveal>
         <div className="mt-6 grid gap-4 md:grid-cols-3">
           {meetOptions.map((m, i) => (
@@ -102,12 +104,12 @@ export default function MentorshipPage() {
       <section className="bg-brown-ink text-cream">
         <div className="mx-auto grid max-w-7xl gap-12 px-5 py-14 sm:px-8 lg:grid-cols-2 lg:py-16">
           <Reveal>
-            <h2 className="font-display text-4xl font-extrabold tracking-tight sm:text-5xl">What can we <span className="text-gold">talk about?</span></h2>
-            <p className="mt-4 text-lg text-cream/70">Anything that matters to you. Tap a topic to start booking:</p>
+            <h2 className="font-display text-4xl font-extrabold tracking-tight sm:text-5xl">What can we <span className="text-gold">{copy.text8}</span></h2>
+            <p className="mt-4 text-lg text-cream/70">{copy.text9}</p>
             <TopicChips topics={mentorshipTopics} />
           </Reveal>
           <Reveal variant="tilt" delay={150} className="rounded-[2rem] bg-cream p-8 text-brown-ink sm:p-10">
-            <div className="flex items-center gap-3"><HeartMark className="size-7 text-gold" /><h2 className="font-display text-2xl font-extrabold">Safe by design</h2></div>
+            <div className="flex items-center gap-3"><HeartMark className="size-7 text-gold" /><h2 className="font-display text-2xl font-extrabold">{copy.text10}</h2></div>
             <ul className="mt-6 space-y-4">
               {safeguards.map((s) => (
                 <li key={s} className="flex gap-3 leading-relaxed text-brown"><span className="mt-2 size-2 shrink-0 rounded-full bg-gold" />{s}</li>
@@ -122,14 +124,14 @@ export default function MentorshipPage() {
       <section id="parents" className="scroll-mt-24 bg-sand/60">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-14 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:py-16">
           <Reveal>
-            <Eyebrow>For parents &amp; guardians</Eyebrow>
-            <h2 className="mt-4 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">You&rsquo;re part of it, every step.</h2>
+            <Eyebrow>{copy.text11}</Eyebrow>
+            <h2 className="mt-4 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">{copy.text12}</h2>
             <p className="mt-4 text-lg text-brown">
-              We see parents and guardians as partners. Nothing is arranged behind your back, and you can ask us anything, at any time.
+              {copy.text13}
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Button href={site.contact.whatsappHref} variant="dark">Ask us on WhatsApp <Arrow /></Button>
-              <Button href="/safeguarding" variant="cream">Safeguarding policy</Button>
+              <Button href="/safeguarding" variant="cream">{copy.text14}</Button>
             </div>
           </Reveal>
           <ul className="grid gap-3 sm:grid-cols-2">
@@ -147,9 +149,9 @@ export default function MentorshipPage() {
       <section id="book" className="mx-auto max-w-7xl scroll-mt-28 px-5 py-14 sm:px-8 lg:py-16">
         <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
           <Reveal>
-            <Eyebrow>Book a session</Eyebrow>
-            <h2 className="mt-3 font-display text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">Request your mentorship session.</h2>
-            <p className="mt-4 text-lg text-brown">Fill in the form. Here&rsquo;s what happens next:</p>
+            <Eyebrow>{copy.text15}</Eyebrow>
+            <h2 className="mt-3 font-display text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">{copy.text16}</h2>
+            <p className="mt-4 text-lg text-brown">{copy.text17}</p>
             <ol className="relative mt-6 space-y-5 border-l-2 border-gold/50 pl-7">
               {nextSteps.map((n, i) => (
                 <li key={n.title} className="relative">
@@ -161,7 +163,7 @@ export default function MentorshipPage() {
             </ol>
 
             <div role="note" className="mt-8 rounded-2xl border-2 border-red-700/30 bg-red-50 p-5 text-brown-ink">
-              <p className="font-display text-lg font-extrabold text-red-800">Need help right now?</p>
+              <p className="font-display text-lg font-extrabold text-red-800">{copy.text18}</p>
               <p className="mt-1 text-sm leading-relaxed">
                 Mentorship isn&rsquo;t an emergency service, and replies can take a little time. If you&rsquo;re in danger, being hurt, or thinking about
                 hurting yourself, call <a href="tel:112" className="font-extrabold text-red-800 underline">112</a> (free, from any network in Nigeria)
@@ -180,8 +182,8 @@ export default function MentorshipPage() {
       <section className="bg-cream">
         <div className="mx-auto grid max-w-7xl gap-8 px-5 pb-14 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:pb-16">
           <Reveal>
-            <Eyebrow>Mentorship FAQ</Eyebrow>
-            <h2 className="mt-4 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Good questions.</h2>
+            <Eyebrow>{copy.text19}</Eyebrow>
+            <h2 className="mt-4 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">{copy.text20}</h2>
             <p className="mt-4 text-brown">Something else on your mind? <a href={site.contact.whatsappHref} className="font-bold text-brown-ink underline decoration-gold decoration-2 underline-offset-4">Ask us on WhatsApp</a>.</p>
           </Reveal>
           <ul className="grid gap-3">
@@ -206,3 +208,4 @@ export default function MentorshipPage() {
     </>
   );
 }
+

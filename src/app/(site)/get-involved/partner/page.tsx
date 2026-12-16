@@ -1,3 +1,4 @@
+import { website, Updates } from "@/lib/website";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { pathways } from "@/content/involve";
@@ -22,13 +23,14 @@ const partnerSteps = [
   { title: "We share the results", text: "We let you know what your support made possible for teenagers." },
 ];
 
-export default function PartnerPage() {
+export default async function PartnerPage() {
+  const {copy} = await website("get-involved-partner");
   return (
     <>
       <PageHero
         compact
         eyebrow="Partner with us"
-        title={<>Let&rsquo;s reach more teenagers <span className="text-gold">together.</span></>}
+        title={<>Let&rsquo;s reach more teenagers <span className="text-gold">{copy.text1}</span></>}
         intro={<p>{p.intro}</p>}
         image={p.image}
         imageAlt="Partners and team at Teens in Focus 2025"
@@ -41,7 +43,7 @@ export default function PartnerPage() {
           className="group inline-flex items-center gap-2 rounded-full px-7 py-4 font-bold text-cream ring-1 ring-cream/25 transition hover:-translate-y-0.5 hover:bg-cream/10"
         >
           <svg viewBox="0 0 24 24" aria-hidden className="size-4" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" /></svg>
-          Download our profile <span className="text-xs font-semibold opacity-60">PDF</span>
+          Download our profile <span className="text-xs font-semibold opacity-60">{copy.text2}</span>
         </a>
       </PageHero>
 
@@ -49,14 +51,14 @@ export default function PartnerPage() {
       <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:py-16">
         <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
           <Reveal>
-            <Eyebrow>Why partner with us</Eyebrow>
-            <h2 className="mt-4 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">We&rsquo;ve done it before, and we&rsquo;re just getting started.</h2>
+            <Eyebrow>{copy.text3}</Eyebrow>
+            <h2 className="mt-4 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">{copy.text4}</h2>
             <p className="mt-4 text-lg leading-relaxed text-brown">
               Our maiden Teens in Focus conference, <em>&ldquo;{tif2025.theme}&rdquo;</em>, brought teenagers together on {tif2025.date} at {tif2025.venue}.
               It was made possible by partners who share our heart for the next generation.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 rounded-2xl bg-sand/70 px-4 sm:px-6 py-4 ring-1 ring-brown/10">
-              <span className="text-sm font-semibold text-brown/70">Teens in Focus 2025 partners</span>
+              <span className="text-sm font-semibold text-brown/70">{copy.text5}</span>
               <div className="flex flex-nowrap items-center gap-3 whitespace-nowrap font-display text-[clamp(0.875rem,4.4vw,1.125rem)] font-extrabold sm:gap-6 sm:text-xl">
                 {tif2025.partners.map((name) => <span key={name}>{name}</span>)}
               </div>
@@ -74,7 +76,7 @@ export default function PartnerPage() {
       <section className="bg-brown-ink text-cream">
         <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:py-16">
           <Reveal>
-            <h2 className="font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Ways to <span className="text-gold">partner.</span></h2>
+            <h2 className="font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Ways to <span className="text-gold">{copy.text6}</span></h2>
           </Reveal>
           <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {p.roles.map((r, i) => (
@@ -85,7 +87,7 @@ export default function PartnerPage() {
             ))}
           </ul>
           <Reveal className="mt-12">
-            <p className="text-sm font-extrabold uppercase tracking-widest text-gold">Who we partner with</p>
+            <p className="text-sm font-extrabold uppercase tracking-widest text-gold">{copy.text7}</p>
             <ul className="mt-4 flex flex-wrap gap-2">
               {p.who.map((w) => <li key={w} className="rounded-full bg-cream/10 px-4 py-2.5 font-semibold">{w}</li>)}
             </ul>
@@ -97,10 +99,10 @@ export default function PartnerPage() {
       <section className="mx-auto max-w-7xl px-5 pt-14 sm:px-8 lg:pt-16">
         <Reveal className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <Eyebrow>How partnership works</Eyebrow>
-            <h2 className="mt-4 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Simple, from first chat to results.</h2>
+            <Eyebrow>{copy.text8}</Eyebrow>
+            <h2 className="mt-4 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">{copy.text9}</h2>
           </div>
-          <p className="max-w-sm font-semibold text-brown">No long forms or heavy paperwork to start. It begins with a conversation.</p>
+          <p className="max-w-sm font-semibold text-brown">{copy.text10}</p>
         </Reveal>
         <ol className="relative mt-8 grid gap-4 md:grid-cols-4">
           {partnerSteps.map((st, i) => (
@@ -119,7 +121,7 @@ export default function PartnerPage() {
           <div aria-hidden className="anim-shimmer pointer-events-none absolute inset-y-0 -left-1/3 -z-10 w-1/3 skew-x-12 bg-cream/30 blur-xl" />
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-2xl">
-              <span className="inline-flex rounded-full bg-brown-ink px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-gold">Biggest opportunity</span>
+              <span className="inline-flex rounded-full bg-brown-ink px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-gold">{copy.text11}</span>
               <h2 className="mt-4 font-display text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">Sponsor {upcomingEvent.name}.</h2>
               <p className="mt-3 text-lg font-medium text-brown-ink/80">
                 Our {upcomingEvent.edition.toLowerCase()} is coming. Put your organisation behind a day that helps teenagers discover their identity, purpose and potential.
@@ -142,8 +144,8 @@ export default function PartnerPage() {
         <Reveal variant="zoom" className="grid gap-10 rounded-[2.5rem] bg-brown-deep p-6 text-cream sm:p-12 lg:grid-cols-[0.75fr_1.25fr]">
           <div>
             <Eyebrow className="text-gold">{p.cta}</Eyebrow>
-            <h2 className="mt-3 font-display text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">Let&rsquo;s talk partnership.</h2>
-            <p className="mt-4 text-lg text-cream/75">Tell us a little about your organisation and how you&rsquo;d like to help. We&rsquo;ll get back to you by email or WhatsApp.</p>
+            <h2 className="mt-3 font-display text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">{copy.text12}</h2>
+            <p className="mt-4 text-lg text-cream/75">{copy.text13}</p>
             <ul className="mt-6 space-y-2 text-cream/80">
               <li className="flex gap-2"><HeartMark className="mt-1 size-4 shrink-0 text-gold" />No commitment. It&rsquo;s just a conversation.</li>
               <li className="flex gap-2"><HeartMark className="mt-1 size-4 shrink-0 text-gold" />We&rsquo;ll shape the partnership around what you can offer.</li>
@@ -158,3 +160,4 @@ export default function PartnerPage() {
     </>
   );
 }
+

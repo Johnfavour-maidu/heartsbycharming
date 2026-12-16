@@ -1,3 +1,4 @@
+import {website} from "@/lib/website";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -15,6 +16,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/programmes/[slug]">): Promise<Metadata> {
   const { slug } = await params;
+  const {programmes,galleryPicks}=await website("programmes");
   const p = programmes.find((x) => x.slug === slug);
   return p ? { title: p.name, description: p.summary } : {};
 }
@@ -31,10 +33,11 @@ const ctas: Record<string, { label: string; href: string }> = {
 
 export default async function ProgrammePage({ params }: PageProps<"/programmes/[slug]">) {
   const { slug } = await params;
+  const {programmes,galleryPicks}=await website("programmes");
   const p = programmes.find((x) => x.slug === slug);
   if (!p) notFound();
   const others = programmes.filter((x) => x.slug !== slug).slice(0, 3);
-  const cta = ctas[p.slug];
+  const cta = p.link ? {href:p.link,label:p.action} : ctas[p.slug] || {href:"/contact",label:"Contact us"};
   const isTif = p.slug === "teens-in-focus";
   const { event } = await getSettings();
 
@@ -118,3 +121,4 @@ export default async function ProgrammePage({ params }: PageProps<"/programmes/[
     </>
   );
 }
+

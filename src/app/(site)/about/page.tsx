@@ -1,3 +1,4 @@
+import { website, Updates } from "@/lib/website";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { mission, vision, values, site } from "@/content/site";
@@ -14,13 +15,14 @@ export const metadata: Metadata = {
     "Hearts by Charming is a Christian, teen-focused organisation mentoring teenagers to discover their identity, potential and purpose. Our story, mission, vision and values.",
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const {copy, founder, site} = await website("about");
   return (
     <>
       {/* 1 · HERO */}
       <PageHero
         eyebrow="About us"
-        title={<>Who we <span className="text-gold">are.</span></>}
+        title={<>Who we <span className="text-gold">{copy.text1}</span></>}
         intro={<p>{whoWeAre[0]}</p>}
         image="/images/banners/tif25-160.webp"
         imageAlt="The Hearts by Charming team at Teens in Focus 2025"
@@ -29,14 +31,14 @@ export default function AboutPage() {
         sticker="Teens in Focus 2025 ✦"
       >
         <Button href="#story">Our story <Arrow /></Button>
-        <Button href="/about/team" variant="ghost">Meet the team</Button>
+        <Button href="/about/team" variant="ghost">{copy.text2}</Button>
         <DownloadProfile tone="dark" />
       </PageHero>
 
       {/* Quick-jump chips */}
       <nav aria-label="On this page" className="border-b border-brown/10 bg-sand/60">
         <div className="mx-auto flex max-w-7xl items-center gap-2 overflow-x-auto px-5 py-3 sm:px-8 [scrollbar-width:none]">
-          <span className="shrink-0 pr-1 text-xs font-extrabold uppercase tracking-widest text-brown/60">Jump to</span>
+          <span className="shrink-0 pr-1 text-xs font-extrabold uppercase tracking-widest text-brown/60">{copy.text3}</span>
           {jumpLinks.map(([label, id], i) => (
             <a key={id} href={`#${id}`} style={{ animationDelay: `${600 + i * 90}ms` }} className="anim-rise shrink-0 rounded-full bg-cream px-4 py-2 text-sm font-bold text-brown-ink ring-1 ring-brown/10 transition hover:bg-brown-ink hover:text-cream">
               {label}
@@ -58,9 +60,9 @@ export default function AboutPage() {
               </div>
             </Reveal>
             <Reveal>
-              <Eyebrow>Our story</Eyebrow>
+              <Eyebrow>{copy.text4}</Eyebrow>
               <h2 className="mt-4 font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl">
-                Born from a burden. <span className="text-gold-deep">Built on love.</span>
+                Born from a burden. <span className="text-gold-deep">{copy.text5}</span>
               </h2>
               <p className="mt-5 text-lg leading-relaxed text-brown">{storyShort}</p>
               <ol className="mt-6 flex flex-wrap items-center gap-2" aria-label="Milestones">
@@ -106,15 +108,15 @@ export default function AboutPage() {
         <div aria-hidden className="pointer-events-none absolute -right-40 -top-40 -z-10 size-[32rem] max-w-[max(14rem,50vw)] max-h-[max(14rem,50vw)] rounded-full bg-gold/10 blur-3xl" />
         <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:py-16">
           <Reveal>
-          <Eyebrow className="text-gold">What guides us</Eyebrow>
+          <Eyebrow className="text-gold">{copy.text6}</Eyebrow>
           <h2 className="mt-4 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">
-            Where we are. <span className="text-gold">Where we&rsquo;re going.</span>
+            Where we are. <span className="text-gold">{copy.text7}</span>
           </h2>
           </Reveal>
           <div className="relative mt-10 grid gap-6 lg:grid-cols-2 lg:gap-0">
             <Reveal className="relative z-10 rounded-[2rem] bg-gold p-7 text-brown-ink shadow-2xl sm:p-10 lg:-rotate-1 lg:mr-[-2rem]">
-              <p className="inline-flex rounded-full bg-brown-ink px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-gold">Today · Our mission</p>
-              <p className="mt-5 font-display text-xl font-bold leading-snug sm:text-2xl">{mission}</p>
+              <p className="inline-flex rounded-full bg-brown-ink px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-gold">{copy.text8}</p>
+              <p className="mt-5 font-display text-xl font-bold leading-snug sm:text-2xl">{copy.mission || mission}</p>
             </Reveal>
             <div aria-hidden className="absolute left-1/2 top-1/2 z-20 hidden -translate-x-1/2 -translate-y-1/2 lg:block">
               <Reveal variant="zoom" delay={350}>
@@ -124,8 +126,8 @@ export default function AboutPage() {
               </Reveal>
             </div>
             <Reveal delay={150} className="rounded-[2rem] bg-cream/5 p-8 ring-1 ring-cream/15 backdrop-blur sm:p-10 lg:mt-10 lg:rotate-1 lg:pl-20">
-              <p className="inline-flex rounded-full bg-cream/10 px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-gold">Tomorrow · Our vision</p>
-              <p className="mt-5 font-display text-xl font-bold leading-snug sm:text-2xl">{vision}</p>
+              <p className="inline-flex rounded-full bg-cream/10 px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-gold">{copy.text9}</p>
+              <p className="mt-5 font-display text-xl font-bold leading-snug sm:text-2xl">{copy.vision || vision}</p>
             </Reveal>
           </div>
           <Reveal delay={200}><p className="mt-10 text-center font-display text-xl italic text-gold-light sm:text-2xl">&ldquo;{site.motto}&rdquo;</p></Reveal>
@@ -137,10 +139,10 @@ export default function AboutPage() {
         <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:py-16">
           <Reveal className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <Eyebrow className="text-brown-ink">Our core values</Eyebrow>
-              <h2 className="mt-4 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Seven things we hold close.</h2>
+              <Eyebrow className="text-brown-ink">{copy.text10}</Eyebrow>
+              <h2 className="mt-4 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">{copy.text11}</h2>
             </div>
-            <p className="font-semibold text-brown-ink/75">Tap a value to see what it means to us.</p>
+            <p className="font-semibold text-brown-ink/75">{copy.text12}</p>
           </Reveal>
           <ul className="mt-8 grid items-start gap-3 md:grid-cols-2">
             {values.map((v, i) => (
@@ -159,7 +161,7 @@ export default function AboutPage() {
             ))}
             <Reveal as="li" delay={490} className="flex items-center gap-3 rounded-2xl bg-cream px-5 py-4">
               <HeartMark className="size-5 shrink-0 text-gold-deep" />
-              <p className="font-semibold leading-snug">Rooted in faith, open to every teenager, whatever their background or beliefs.</p>
+              <p className="font-semibold leading-snug">{copy.text13}</p>
             </Reveal>
           </ul>
         </div>
@@ -169,8 +171,8 @@ export default function AboutPage() {
       <section id="faq" className="scroll-mt-24 bg-cream text-brown-ink">
         <div className="mx-auto grid max-w-7xl gap-8 px-5 pt-14 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:pt-16">
           <Reveal>
-            <Eyebrow>Good to know</Eyebrow>
-            <h2 className="mt-4 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Questions parents and teens ask.</h2>
+            <Eyebrow>{copy.text14}</Eyebrow>
+            <h2 className="mt-4 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">{copy.text15}</h2>
             <p className="mt-4 text-brown">
               Still wondering about something? <a href={site.contact.whatsappHref} target="_blank" rel="noopener noreferrer" className="font-bold text-brown-ink underline decoration-gold decoration-2 underline-offset-4">Ask us on WhatsApp</a>.
             </p>
@@ -201,7 +203,7 @@ export default function AboutPage() {
               <Image src={founder.photo} alt={`${founder.name}, founder of Hearts by Charming`} fill sizes="160px" className="object-cover object-top" />
             </div>
             <div className="flex-1 text-center sm:text-left">
-              <Eyebrow>Meet the founder</Eyebrow>
+              <Eyebrow>{copy.text16}</Eyebrow>
               <p className="mt-3 font-display text-3xl font-extrabold tracking-tight">
                 {founder.name} <span className="text-gold-deep">&ldquo;{founder.known}&rdquo;</span>
               </p>
@@ -213,7 +215,7 @@ export default function AboutPage() {
           </div>
           <div className="mt-4 flex flex-col items-center justify-between gap-4 rounded-[2rem] bg-brown-ink px-6 py-5 text-cream sm:flex-row sm:px-8">
             <p className="text-center font-display text-lg font-bold sm:text-left">
-              Church, school or business? <span className="text-gold">Let&rsquo;s reach more teenagers together.</span>
+              Church, school or business? <span className="text-gold">{copy.text17}</span>
             </p>
             <div className="flex flex-wrap justify-center gap-3">
               <Button href="/get-involved/partner" className="!px-5 !py-3">Partner with us <Arrow /></Button>
@@ -224,7 +226,7 @@ export default function AboutPage() {
       </section>
 
       {/* 7 · CTA */}
-      <CtaBand title={<>Help us write <span className="text-cream">the next chapter.</span></>} />
+      <CtaBand title={<>Help us write <span className="text-cream">{copy.text18}</span></>} />
     </>
   );
 }
@@ -249,3 +251,4 @@ function DownloadProfile({ tone, small = false }: { tone: "dark"; small?: boolea
     </a>
   );
 }
+

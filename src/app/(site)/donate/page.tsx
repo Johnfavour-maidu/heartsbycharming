@@ -1,3 +1,4 @@
+import { website, Updates } from "@/lib/website";
 import type { Metadata } from "next";
 import { site, programmes } from "@/content/site";
 import { donationTiers } from "@/content/involve";
@@ -21,14 +22,15 @@ const otherWays = [
   { icon: "💛", title: "Give your time", text: "Volunteer at events or mentor a teenager.", cta: "Join us", href: "/get-involved#volunteer" },
 ];
 
-export default function DonatePage() {
+export default async function DonatePage() {
+  const {copy, site} = await website("donate");
   return (
     <>
       <PageHero
         slim
         eyebrow="Donate"
-        title={<>Your gift helps a teenager <span className="text-gold">find their way.</span></>}
-        intro={<p>Every donation funds mentorship, learning resources, conferences and scholarships, so no young person has to navigate these years alone.</p>}
+        title={<>Your gift helps a teenager <span className="text-gold">{copy.text1}</span></>}
+        intro={<p>{copy.text2}</p>}
       >
         <Button href="#give">Give now <Arrow /></Button>
       </PageHero>
@@ -37,7 +39,7 @@ export default function DonatePage() {
       <section id="give" className="mx-auto max-w-7xl scroll-mt-28 px-5 py-12 sm:px-8 lg:py-14">
         <div className="grid gap-6 lg:grid-cols-[1fr_1.05fr] lg:items-start">
           <Reveal>
-            <Eyebrow>What your gift can do</Eyebrow>
+            <Eyebrow>{copy.text3}</Eyebrow>
             <ul className="mt-5 grid gap-3">
               {donationTiers.map((t, i) => (
                 <li key={t.amount} className={`flex items-center gap-4 rounded-2xl p-4 sm:p-5 ${i === 3 ? "bg-brown-ink text-cream" : i % 2 ? "bg-sand" : "bg-gold"}`}>
@@ -46,26 +48,25 @@ export default function DonatePage() {
                 </li>
               ))}
             </ul>
-            <p className="mt-3 text-xs text-brown/60">Example amounts. The impact of each gift may vary by programme.</p>
+            <p className="mt-3 text-xs text-brown/60">{copy.text4}</p>
           </Reveal>
 
           <Reveal variant="zoom" delay={120} className="rounded-[2rem] bg-brown-ink p-7 text-cream sm:p-9">
             {paystackEnabled() ? (
               <>
-                <h2 className="font-display text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">Give <span className="text-gold">securely online.</span></h2>
-                <p className="mt-3 text-cream/75">Pay by card, bank transfer or USSD through Paystack. You&rsquo;ll receive an email receipt.</p>
+                <h2 className="font-display text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">Give <span className="text-gold">{copy.text5}</span></h2>
+                <p className="mt-3 text-cream/75">{copy.text6}</p>
                 <div className="mt-6"><DonationForm /></div>
               </>
             ) : (
               <>
-                <h2 className="font-display text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">Online giving <span className="text-gold">is coming soon.</span></h2>
+                <h2 className="font-display text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">Online giving <span className="text-gold">{copy.text7}</span></h2>
                 <p className="mt-3 text-cream/75">
-                  We&rsquo;re setting up secure card and bank-transfer giving, with one-off and monthly options. Until then, contact us and our
-                  finance lead will share how to give and send you an acknowledgement.
+                  {copy.text8}
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Button href={`mailto:${site.contact.email}?subject=I%20would%20like%20to%20donate`}><HeartMark className="size-4" /> Email us to give</Button>
-                  <Button href={site.contact.whatsappHref} variant="ghost">WhatsApp us</Button>
+                  <Button href={site.contact.whatsappHref} variant="ghost">{copy.text9}</Button>
                 </div>
               </>
             )}
@@ -77,10 +78,10 @@ export default function DonatePage() {
       <section className="mx-auto max-w-7xl px-5 pb-12 sm:px-8 lg:pb-14">
         <Reveal className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <Eyebrow>Other ways to give</Eyebrow>
-            <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Can&rsquo;t give money right now?</h2>
+            <Eyebrow>{copy.text10}</Eyebrow>
+            <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">{copy.text11}</h2>
           </div>
-          <p className="max-w-sm text-brown">There are lots of ways to make a difference for a teenager.</p>
+          <p className="max-w-sm text-brown">{copy.text12}</p>
         </Reveal>
         <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {otherWays.map((w, i) => (
@@ -107,7 +108,7 @@ export default function DonatePage() {
       <section className="bg-sand/60">
         <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 lg:py-14">
           <Reveal>
-            <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Where your gift goes</h2>
+            <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">{copy.text13}</h2>
             <ul className="mt-5 flex flex-wrap gap-2">
               {programmes.map((p) => (
                 <li key={p.slug}>
@@ -120,11 +121,11 @@ export default function DonatePage() {
             <div className="mt-6 grid gap-3 md:grid-cols-2">
               <div className="flex gap-3 rounded-2xl bg-cream p-5 ring-1 ring-brown/10">
                 <HeartMark className="mt-0.5 size-5 shrink-0 text-gold-deep" />
-                <p className="text-brown"><strong className="font-display text-brown-ink">Where your money goes.</strong> Gifts go towards our programmes for teenagers: mentorship, learning materials, conferences and scholarships.</p>
+                <p className="text-brown"><strong className="font-display text-brown-ink">{copy.text14}</strong> Gifts go towards our programmes for teenagers: mentorship, learning materials, conferences and scholarships.</p>
               </div>
               <div className="flex gap-3 rounded-2xl bg-cream p-5 ring-1 ring-brown/10">
                 <HeartMark className="mt-0.5 size-5 shrink-0 text-gold-deep" />
-                <p className="text-brown"><strong className="font-display text-brown-ink">Transparency.</strong> We&rsquo;re committed to responsible stewardship of every gift. Hearts by Charming is in the process of formal registration.</p>
+                <p className="text-brown"><strong className="font-display text-brown-ink">{copy.text15}</strong> We&rsquo;re committed to responsible stewardship of every gift. Hearts by Charming is in the process of formal registration.</p>
               </div>
             </div>
           </Reveal>
@@ -133,3 +134,4 @@ export default function DonatePage() {
     </>
   );
 }
+

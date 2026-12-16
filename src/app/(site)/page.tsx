@@ -1,3 +1,4 @@
+import { website, Updates } from "@/lib/website";
 import Image from "next/image";
 import Link from "next/link";
 import { programmes, values, upcomingEvent, mentorshipSteps, waysToHelp, galleryPicks, tif2025, anchorVerse } from "@/content/site";
@@ -13,6 +14,7 @@ import { Button, Eyebrow, SampleTag } from "@/components/site/ui";
 const cardTones = ["bg-gold text-brown-ink", "bg-cream text-brown-ink", "bg-gold text-brown-ink"];
 
 export default async function Home() {
+  const {copy, programmes, founder, galleryPicks} = await website("home");
   const { impact, impactIsSample, teenTestimonials, supporterTestimonials, event } = await getSettings();
   const year = event.name.match(/\d{4}$/)?.[0] ?? "";
   const eventBase = event.name.replace(/\s\d{4}$/, "");
@@ -29,18 +31,17 @@ export default async function Home() {
               <HeartMark className="size-4 text-gold" /> Faith · Mentorship · Purpose
             </p>
             <h1 className="mt-6 font-display text-[3.4rem] font-extrabold leading-[0.95] tracking-tight sm:text-7xl lg:text-[5.6rem]">
-              <span className="anim-rise block" style={{ animationDelay: "120ms" }}>Your story</span>
-              <span className="anim-rise block" style={{ animationDelay: "260ms" }}>matters. <span className="text-gold">Your</span></span>
-              <span className="anim-rise block text-gold" style={{ animationDelay: "400ms" }}>purpose</span>
-              <span className="anim-rise block" style={{ animationDelay: "540ms" }}>starts now.</span>
+              <span className="anim-rise block" style={{ animationDelay: "120ms" }}>{copy.text1}</span>
+              <span className="anim-rise block" style={{ animationDelay: "260ms" }}>{copy.middle} <span className="text-gold">{copy.text2}</span></span>
+              <span className="anim-rise block text-gold" style={{ animationDelay: "400ms" }}>{copy.text3}</span>
+              <span className="anim-rise block" style={{ animationDelay: "540ms" }}>{copy.text4}</span>
             </h1>
             <p className="anim-rise mt-7 max-w-lg text-lg leading-relaxed text-cream/75" style={{ animationDelay: "700ms" }}>
-              Hearts by Charming is a Christian community that mentors teenagers to discover who they are, what
-              they&rsquo;re made for, and how to lead with character.
+              {copy.text5}
             </p>
             <div className="anim-rise mt-9 flex flex-wrap gap-3" style={{ animationDelay: "850ms" }}>
               <Button href="/mentorship">Book a mentor <Arrow /></Button>
-              <Button href="/get-involved#join" variant="cream">Join as a teen</Button>
+              <Button href="/get-involved#join" variant="cream">{copy.text6}</Button>
             </div>
           </div>
           <div className="relative mx-auto h-[30rem] w-full max-w-lg sm:h-[34rem]">
@@ -54,10 +55,10 @@ export default async function Home() {
               <Image src="/images/banners/tif25-24.webp" alt="Teens playing an energetic game" fill sizes="384px" className="object-cover" />
             </div>
             <span className="anim-pop absolute left-2 top-[19rem] z-10 -rotate-12 rounded-full bg-gold px-4 py-2 text-sm font-extrabold text-brown-ink shadow-lg sm:top-[21rem]" style={{ animationDelay: "1.1s" }}>
-              Teens in Focus &rsquo;25 ✦
+              {copy.text7}
             </span>
             <span className="anim-pop absolute right-2 top-[16rem] z-10 rotate-6 rounded-full bg-cream px-4 py-2 text-sm font-extrabold text-brown-ink shadow-lg sm:top-[18rem]" style={{ animationDelay: "1.3s" }}>
-              You belong here ♥
+              {copy.text8}
             </span>
           </div>
         </div>
@@ -84,21 +85,21 @@ export default async function Home() {
             </Reveal>
           ))}
         </div>
-        {impactIsSample && <p className="mt-4 text-xs text-cream/40">Sample figures — to be updated with confirmed numbers.</p>}
+        {impactIsSample && <p className="mt-4 text-xs text-cream/40">{copy.text9}</p>}
       </section>
 
       {/* WHO WE ARE */}
       <section className="bg-cream text-brown-ink">
         <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 py-24 sm:px-8 lg:grid-cols-[1.2fr_0.8fr]">
           <Reveal>
-            <Eyebrow className="text-gold-deep">Who we are</Eyebrow>
+            <Eyebrow className="text-gold-deep">{copy.text10}</Eyebrow>
             <p className="mt-6 font-display text-3xl font-bold leading-[1.15] tracking-tight sm:text-5xl">
               We started with a small school fellowship, some Bibles, and a lot of honest conversations.{" "}
-              <span className="text-gold-deep">Now we&rsquo;re raising a generation of purpose-driven, value-centered, confident teenagers.</span>
+              <span className="text-gold-deep">{copy.text11}</span>
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Button href="/about#story" variant="dark">Read our story <Arrow /></Button>
-              <Button href="/about" variant="dark" className="!bg-transparent !text-brown-ink ring-2 ring-brown-ink/15 hover:!bg-brown-ink/5">About us</Button>
+              <Button href="/about" variant="dark" className="!bg-transparent !text-brown-ink ring-2 ring-brown-ink/15 hover:!bg-brown-ink/5">{copy.text12}</Button>
             </div>
           </Reveal>
           <Reveal variant="tilt" delay={150} className="relative mx-auto mt-16 w-full max-w-sm lg:mt-0">
@@ -132,7 +133,7 @@ export default async function Home() {
       <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
         <Reveal className="flex flex-wrap items-end justify-between gap-6">
           <h2 className="max-w-2xl font-display text-5xl font-extrabold leading-[0.95] tracking-tight sm:text-6xl">
-            What we <span className="text-gold">do.</span>
+            What we <span className="text-gold">{copy.text13}</span>
           </h2>
           <Button href="/programmes" variant="ghost">All programmes <Arrow /></Button>
         </Reveal>
@@ -140,7 +141,7 @@ export default async function Home() {
           {programmes.map((p, i) => (
             <Reveal key={p.slug} delay={(i % 3) * 120} className={i === 0 ? "md:col-span-2" : ""}>
               <Link href={`/programmes/${p.slug}`} className={`group relative isolate flex min-h-80 flex-col justify-end overflow-hidden rounded-[2rem] p-7 shadow-black/30 transition duration-300 hover:-translate-y-1.5 hover:shadow-2xl ${i === 0 ? "lg:min-h-[26rem]" : ""}`}>
-                <Image src={p.image} alt="" fill sizes={i === 0 ? "(min-width:1024px) 66vw, 100vw" : "(min-width:1024px) 33vw, 50vw"} className="-z-10 object-cover transition duration-700 group-hover:scale-110" />
+                <Image unoptimized={p.image.startsWith("https:")} src={p.image} alt="" fill sizes={i === 0 ? "(min-width:1024px) 66vw, 100vw" : "(min-width:1024px) 33vw, 50vw"} className="-z-10 object-cover transition duration-700 group-hover:scale-110" />
                 <div className="absolute inset-0 -z-10 bg-gradient-to-t from-brown-ink via-brown-ink/55 to-brown-ink/0" />
                 <span className="absolute right-6 top-6 flex size-14 items-center justify-center rounded-full bg-cream/90 font-display text-xl font-extrabold text-brown-ink shadow-lg ring-4 ring-cream/25 transition group-hover:scale-110 group-hover:bg-gold">
                   0{i + 1}
@@ -155,8 +156,8 @@ export default async function Home() {
             <Link href="/donate" className="group flex h-full min-h-80 flex-col justify-between rounded-[2rem] bg-gold p-7 text-brown-ink transition duration-300 hover:-translate-y-1.5 hover:shadow-2xl">
               <HeartMark className="size-10 transition group-hover:scale-110" />
               <div>
-                <h3 className="font-display text-3xl font-extrabold leading-tight">Sponsor a teen&rsquo;s next step</h3>
-                <p className="mt-2 font-medium text-brown-ink/75">Scholarships, materials and mentorship — your gift goes straight to the work.</p>
+                <h3 className="font-display text-3xl font-extrabold leading-tight">{copy.text14}</h3>
+                <p className="mt-2 font-medium text-brown-ink/75">{copy.text15}</p>
                 <span className="mt-5 inline-flex items-center gap-2 rounded-full bg-brown-ink px-6 py-3 font-bold text-cream transition group-hover:bg-brown-deep">
                   Give now <Arrow />
                 </span>
@@ -172,7 +173,7 @@ export default async function Home() {
           <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
             <Reveal className="flex flex-wrap items-end justify-between gap-6">
               <h2 className="font-display text-5xl font-extrabold leading-[0.95] tracking-tight sm:text-6xl">
-                Real talk from <span className="text-gold-deep">real teens.</span>
+                Real talk from <span className="text-gold-deep">{copy.text16}</span>
               </h2>
               <Button href="/stories" variant="dark">More stories <Arrow /></Button>
             </Reveal>
@@ -220,8 +221,8 @@ export default async function Home() {
               <Image src="/images/banners/tif25-42.webp" alt="A mentor speaking with teenagers" fill sizes="(min-width:1024px) 45vw, 100vw" className="object-cover transition duration-[2s] hover:scale-105" />
             </div>
             <div className="p-8 sm:p-12">
-              <Eyebrow className="text-gold">1-on-1 mentorship</Eyebrow>
-              <h2 className="mt-4 font-display text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">Got questions about life? Talk to a mentor.</h2>
+              <Eyebrow className="text-gold">{copy.text17}</Eyebrow>
+              <h2 className="mt-4 font-display text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">{copy.text18}</h2>
               <ol className="mt-8 space-y-5">
                 {mentorshipSteps.map((s, i) => (
                   <Reveal as="li" key={s.title} delay={200 + i * 150} className="flex gap-4">
@@ -243,13 +244,13 @@ export default async function Home() {
       <section className="py-24">
         <Reveal className="mx-auto flex max-w-7xl flex-wrap items-end justify-between gap-6 px-5 sm:px-8">
           <div>
-            <Eyebrow className="text-gold">Moments from Teens in Focus 2025</Eyebrow>
-            <h2 className="mt-4 font-display text-5xl font-extrabold tracking-tight sm:text-6xl">Gallery</h2>
+            <Eyebrow className="text-gold">{copy.text19}</Eyebrow>
+            <h2 className="mt-4 font-display text-5xl font-extrabold tracking-tight sm:text-6xl">{copy.text20}</h2>
           </div>
           <Button href="/gallery" variant="ghost">Full gallery <Arrow /></Button>
         </Reveal>
         <div className="mt-10">
-          <Carousel photos={galleryPicks} />
+          {galleryPicks.length>0 && <Carousel photos={galleryPicks} />}
         </div>
       </section>
 
@@ -257,7 +258,7 @@ export default async function Home() {
       <section className="mx-auto max-w-7xl px-5 pb-24 sm:px-8">
         <Reveal>
           <h2 className="font-display text-5xl font-extrabold leading-[0.95] tracking-tight sm:text-6xl">
-            Be part of <span className="text-gold">someone&rsquo;s story.</span>
+            Be part of <span className="text-gold">{copy.text21}</span>
           </h2>
         </Reveal>
         <div className="mt-12 grid gap-4 md:grid-cols-3">
@@ -273,7 +274,7 @@ export default async function Home() {
             </Reveal>
           ))}
         </div>
-        {supporterTestimonials.length > 0 && <Reveal className="mt-16"><Eyebrow className="text-gold">From our supporters</Eyebrow></Reveal>}
+        {supporterTestimonials.length > 0 && <Reveal className="mt-16"><Eyebrow className="text-gold">{copy.text22}</Eyebrow></Reveal>}
         <div className="mt-6 grid gap-6 md:grid-cols-2">
           {supporterTestimonials.map((t, i) => (
             <Reveal as="figure" delay={i * 150} key={t.quote} className="rounded-[2rem] border-2 border-gold/60 p-8 transition hover:border-gold">
@@ -284,12 +285,14 @@ export default async function Home() {
           ))}
         </div>
         <Reveal className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 rounded-[2rem] bg-cream/5 px-4 sm:px-8 py-5 ring-1 ring-cream/10 sm:rounded-full">
-          <span className="text-sm font-semibold text-cream/60">Partners of Teens in Focus 2025</span>
+          <span className="text-sm font-semibold text-cream/60">{copy.text23}</span>
           <div className="flex flex-nowrap items-center gap-3 whitespace-nowrap font-display text-[clamp(0.875rem,4.4vw,1.125rem)] font-extrabold sm:gap-6 sm:text-xl">
             {tif2025.partners.map((name) => <span key={name}>{name}</span>)}
           </div>
         </Reveal>
       </section>
+      <Updates kind="events" />
     </div>
   );
 }
+

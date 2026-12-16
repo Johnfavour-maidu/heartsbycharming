@@ -1,3 +1,4 @@
+import { website, Updates } from "@/lib/website";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -34,7 +35,8 @@ const pathways = [
   ["Supporters", "Help more teenagers access training and education.", "Partner with us", "/get-involved/partner"],
 ];
 
-export default function ProgrammesPage() {
+export default async function ProgrammesPage() {
+  const {copy, programmes, guides, faqs} = await website("programmes");
   const questions = [...faqs, ...moreQuestions].map(({ q, a }) => (
     <details key={q} className="group border-b border-brown/20">
       <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-bold">
@@ -49,11 +51,11 @@ export default function ProgrammesPage() {
       <header className="overflow-hidden bg-brown-ink text-cream">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-12 sm:px-8 lg:grid-cols-2 lg:py-20">
           <div className="anim-rise">
-            <Eyebrow className="text-gold-light">Our programmes</Eyebrow>
+            <Eyebrow className="text-gold-light">{copy.text1}</Eyebrow>
             <h1 className="mt-5 font-display text-[clamp(2.0625rem,9.5vw,3rem)] sm:text-[clamp(2rem,5vw,4rem)] leading-[1.05] font-extrabold tracking-tight">
-              Shaping futures. <span className="block text-gold">Transforming lives.</span>
+              Shaping futures. <span className="block text-gold">{copy.text2}</span>
             </h1>
-            <p className="mt-5 max-w-lg text-lg leading-relaxed text-cream/85">Discover your strengths, learn practical skills and meet people who believe in your future. Explore seven ways to get involved with Hearts by Charming.</p>
+            <p className="mt-5 max-w-lg text-lg leading-relaxed text-cream/85">{copy.text3}</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Button href="#explore">Explore programmes <span aria-hidden="true">↓</span></Button>
               <Button href="/get-involved/partner" variant="ghost">Partner with us <Arrow /></Button>
@@ -68,7 +70,7 @@ export default function ProgrammesPage() {
 
       <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8">
         <nav id="explore" aria-label="Programme shortcuts" className="scroll-mt-28">
-          <h2 className="font-display text-3xl font-extrabold">Explore our programmes</h2>
+          <h2 className="font-display text-3xl font-extrabold">{copy.text4}</h2>
           <div className="mt-6 hidden gap-2 md:grid md:grid-cols-4 lg:grid-cols-7">
             {programmes.map(({ slug }) => (
               <a key={slug} href={"#" + slug} className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-gold/40 bg-sand/70 px-2 py-4 text-center text-sm font-bold hover:bg-gold hover:text-brown-ink">
@@ -89,7 +91,7 @@ export default function ProgrammesPage() {
                   <Image unoptimized={p.image.startsWith("https://")} src={p.image} alt="" fill sizes={first ? "(min-width:768px) 50vw, 100vw" : "(min-width:1024px) 33vw, (min-width:768px) 50vw, 100vw"} className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105" />
                 </div>
                 <div className={first ? "flex flex-col items-start justify-center p-7 lg:p-12" : "flex flex-1 flex-col items-start p-6"}>
-                  <span className="rounded-full bg-gold text-brown-ink px-3 py-1 text-xs font-bold tracking-wide uppercase">{first ? "Annual conference · 2027 coming soon" : p.tag}</span>
+                  <span className="rounded-full bg-gold text-brown-ink px-3 py-1 text-xs font-bold tracking-wide uppercase">{p.tag}</span>
                   <h3 className={`mt-4 font-display font-extrabold tracking-tight ${first ? "text-4xl" : "text-2xl"}`}>{p.name}</h3>
                   <p className="mt-3 mb-6 leading-relaxed text-brown">{guide.copy}</p>
                   <span className="mt-auto inline-flex items-center gap-2 rounded-full bg-brown-ink px-5 py-3 text-sm font-bold text-cream group-hover:bg-gold group-hover:text-brown-ink group-focus-visible:bg-gold group-focus-visible:text-brown-ink">{guide.action} <Arrow /></span>
@@ -102,13 +104,13 @@ export default function ProgrammesPage() {
       </div>
 
       <section className="mx-auto max-w-4xl px-5 pt-6 pb-20 sm:px-8">
-        <Reveal><h2 className="mb-6 font-display text-3xl font-extrabold sm:text-4xl">Frequently asked questions</h2></Reveal>
+        <Reveal><h2 className="mb-6 font-display text-3xl font-extrabold sm:text-4xl">{copy.text5}</h2></Reveal>
         {questions.slice(0, 4)}
         {questions.length > 4 && (
           <details className="group/more relative mb-20">
             <summary className="absolute top-full left-0 mt-6 inline-flex cursor-pointer list-none whitespace-nowrap rounded-full bg-gold px-7 py-4 font-bold text-brown-ink hover:bg-gold-light [&::-webkit-details-marker]:hidden">
-              <span className="group-open/more:hidden">Load more</span>
-              <span className="hidden group-open/more:inline">Show fewer</span>
+              <span className="group-open/more:hidden">{copy.text6}</span>
+              <span className="hidden group-open/more:inline">{copy.text7}</span>
             </summary>
             {questions.slice(4)}
           </details>
@@ -117,7 +119,7 @@ export default function ProgrammesPage() {
       </section>
 
       <section className="bg-brown-ink px-5 py-16 text-cream sm:px-8">
-        <h2 className="text-center font-display text-4xl font-extrabold">There’s a place for <span className="text-gold">you here.</span></h2>
+        <h2 className="text-center font-display text-4xl font-extrabold">There’s a place for <span className="text-gold">{copy.text8}</span></h2>
         <div className="mx-auto mt-9 grid max-w-6xl gap-5 md:grid-cols-3">
           {pathways.map(([title, copy, action, href]) => (
             <Link key={title} href={href} className="flex flex-col rounded-3xl border border-cream/20 bg-cream/5 p-7 hover:bg-cream/10">
@@ -128,6 +130,8 @@ export default function ProgrammesPage() {
           ))}
         </div>
       </section>
+    <Updates kind="events" />
     </>
   );
 }
+

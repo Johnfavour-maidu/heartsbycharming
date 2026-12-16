@@ -1,3 +1,4 @@
+import { website, Updates } from "@/lib/website";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -22,7 +23,8 @@ const openRoles = [
   { role: "Outreach", text: "School visits and community service projects.", href: "/get-involved#volunteer" },
 ];
 
-export default function TeamPage() {
+export default async function TeamPage() {
+  const {copy, team, founder} = await website("about-team");
   return (
     <>
       {/* HERO */}
@@ -31,13 +33,13 @@ export default function TeamPage() {
         animated
         sticker="Our team ✦"
         eyebrow="Founder & team"
-        title={<>The hearts behind <span className="text-gold">Hearts by Charming.</span></>}
-        intro={<p>A team of young professionals and volunteers united by one calling: to walk closely with teenagers as they discover who they are.</p>}
+        title={<>The hearts behind <span className="text-gold">{copy.text1}</span></>}
+        intro={<p>{copy.text2}</p>}
         image="/images/banners/tif25-160.webp"
         imageAlt="The Hearts by Charming team at Teens in Focus 2025"
       >
         <Button href="#team">Meet the team <Arrow /></Button>
-        <Button href="#join" variant="ghost">Join the team</Button>
+        <Button href="#join" variant="ghost">{copy.text3}</Button>
       </PageHero>
 
       {/* FOUNDER */}
@@ -46,7 +48,7 @@ export default function TeamPage() {
           <div className="relative aspect-[4/5] -rotate-2 overflow-hidden rounded-[2rem] shadow-2xl">
             <Image src={founder.photo} alt={`${founder.name} (${founder.known})`} fill priority sizes="(min-width:1024px) 30vw, 80vw" className="object-cover object-top" />
           </div>
-          <span className="absolute -right-3 top-6 rotate-6 rounded-full bg-gold px-4 py-2 text-sm font-extrabold text-brown-ink shadow-lg">Founder ✦</span>
+          <span className="absolute -right-3 top-6 rotate-6 rounded-full bg-gold px-4 py-2 text-sm font-extrabold text-brown-ink shadow-lg">{copy.text4}</span>
         </Reveal>
         <Reveal>
           <Eyebrow>{founder.role}</Eyebrow>
@@ -54,7 +56,7 @@ export default function TeamPage() {
           <p className="mt-1 font-display text-xl font-bold text-gold-deep">&ldquo;{founder.known}&rdquo;</p>
 
           <Reveal variant="zoom" delay={250} as="figure" className="relative mt-8 rounded-[1.75rem] bg-brown-ink p-6 text-cream shadow-xl sm:p-7">
-            <span aria-hidden className="absolute -top-5 left-6 font-display text-7xl leading-none text-gold">&ldquo;</span>
+            <span aria-hidden className="absolute -top-5 left-6 font-display text-7xl leading-none text-gold">{copy.text5}</span>
             <blockquote className="font-display text-xl font-bold leading-snug sm:text-2xl">{founderQuote}</blockquote>
             <figcaption className="mt-3 text-sm font-bold uppercase tracking-widest text-gold">Charming, in her own words</figcaption>
           </Reveal>
@@ -70,8 +72,8 @@ export default function TeamPage() {
       <section id="team" className="scroll-mt-24 bg-brown-ink text-cream">
         <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:py-16">
           <Reveal className="flex flex-wrap items-end justify-between gap-4">
-            <h2 className="font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Meet the <span className="text-gold">team.</span></h2>
-            <p className="font-semibold text-cream/60">Tap a card to read their bio and see them in full colour.</p>
+            <h2 className="font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Meet the <span className="text-gold">{copy.text6}</span></h2>
+            <p className="font-semibold text-cream/60">{copy.text7}</p>
           </Reveal>
           <ul className="mt-10 grid grid-cols-1 items-start gap-4 min-[480px]:grid-cols-2 lg:grid-cols-4">
             {team.map((m, i) => (
@@ -93,7 +95,7 @@ export default function TeamPage() {
                     </div>
                     {m.why && (
                       <p className="mx-5 -mt-1 mb-5 border-l-2 border-gold pl-3 text-sm italic leading-snug text-cream/85">
-                        <span className="not-italic font-bold text-gold">Why I serve: </span>&ldquo;{m.why}&rdquo;
+                        <span className="not-italic font-bold text-gold">{copy.text8} </span>&ldquo;{m.why}&rdquo;
                       </p>
                     )}
                   </summary>
@@ -109,10 +111,10 @@ export default function TeamPage() {
       <section id="join" className="scroll-mt-24 bg-cream text-brown-ink">
         <div className="mx-auto grid max-w-7xl gap-8 px-5 py-14 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:py-16">
           <Reveal>
-            <Eyebrow>We&rsquo;re growing</Eyebrow>
-            <h2 className="mt-4 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Join the team.</h2>
+            <Eyebrow>{copy.text9}</Eyebrow>
+            <h2 className="mt-4 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">{copy.text10}</h2>
             <p className="mt-4 text-lg text-brown">
-              We&rsquo;re always looking for people with a heart for teenagers. Pick a role and fill in a short form, and we&rsquo;ll get in touch.
+              {copy.text11}
             </p>
           </Reveal>
           <ul className="grid gap-3 sm:grid-cols-2">
@@ -130,7 +132,7 @@ export default function TeamPage() {
             ))}
             <Reveal as="li" delay={400} className="flex items-center rounded-2xl bg-brown-ink px-5 py-4 text-cream">
               <p className="text-sm leading-snug">
-                <span className="font-display text-base font-extrabold text-gold">Not sure where you fit?</span>{" "}
+                <span className="font-display text-base font-extrabold text-gold">{copy.text12}</span>{" "}
                 <Link href="/contact" className="font-bold underline decoration-gold underline-offset-4">Talk to us</Link> and we&rsquo;ll help you find your place.
               </p>
             </Reveal>
@@ -142,3 +144,4 @@ export default function TeamPage() {
     </>
   );
 }
+

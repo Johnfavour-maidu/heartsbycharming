@@ -1,3 +1,4 @@
+import {website} from "@/lib/website";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -13,12 +14,14 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): Promise<Metadata> {
   const { slug } = await params;
+  const {posts}=await website("home");
   const p = posts.find((x) => x.slug === slug);
   return p ? { title: p.title, description: p.excerpt, openGraph: { images: [p.image] } } : {};
 }
 
 export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
   const { slug } = await params;
+  const {posts}=await website("home");
   const post = posts.find((x) => x.slug === slug);
   if (!post) notFound();
   const date = new Date(post.date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
@@ -59,3 +62,4 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
     </>
   );
 }
+

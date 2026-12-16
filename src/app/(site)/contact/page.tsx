@@ -1,3 +1,4 @@
+import { website, Updates } from "@/lib/website";
 import type { Metadata } from "next";
 import { site } from "@/content/site";
 import { faqs } from "@/content/involve";
@@ -31,7 +32,8 @@ const socialCards = [
   { label: "Facebook", handle: "Hearts by Charming", text: "News, photos and updates for parents and supporters.", href: "https://www.facebook.com/share/1CHSDutB4a/", icon: facebookIcon, tone: "bg-gold text-brown-ink", iconTone: "bg-brown-ink text-gold", button: "bg-brown-ink text-cream" },
 ];
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const {copy, site, faqs} = await website("contact");
   const cards = [
     { label: "Email", value: site.contact.email, href: `mailto:${site.contact.email}`, note: "We reply within a few days.", cta: "Send an email" },
     { label: "WhatsApp", value: site.contact.phone, href: site.contact.whatsappHref, note: "The quickest way to reach us.", cta: "Chat on WhatsApp" },
@@ -39,12 +41,12 @@ export default function ContactPage() {
   ];
   return (
     <>
-      <PageHero slim eyebrow="Contact" title={<>Let&rsquo;s <span className="text-gold">talk.</span></>} intro={<p>Questions, partnerships, mentorship requests or just saying hello — we&rsquo;d love to hear from you.</p>} />
+      <PageHero slim eyebrow="Contact" title={<>Let&rsquo;s <span className="text-gold">{copy.text1}</span></>} intro={<p>{copy.text2}</p>} />
 
       {/* WHAT'S THIS ABOUT? */}
       <nav aria-label="Quick links" className="border-b border-brown/10 bg-sand/60">
         <div className="mx-auto flex max-w-7xl items-center gap-2 overflow-x-auto px-5 py-3 sm:px-8 [scrollbar-width:none]">
-          <span className="shrink-0 pr-1 text-xs font-extrabold uppercase tracking-widest text-brown/60">What&rsquo;s this about?</span>
+          <span className="shrink-0 pr-1 text-xs font-extrabold uppercase tracking-widest text-brown/60">{copy.text3}</span>
           {shortcuts.map(([label, href], i) => (
             <a key={label} href={href} style={{ animationDelay: `${500 + i * 90}ms` }} className="anim-rise inline-flex shrink-0 items-center gap-1.5 rounded-full bg-cream px-4 py-2 text-sm font-bold text-brown-ink ring-1 ring-brown/10 transition hover:bg-brown-ink hover:text-cream">
               {label} <span aria-hidden className="text-gold-deep">→</span>
@@ -73,21 +75,21 @@ export default function ContactPage() {
       <section id="message" className="mx-auto max-w-7xl scroll-mt-28 px-5 pb-12 sm:px-8 lg:pb-14">
         <Reveal variant="zoom" className="grid gap-10 rounded-[2rem] bg-sand/60 p-6 sm:p-12 lg:grid-cols-[0.7fr_1.3fr]">
           <div>
-            <Eyebrow>Send a message</Eyebrow>
-            <h2 className="mt-3 font-display text-4xl font-extrabold tracking-tight">Write to us.</h2>
-            <p className="mt-3 text-brown">Fill in the form and we&rsquo;ll reply by email.</p>
+            <Eyebrow>{copy.text4}</Eyebrow>
+            <h2 className="mt-3 font-display text-4xl font-extrabold tracking-tight">{copy.text5}</h2>
+            <p className="mt-3 text-brown">{copy.text6}</p>
 
             <div className="mt-6 rounded-2xl bg-cream p-5 ring-1 ring-brown/10">
-              <p className="font-display text-lg font-extrabold">When you&rsquo;ll hear from us</p>
+              <p className="font-display text-lg font-extrabold">{copy.text7}</p>
               <ul className="mt-3 space-y-2 text-sm text-brown">
-                <li className="flex gap-2"><span className="w-20 shrink-0 font-bold text-brown-ink">WhatsApp</span>The quickest way to reach us.</li>
-                <li className="flex gap-2"><span className="w-20 shrink-0 font-bold text-brown-ink">Email</span>We reply within a few days.</li>
-                <li className="flex gap-2"><span className="w-20 shrink-0 font-bold text-brown-ink">Phone</span>During the day, Nigeria time (WAT).</li>
+                <li className="flex gap-2"><span className="w-20 shrink-0 font-bold text-brown-ink">{copy.text8}</span>The quickest way to reach us.</li>
+                <li className="flex gap-2"><span className="w-20 shrink-0 font-bold text-brown-ink">{copy.text9}</span>We reply within a few days.</li>
+                <li className="flex gap-2"><span className="w-20 shrink-0 font-bold text-brown-ink">{copy.text10}</span>During the day, Nigeria time (WAT).</li>
               </ul>
             </div>
 
             <div role="note" className="mt-4 rounded-2xl border-2 border-red-700/30 bg-red-50 p-5 text-brown-ink">
-              <p className="font-display text-lg font-extrabold text-red-800">Need help right now?</p>
+              <p className="font-display text-lg font-extrabold text-red-800">{copy.text11}</p>
               <p className="mt-1 text-sm leading-relaxed">
                 This form isn&rsquo;t for emergencies. If you&rsquo;re in danger, being hurt, or thinking about hurting yourself, call{" "}
                 <a href="tel:112" className="font-extrabold text-red-800 underline">112</a> (free, from any network in Nigeria) or tell a trusted adult straight away.
@@ -102,13 +104,13 @@ export default function ContactPage() {
       <section className="mx-auto max-w-7xl px-5 pb-12 sm:px-8 lg:pb-14">
         <Reveal className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <Eyebrow>Follow our journey</Eyebrow>
-            <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Stay connected.</h2>
+            <Eyebrow>{copy.text12}</Eyebrow>
+            <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">{copy.text13}</h2>
           </div>
-          <p className="max-w-sm text-brown">Updates, highlights and behind-the-scenes from our programmes and events.</p>
+          <p className="max-w-sm text-brown">{copy.text14}</p>
         </Reveal>
         <div className="mt-6 grid gap-4 md:grid-cols-2">
-          {socialCards.map((c, i) => (
+          {socialCards.map(x=>({...x,href:site.socials.find(s=>s.label===x.label)?.href||x.href})).map((c, i) => (
             <Reveal key={c.label} delay={i * 120} className="h-full">
               <a href={c.href} target="_blank" rel="noopener noreferrer" className={`group flex h-full items-center gap-5 rounded-[2rem] p-6 transition hover:-translate-y-1 sm:p-7 ${c.tone}`}>
                 <span aria-hidden className={`grid size-16 shrink-0 place-items-center rounded-2xl ${c.iconTone}`}>{c.icon}</span>
@@ -125,7 +127,7 @@ export default function ContactPage() {
       </section>
 
       <section className="mx-auto max-w-4xl px-5 pb-14 sm:px-8 lg:pb-16">
-        <Reveal><h2 className="font-display text-4xl font-extrabold tracking-tight">Frequently asked questions</h2></Reveal>
+        <Reveal><h2 className="font-display text-4xl font-extrabold tracking-tight">{copy.text15}</h2></Reveal>
         <Reveal delay={120} className="mt-8 divide-y divide-brown/10 rounded-[2rem] bg-white px-6 ring-1 ring-brown/10 sm:px-8">
           {faqs.map((f) => (
             <details key={f.q} className="group py-5">
@@ -141,3 +143,4 @@ export default function ContactPage() {
     </>
   );
 }
+

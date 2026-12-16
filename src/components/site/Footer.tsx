@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { site } from "@/content/site";
+import {website} from "@/lib/website";
 import { CopyrightYear } from "@/components/CopyrightYear";
 import { NewsletterForm } from "@/components/site/NewsletterForm";
 
@@ -10,6 +10,8 @@ const columns = [
 ];
 
 const ic = "size-5";
+export async function Footer(){
+ const {site}=await website("home");
 const contactIcons = [
   {
     label: "Email",
@@ -38,7 +40,7 @@ const contactIcons = [
   },
 ];
 
-export function Footer() {
+
   return (
     <footer className="bg-[#1d100b] text-cream">
       <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-8 px-5 py-9 sm:px-8 lg:py-6 lg:grid-cols-[1.3fr_0.8fr_0.8fr_1.3fr]">
@@ -98,3 +100,4 @@ export function Footer() {
     </footer>
   );
 }
+
