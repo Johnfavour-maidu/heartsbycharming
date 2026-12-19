@@ -8,7 +8,7 @@ import {gallery,galleryHighlights} from "@/content/gallery";
 import {faqs} from "@/content/involve";
 import {programmes,guides,type Guide} from "@/app/(site)/programmes/catalogue";
 import copy from "./copy.json";
-import {listPaths,readJSON} from "./store";
+import {readPrefix} from "./store";
 
 type Row=Record<string,string>;
 export const originals:Row[]=[
@@ -29,11 +29,7 @@ export const originals:Row[]=[
 ];
 export async function records(section:string){
  const map=new Map(originals.filter(x=>x.section===section).map(x=>[x.id,x]));
- const paths=await listPaths("desk/"+section+"/",10000);
- for(let i=0;i<paths.length;i+=30){
-  const rows=await Promise.all(paths.slice(i,i+30).map(p=>readJSON<Row>(p)));
-  for(const r of rows)if(r)map.set(r.id,r);
- }
+ for(const {item:r} of await readPrefix<Row>("desk/"+section+"/"))if(r)map.set(r.id,r);
  return Array.from(map.values());
 }
 async function published(){
