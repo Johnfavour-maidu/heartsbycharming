@@ -17,7 +17,7 @@ export const guides: Record<string, Guide> = {
     label: "Boot camps", icon: "M10 3 22 21H2L14 3M8 21l4-7 4 7",
     copy: "Take on team challenges, practise leading a group and build the confidence to keep going when a task gets tough.",
     action: "Discover boot camps",
-    photo: "https://images.unsplash.com/photo-1584365098838-50ccef838f4a?w=960&q=80",
+    photo: "https://images.unsplash.com/photo-1704088218506-fa3ec6f19292?w=960&q=80",
   },
   scholarships: {
     label: "Scholarships", icon: "M2 9l10-5 10 5-10 5Z M6 11v6q6 5 12 0v-6M22 9v8",
@@ -41,7 +41,7 @@ export const guides: Record<string, Guide> = {
     label: "Community service", icon: "M12 14 5 8a4 4 0 0 1 7-4 4 4 0 0 1 7 4ZM2 16h4l4 2h5q2 0 2 2H9M17 19l5-4M2 21l5 1h9l6-6",
     copy: "Volunteer alongside other teenagers, listen to the needs of your community and work together on projects that help people around you.",
     action: "Explore volunteering",
-    photo: "https://images.unsplash.com/photo-1584012961506-b6fc4c9f3105?w=960&q=80",
+    photo: "https://images.unsplash.com/photo-1698691962607-934adb8e7de1?w=960&q=80",
   },
 };
 
