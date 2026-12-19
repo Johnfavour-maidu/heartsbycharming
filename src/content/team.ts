@@ -23,7 +23,7 @@ export const team = [
   },
   {
     name: "Oyibo Clementina",
-    role: "Community & Welfare Volunteer",
+    role: "Community & Welfare Lead",
     photo: "/images/team/oyibo-clementina.webp",
     /** One sentence in their own words: "Why I serve". Leave empty to hide. */
     why: "",
