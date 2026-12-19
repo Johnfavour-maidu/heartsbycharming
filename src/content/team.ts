@@ -27,11 +27,11 @@ export const team = [
     photo: "/images/team/oyibo-clementina.webp",
     /** One sentence in their own words: "Why I serve". Leave empty to hide. */
     why: "",
-    bio: "Clementina supports community welfare and outreach activities, helping to promote wellbeing and strengthen community engagement. She studied Civil Engineering at Igbinedion University, Okada, and through volunteer work and service-oriented initiatives developed a strong interest in community development, advocacy, and social welfare.",
+    bio: "Clementina is a Civil Engineering graduate of Igbinedion University, Okada. She is a passionate, dedicated, and growth-oriented individual who believes in continuous learning, personal development, and making a positive impact.\n\nShe has experience in administration, store management, and community engagement. She currently serves as the Community and Welfare Lead at Hearts by Charming Foundation, where she contributes to creating a supportive, inclusive, and engaging environment for teenagers.\n\nBeyond her professional interests, she has a passion for catering and entrepreneurship. She enjoys connecting with people, learning new skills, supporting others, and taking on opportunities that challenge her to grow. She aspires to build a meaningful career, become a better version of herself, and make a lasting difference in her community.",
   },
   {
     name: "Eze Ifunanya",
-    role: "Media, Communications & Content Lead",
+    role: "Communications & Content Lead",
     photo: "/images/team/eze-ifunanya.webp",
     /** One sentence in their own words: "Why I serve". Leave empty to hide. */
     why: "",
@@ -48,9 +48,44 @@ export const team = [
   {
     name: "Taro Masir Dahlia",
     role: "Volunteer & Outreach Coordination Lead",
-    photo: "/images/team/taro-dahlia.webp",
+    photo: "/images/team/taro-dahlia-2026.webp",
     /** One sentence in their own words: "Why I serve". Leave empty to hide. */
     why: "",
-    bio: "Dahlia coordinates community outreach activities and manages outreach volunteers, supporting the effective delivery of our programmes. She plays a key role in volunteer engagement, activity planning, and community liaison. She is a Doctor of Pharmacy student at the University of Benin with strong interests in community development, youth and teen advocacy, and public health, and serves as Vice Chairperson of Public Health in her faculty.",
+    bio: "Dahlia is a pharmacy student, youth advocate, and community volunteer passionate about public health, youth development, and meaningful community impact. She serves as the Volunteer and Outreach Coordination Lead at Hearts by Charming, where she contributes to initiatives that empower teenagers through education, mentorship, guidance, and engagement.\n\nShe believes every young person deserves an opportunity to be heard, supported, and equipped to reach their full potential. Through service, she hopes to help create spaces where teenagers feel valued, inspired, and confident about the possibilities ahead of them.",
+  },
+  {
+    name: "Peter Ayeni",
+    role: "Administrative Lead",
+    photo: "/images/team/peter-ayeni.webp",
+    /** One sentence in their own words: "Why I serve". Leave empty to hide. */
+    why: "",
+    bio: "Peter Ayeni is the Administrative Lead at Hearts by Charming. He is a detail-oriented professional with a background in IT and cybersecurity, also known as Cybermide. He is passionate about supporting teens and advancing the organisation's mission of creating meaningful impact for young people.",
+  },
+  {
+    name: "Imoudu-Ikharo Mordecai Unuigbe",
+    role: "Social Media & Community Engagement Lead",
+    photo: "/images/team/mordecai-unuigbe.webp",
+    /** One sentence in their own words: "Why I serve". Leave empty to hide. */
+    why: "",
+    /** Bio to come. Leave empty to show the card without an expandable bio. */
+    bio: "",
+  },
+  {
+    name: "Adaghe Chinedu Goodluck",
+    role: "Media & Graphics Lead",
+    photo: "/images/team/adaghe-goodluck.webp",
+    /** One sentence in their own words: "Why I serve". Leave empty to hide. */
+    why: "",
+    /** Bio to come. Leave empty to show the card without an expandable bio. */
+    bio: "",
+  },
+  {
+    name: "Oyinkansola",
+    role: "Sponsorship & Partnership Lead",
+    photo: "/images/team/oyinkansola.webp",
+    /** One sentence in their own words: "Why I serve". Leave empty to hide. */
+    why: "",
+    /** Bio to come. Leave empty to show the card without an expandable bio. */
+    bio: "",
   },
 ];

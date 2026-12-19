@@ -78,8 +78,8 @@ export default async function TeamPage() {
           <ul className="mt-10 grid grid-cols-1 items-start gap-4 min-[480px]:grid-cols-2 lg:grid-cols-4">
             {team.map((m, i) => (
               <Reveal as="li" key={m.name} delay={(i % 4) * 70}>
-                <details className="group overflow-hidden rounded-[1.75rem] bg-cream/5 ring-1 ring-cream/10 transition open:bg-cream/10 open:ring-gold/40">
-                  <summary className="block cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                {(() => {
+                  const card = (<>
                     <div className="relative aspect-[4/5] overflow-hidden bg-brown">
                       <Image src={m.photo} alt={m.name} fill sizes="(min-width:1024px) 22vw, (min-width:480px) 45vw, 90vw" className="object-cover object-top transition-transform duration-700 group-hover:scale-105" />
                       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-brown-ink/60 to-transparent" />
@@ -89,18 +89,29 @@ export default async function TeamPage() {
                         <h3 className="font-display text-xl font-extrabold leading-tight">{m.name}</h3>
                         <p className="mt-1 text-xs font-bold uppercase tracking-wider text-gold-light">{m.role}</p>
                       </div>
-                      <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-gold text-brown-ink transition-transform duration-300 group-open:rotate-45">
-                        <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>
-                      </span>
+                      {m.bio && (
+                        <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-gold text-brown-ink transition-transform duration-300 group-open:rotate-45">
+                          <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>
+                        </span>
+                      )}
                     </div>
                     {m.why && (
                       <p className="mx-5 -mt-1 mb-5 border-l-2 border-gold pl-3 text-sm italic leading-snug text-cream/85">
                         <span className="not-italic font-bold text-gold">{copy.text8} </span>&ldquo;{m.why}&rdquo;
                       </p>
                     )}
-                  </summary>
-                  <p className="px-5 pb-6 text-sm leading-relaxed text-cream/75">{m.bio}</p>
-                </details>
+                  </>);
+                  return m.bio ? (
+                    <details className="group overflow-hidden rounded-[1.75rem] bg-cream/5 ring-1 ring-cream/10 transition open:bg-cream/10 open:ring-gold/40">
+                      <summary className="block cursor-pointer list-none [&::-webkit-details-marker]:hidden">{card}</summary>
+                      <div className="space-y-3 px-5 pb-6 text-sm leading-relaxed text-cream/75">
+                        {m.bio.split("\n\n").map((p) => <p key={p}>{p}</p>)}
+                      </div>
+                    </details>
+                  ) : (
+                    <div className="group overflow-hidden rounded-[1.75rem] bg-cream/5 ring-1 ring-cream/10">{card}</div>
+                  );
+                })()}
               </Reveal>
             ))}
           </ul>
