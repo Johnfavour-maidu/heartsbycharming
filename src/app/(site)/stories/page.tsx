@@ -6,6 +6,8 @@ import { Arrow, HeartMark, Quote } from "@/components/Icons";
 import { Button, CtaBand, Eyebrow, PageHero, SampleTag } from "@/components/site/ui";
 import { Reveal } from "@/components/Reveal";
 import { StoryForm } from "@/components/forms/SiteForms";
+import { VideoCard } from "@/components/site/VideoCard";
+import { teenVideos, supporterVideos } from "@/content/videos";
 
 export const metadata: Metadata = {
   title: "Stories & testimonials",
@@ -22,6 +24,22 @@ export default async function StoriesPage() {
       <PageHero slim eyebrow="Stories" title={<>{copy.headline} <span className="text-gold">{copy.text1}</span></>} intro={<p>{copy.text2}</p>}>
         <Button href="/gallery">View the gallery <Arrow /></Button>
       </PageHero>
+
+      {/* TEEN VIDEOS */}
+      <section className="mx-auto max-w-7xl px-5 pt-12 sm:px-8 lg:pt-14">
+        <Reveal className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <Eyebrow>Teens in Focus 2025</Eyebrow>
+            <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Hear it from the <span className="text-gold-deep">teens</span></h2>
+          </div>
+          <p className="max-w-md text-brown">In their own words: what teenagers took away from our maiden Teens in Focus conference.</p>
+        </Reveal>
+        <div className="mt-8 grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3 lg:grid-cols-5">
+          {teenVideos.map((v, i) => (
+            <Reveal key={v.id} variant="zoom" delay={i * 90}><VideoCard video={v} /></Reveal>
+          ))}
+        </div>
+      </section>
 
       <section className="mx-auto max-w-7xl px-5 py-12 sm:px-8 lg:py-14">
         <Reveal><Eyebrow>{copy.text3}</Eyebrow></Reveal>
@@ -44,7 +62,11 @@ export default async function StoriesPage() {
           <Eyebrow className="text-gold">{copy.text4}</Eyebrow>
           <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">{copy.text5}</h2>
           </Reveal>
-          <div className="mt-6 grid gap-5 md:grid-cols-2">
+          <div className="mt-6 grid items-start gap-5 md:grid-cols-[minmax(0,15rem)_1fr]">
+            {supporterVideos.map((v) => (
+              <Reveal key={v.id} variant="zoom" className="mx-auto w-full max-w-60 md:max-w-none"><VideoCard video={v} dark /></Reveal>
+            ))}
+          <div className="grid gap-5 xl:grid-cols-2">
             {supporterTestimonials.map((t, i) => (
               <Reveal as="figure" delay={i * 130} key={t.quote} className="rounded-[2rem] border-2 border-gold/60 p-8">
                 <div className="flex items-center justify-between"><Quote className="size-9 text-gold" />{t.sample && <SampleTag dark />}</div>
@@ -52,6 +74,7 @@ export default async function StoriesPage() {
                 <figcaption className="mt-6 text-sm font-semibold text-gold-light">{t.who}</figcaption>
               </Reveal>
             ))}
+          </div>
           </div>
           <Reveal variant="zoom" className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3 rounded-[2rem] bg-cream/5 px-4 sm:px-8 py-5 ring-1 ring-cream/10">
             <span className="text-sm font-semibold text-cream/60">{copy.text6}</span>

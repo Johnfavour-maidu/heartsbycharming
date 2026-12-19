@@ -9,6 +9,8 @@ import { getSettings } from "@/lib/settings";
 import { Arrow } from "@/components/Icons";
 import { Button, CtaBand, Eyebrow, PageHero } from "@/components/site/ui";
 import { Reveal } from "@/components/Reveal";
+import { VideoCard } from "@/components/site/VideoCard";
+import { tifHighlight } from "@/content/videos";
 
 export function generateStaticParams() {
   return programmes.map((p) => ({ slug: p.slug }));
@@ -80,6 +82,7 @@ export default async function ProgrammePage({ params }: PageProps<"/programmes/[
                 <div className="col-span-2 rounded-2xl bg-cream/5 p-5 ring-1 ring-cream/10"><dt className="text-cream/60">Strategic partners</dt><dd className="mt-1 font-display text-lg font-bold">{tif2025.partners.join(" · ")}</dd></div>
               </dl>
             </Reveal>
+            <Reveal variant="zoom" className="mx-auto mt-12 max-w-4xl"><VideoCard video={tifHighlight} dark /></Reveal>
             <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-4">
               {galleryPicks.slice(0, 8).map((g, i) => (
                 <Reveal variant="zoom" delay={(i % 4) * 90} key={g.src} className="relative aspect-square overflow-hidden rounded-3xl">
