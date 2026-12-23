@@ -64,28 +64,17 @@ export const team = [
   {
     name: "Imoudu-Ikharo Mordecai Unuigbe",
     role: "Social Media & Community Engagement Lead",
-    photo: "/images/team/mordecai-unuigbe.webp",
+    photo: "/images/team/mordecai-unuigbe-2026.webp",
     /** One sentence in their own words: "Why I serve". Leave empty to hide. */
     why: "",
-    /** Bio to come. Leave empty to show the card without an expandable bio. */
-    bio: "",
+    bio: "Imoudu-Ikharo Mordecai Unuigbe serves as the Social Media and Community Engagement Lead at Hearts By Charming, where he contributes to strengthening the organisation's online presence, fostering meaningful connections, and building an engaged community around its mission.\n\nHe is a 400-level Pharmacy student at the University of Benin and recently served as the Special Adviser to the National President of his association on Digital Transformation and Data Systems.\n\nHe is also a member of the faculty body, ADMAP/PH, where he participates in educating teenagers, youths, and adults on the proper use and misuse of drugs, alongside other important public health issues.\n\nMordecai is passionate about serving with Hearts By Charming because he believes everyone, regardless of their background or circumstances, deserves the opportunity to learn, grow, and reach their full potential.\n\nHe recognises that the learning system may not be perfect, but believes that through collective effort, shared responsibility, and everyone's contribution, a more inclusive, accessible, and supportive learning environment can be created.",
   },
   {
     name: "Adaghe Chinedu Goodluck",
     role: "Media & Graphics Lead",
-    photo: "/images/team/adaghe-goodluck.webp",
+    photo: "/images/team/adaghe-goodluck-2026.webp",
     /** One sentence in their own words: "Why I serve". Leave empty to hide. */
     why: "",
-    /** Bio to come. Leave empty to show the card without an expandable bio. */
-    bio: "",
-  },
-  {
-    name: "Oyinkansola",
-    role: "Sponsorship & Partnership Lead",
-    photo: "/images/team/oyinkansola.webp",
-    /** One sentence in their own words: "Why I serve". Leave empty to hide. */
-    why: "",
-    /** Bio to come. Leave empty to show the card without an expandable bio. */
-    bio: "",
+    bio: "Adaghe Chinedu Goodluck is the Media Lead at Hearts by Charming, where he contributes his creative and technical skills to support the organization's media presence, communication, and visibility.\n\nHe is a cybersecurity enthusiast and graphics designer with a passion for technology, creativity, and problem-solving. He is currently studying Cybersecurity at the Federal University Otuoke, Bayelsa State, where he continues to expand his knowledge and develop his expertise in the field.\n\nHis interest in cybersecurity began before his university education, having undergone cybersecurity training prior to gaining admission. This early exposure helped build his foundation in digital security and strengthened his interest in understanding technology, addressing security challenges, and exploring innovative solutions to real-world problems.\n\nBeyond cybersecurity, Adaghe has a keen interest in graphics design, combining creativity with technical thinking to communicate ideas visually and effectively. In his role as Media Lead at Hearts by Charming, he brings these interests together, contributing to the organization's media activities and its broader mission.\n\nDriven by curiosity, innovation, and a desire to make a difference, Adaghe is committed to continuously developing his skills and using his knowledge in cybersecurity and creative design to create value, solve problems, and contribute meaningfully to society.\n\nHe believes in the power of knowledge, creativity, and technology as tools for positive change and is passionate about using his growing expertise to make a lasting impact.",
   },
 ];
