@@ -18,8 +18,8 @@ export const metadata: Metadata = {
 const order = ["volunteer", "mentor", "join"] as const;
 const labels: Record<(typeof order)[number], { tab: string; lists: [string, string]; form: React.ReactNode; formTitle: string; faqTitle: string }> = {
   volunteer: { tab: "Volunteer", lists: ["Ways to volunteer", "Who we're looking for"], form: <VolunteerForm />, formTitle: "Apply to volunteer", faqTitle: "Questions about volunteering?" },
-  mentor: { tab: "Become a Mentor", lists: ["What mentors do", "Who can mentor"], form: <MentorForm />, formTitle: "Mentor expression of interest", faqTitle: "Questions about mentoring?" },
-  join: { tab: "Join as a Teen", lists: ["What you'll grow in", "Who can join"], form: <JoinForm />, formTitle: "Teen community registration", faqTitle: "Questions about joining?" },
+  mentor: { tab: "Become a Mentor", lists: ["What mentors do", "Who can mentor"], form: <><p className="mb-6 rounded-2xl bg-cream/10 px-5 py-3 text-cream/85">Want to sign up for events and follow your journey? <a href="/account/register" className="font-bold text-gold-light underline">Create an account</a> instead.</p><MentorForm /></>, formTitle: "Mentor expression of interest", faqTitle: "Questions about mentoring?" },
+  join: { tab: "Join as a Teen", lists: ["What you'll grow in", "Who can join"], form: <><p className="mb-6 rounded-2xl bg-cream/10 px-5 py-3 text-cream/85">Want to sign up for events and follow your journey? <a href="/account/register" className="font-bold text-gold-light underline">Create an account</a> instead.</p><JoinForm /></>, formTitle: "Teen community registration", faqTitle: "Questions about joining?" },
 };
 
 export default async function GetInvolvedPage() {
