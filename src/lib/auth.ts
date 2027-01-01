@@ -60,7 +60,7 @@ import { promisify } from "node:util";
 const derive = promisify(scrypt);
 export const rights = {
   Editor: ["pages","contactInfo","programmes","events","team","gallery","faq","blog","articles"],
-  Coordinator: ["mentor","mentorship","join","volunteer","partner","participants","matches","events"],
+  Coordinator: ["members","signups","mentor","mentorship","join","volunteer","partner","participants","matches","events"],
   Finance: ["donations","ledger","budgets"],
   Communications: ["newsletter","campaigns","contact","story"],
 };

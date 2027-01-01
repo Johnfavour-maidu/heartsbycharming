@@ -4,6 +4,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { schemas, formMeta, fieldLabels, type FormState, type FormType, type Submission } from "@/lib/forms";
 import { readJSON, writeJSON } from "@/lib/store";
 import { notify } from "@/lib/notify";
+import { linkSubmission } from "@/lib/registry";
 
 const MIN_FILL_MS = 2500;
 
@@ -46,6 +47,11 @@ export async function submitForm(type: FormType, _prev: FormState, formData: For
   } catch (e) {
     console.error("save failed", e);
     return { ok: false, values, message: "Sorry — something went wrong saving your form. Please try again, or message us on WhatsApp." };
+  }
+  try {
+    await linkSubmission(type, parsed.data as Record<string, unknown>, record.id);
+  } catch (e) {
+    console.error("registry link failed", e); // the form entry itself is already saved
   }
 
   await notify(

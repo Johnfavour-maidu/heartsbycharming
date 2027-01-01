@@ -1,6 +1,7 @@
 import "server-only";
 import { readJSON, writeJSON } from "@/lib/store";
 import { verify } from "@/lib/paystack";
+import { recordPayment } from "@/lib/registry";
 import type { Donation } from "@/lib/data";
 
 export async function confirmDonation(reference: string) {
@@ -16,5 +17,6 @@ export async function confirmDonation(reference: string) {
     record.paidAt = tx.paid_at ?? new Date().toISOString();
   }
   await writeJSON(path, record);
+  await recordPayment({ reference, email: record.email, amountNaira: record.amount, status: record.status, paidAt: record.paidAt }).catch((e) => console.error("payment record failed", e));
   return record;
 }

@@ -9,12 +9,18 @@ import {originals,records} from "@/lib/website";
 import {entries} from "@/lib/deskData";
 import {site} from "@/content/site";
 import {signature} from "@/lib/subscription";
+import {setMemberStatus,setSignupStatus} from "@/lib/registry";
 
 const error=message=>({error:message});
 export async function saveRecord(input,send=false){
  const u=await viewer(), k=input.section;
  if(typeof k!=="string"||!u||!Object.hasOwn(titles,k)||["home","donations"].includes(k)||u.access&&!u.access.includes(k))return error("Access denied. Sign in again.");
  if(input.id&&(typeof input.id!=="string"||!/^[\w-]{1,180}$/.test(input.id)))return error("Invalid record.");
+ if(k==="members"||k==="signups"){
+  if(typeof input.id!=="string"||!/^[0-9a-f-]{36}$/.test(input.id))return error("Refresh this record.");
+  const ok=k==="members"?await setMemberStatus(input.id,input.status,String(input.notes||"").slice(0,2000),u.name):await setSignupStatus(input.id,input.status,u.name);
+  return ok?{ok:true}:error("Choose a status, then refresh and try again.");
+ }
  const id=input.id||(k==="accounts"?staffId(String(input.email)):randomUUID());
  const isForm=Object.hasOwn(formMeta,k);
  const path=(isForm?"submissions/":"desk/")+k+"/"+id+".json";

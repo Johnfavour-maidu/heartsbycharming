@@ -1,6 +1,7 @@
 import { isAdmin } from "@/lib/auth";
 import { listDonations, listSubmissions, listSubscribers, toCSV } from "@/lib/data";
 import { fieldLabels, formMeta, type FormType } from "@/lib/forms";
+import { listMembers, listSignups } from "@/lib/registry";
 
 export async function GET(request: Request) {
   if (!(await isAdmin())) return new Response("Not authorised", { status: 401 });
@@ -8,6 +9,7 @@ export async function GET(request: Request) {
   let rows: Record<string, unknown>[] = [];
   if (type === "newsletter") rows = (await listSubscribers()).map((s) => ({ Email: s.email, "Subscribed on": s.createdAt, Source: s.source }));
   else if (type === "donations") rows = (await listDonations()).map((d) => ({ Date: d.createdAt, Name: d.name, Email: d.email, "Amount (NGN)": d.amount, Status: d.status, Reference: d.reference, Message: d.message }));
+  else if (type === "members" || type === "signups") rows = (await (type === "members" ? listMembers() : listSignups())).map((r) => ({ Date: r.date, Status: r.status, ...Object.fromEntries(r.info) }));
   else if (type in formMeta) {
     rows = (await listSubmissions(type as FormType, 5000)).map(({ item }) => ({
       Submitted: item.createdAt,

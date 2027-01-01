@@ -1,19 +1,17 @@
 import "server-only";
 import { promises as fs } from "node:fs";
 import path from "node:path";
-import { neon } from "@neondatabase/serverless";
+import { sql } from "@/lib/db";
 
-// Site data storage. Uses the Neon Postgres database when DATABASE_URL is set
-// (always on Vercel), otherwise a local .data folder for development and testing.
+// Site data storage. Uses the Neon Postgres database when one is configured (see lib/db.ts),
+// otherwise a local .data folder for development and testing.
 // Every record is a JSON document addressed by a path such as "submissions/join/<id>.json".
 
-const url = process.env.DATABASE_URL;
-const sql = url ? neon(url) : null;
 const LOCAL = path.join(process.cwd(), ".data");
 
 let ready: Promise<void> | null = null;
 function db() {
-  if (!sql) throw new Error("DATABASE_URL is not set");
+  if (!sql) throw new Error("No database is configured");
   ready ??= (async () => {
     await sql`create table if not exists site_records (
       path text primary key,
@@ -28,7 +26,7 @@ function db() {
     ready = null;
     throw e;
   });
-  return ready.then(() => sql);
+  return ready.then(() => sql!);
 }
 
 // "submissions/join/x.json" -> "submissions/join"; "settings/site.json" -> "settings"

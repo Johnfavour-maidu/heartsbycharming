@@ -16,6 +16,8 @@ const hints={
  events:"Published events appear on the homepage and Programmes page.",
  programmes:"Update a programme once to change its listing and detail page.",
  accounts:"Give each person only the access they need. Disabling a staff account ends its access.",
+ members:"Everyone who created an account or applied through a website form. Approve people after checking consent and screening. Set Inactive to stop someone signing in.",
+ signups:"Teens and mentors who signed up for an event from their account. Mark them confirmed or attended.",
  participants:"Review consent and screening before approving anyone for a match.",
  matches:"Choose an approved teenager and mentor. Set a check-in date and keep notes.",
  ledger:"Record offline gifts, other income and expenses. Void mistakes to exclude them from totals.",
@@ -83,7 +85,7 @@ export default function Desk({initial,user,demo,mailReady,settings}){
  const results=all.filter(r=>(!filter||r.status===filter)&&(!date||(r.date||r.updated||"").startsWith(date))&&Object.values(r).some(v=>!String(v).startsWith("data:")&&String(v).toLowerCase().includes(q.trim().toLowerCase()))).sort((a,b)=>(b.updated||b.date||"").localeCompare(a.updated||a.date||""));
  const max=Math.max(0,Math.ceil(results.length/10)-1),current=Math.min(page,max);
  const readonly=k==="donations"||edit?.status==="Sent";
- const keys=k==="pages"&&edit?Object.keys(edit).filter(f=>!["name","section","updated","id"].includes(f)):fields[k]?.split(" ")||(k==="newsletter"?[]:["notes"]);
+ const keys=k==="pages"&&edit?Object.keys(edit).filter(f=>!["name","section","updated","id"].includes(f)):fields[k]?.split(" ")||(["newsletter","signups"].includes(k)?[]:["notes"]);
  const active=rows.filter(r=>r.section==="newsletter"&&r.status==="Subscribed").length;
  const info=totals(rows);
  const change=(f,v)=>setEdit(old=>({...old,[f]:v}));

@@ -65,6 +65,9 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <Link href="/account" className={`hidden rounded-full px-4 py-2.5 text-sm font-semibold ring-1 ring-cream/20 transition hover:bg-cream/10 sm:inline-flex ${pathname.startsWith("/account") ? "text-gold-light" : "text-cream/85"}`}>
+            My account
+          </Link>
           <Link href="/donate" className="inline-flex items-center gap-1.5 rounded-full bg-gold px-5 py-2.5 text-sm font-bold text-brown-ink transition hover:bg-gold-light">
             <HeartMark className="size-4" /> Donate
           </Link>
@@ -117,7 +120,10 @@ export function Header() {
               </li>
             ))}
           </ul>
-          <Link href="/donate" className="mt-8 flex items-center justify-center gap-2 rounded-full bg-gold py-4 font-bold text-brown-ink">
+          <Link href="/account" className="mt-8 flex items-center justify-center rounded-full py-4 font-bold text-cream ring-1 ring-cream/25">
+            My account · Sign in
+          </Link>
+          <Link href="/donate" className="mt-3 flex items-center justify-center gap-2 rounded-full bg-gold py-4 font-bold text-brown-ink">
             <HeartMark className="size-4" /> Donate
           </Link>
         </div>

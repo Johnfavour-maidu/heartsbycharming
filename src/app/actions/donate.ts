@@ -7,6 +7,7 @@ import { z } from "zod";
 import type { FormState } from "@/lib/forms";
 import { initialize, paystackEnabled } from "@/lib/paystack";
 import { writeJSON } from "@/lib/store";
+import { recordPayment } from "@/lib/registry";
 import type { Donation } from "@/lib/data";
 
 const schema = z.object({
@@ -38,6 +39,7 @@ export async function startDonation(_prev: FormState, formData: FormData): Promi
   let url: string;
   try {
     await writeJSON(`donations/${reference}.json`, record);
+    await recordPayment({ reference, email: record.email, amountNaira: record.amount, status: "pending" }).catch((e) => console.error("payment record failed", e));
     const init = await initialize({
       email: record.email,
       amountNaira: record.amount,
